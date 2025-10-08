@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="../assets/css/styles.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&amp;family=Montserrat:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<title>Additional Approvals and Budget Estimates — Content</title>
+<style>
+  /* Ensure section labels in panel 1 use body font */
+  #panel-1 h3{ font-family: inherit; font-weight:700; }
+.layout{display:grid;grid-template-columns:280px 1fr;gap:16px}
+@media (max-width:980px){ .layout{grid-template-columns:1fr} .sidenav{position:fixed;inset:0 0 auto 0;background:#fff;transform:translateY(-100%);transition:.2s;padding:10px;border-bottom:1px solid rgba(0,0,0,.07);z-index:60} .sidenav.open{transform:translateY(0)} .openbtn{display:inline-block} }
+.sidenav{border:1px solid rgba(0,0,0,.07);border-radius:12px;padding:10px;position:sticky;top:70px;height:auto;max-height:none;overflow:visible;overflow:auto}
+.openbtn{display:none;margin-bottom:10px}
+.sidenav ul{list-style:none;padding:0;margin:0}
+.navlink{display:block;width:100%;text-align:left;padding:.55rem .6rem;border-radius:8px;border:1px solid transparent;background:transparent;cursor:pointer}
+.navlink.active, .navlink:hover{background:#f3f4f6;border-color:#e5e7eb}
+.sublist{display:none;margin:.25rem 0 .5rem 1rem;}
+.sublist .sublink{padding:.35rem .45rem;margin:.15rem 0;border-radius:6px;border:1px solid transparent;background:transparent;cursor:pointer}
+.sublist .sublink:hover{background:#f3f4f6}
+.panel{border:1px solid rgba(0,0,0,.07);border-radius:12px;padding:14px;background:#fff}
+.acc summary{cursor:pointer;font-weight:600}
+.acc[open] summary{background:#f9fafb;padding:.3rem .4rem;border-radius:8px}
+
+/* Readability callouts (neutral palette) */
+.callout{padding:.6rem .8rem;margin:.6rem 0;border-radius:8px;border:1px solid rgba(0,0,0,.07);background:#f9fafb}
+.callout.goal{background:#f5faf7}
+.callout.steps{background:#f7f9ff}
+.callout.quality{background:#fffaf2}
+.callout.tips{background:#f6fbff;font-style:italic}
+.cycle{border:1px dashed rgba(0,0,0,.15);border-radius:10px;padding:.6rem .8rem;margin:.5rem 0;background:#ffffff}
+
+
+.prevnext{display:flex;justify-content:space-between;align-items:flex-start;margin:18px 0}
+.prevnext a{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid rgba(0,0,0,.07);border-radius:10px;padding:.6rem .8rem;background:#fff}
+.prevnext small{color:#6b7280}
+
+
+.navlink .caret{display:inline-block;margin-right:.25rem;border:6px solid transparent;border-left-color:var(--brand-muted);transform:rotate(0deg);transition:transform .15s ease}
+.navlink.active .caret{transform:rotate(90deg)}
+
+
+.cycle-steps{display:flex;flex-wrap:wrap;gap:8px;margin:.6rem 0}
+.cycle-steps .node{background:#F0EBD8;border:1px solid #748CAB;border-radius:999px;padding:.35rem .6rem;position:relative}
+.cycle-steps .node::after{content:"→";margin-left:.5rem;margin-right:.1rem;color:#3E5C76}
+.cycle-steps .node:last-child::after{content:""}
+
+
+.cycle-loop{border:1px solid #748CAB;border-radius:12px;background:#fff;padding:10px;margin:.6rem 0}
+.cycle-svg{width:100%;height:120px;display:block}
+.cycle-nodes{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:-70px;padding:0 24px}
+.cycle-nodes span{background:#F0EBD8;border:1px solid #748CAB;border-radius:999px;padding:.25rem .6rem;white-space:nowrap;font-weight:600;color:#0D1321}
+@media (max-width: 640px){ .cycle-nodes{margin-top:-60px;gap:6px} .cycle-nodes span{font-size:.9rem} }
+
+
+.cycle-wrap{border:1px solid #748CAB;border-radius:14px;background:#fff;padding:10px;margin:.6rem 0}
+.cycle-row{display:flex;gap:10px;align-items:center;flex-wrap:nowrap}
+.cycle-row.row1{justify-content:flex-start}
+.cycle-row.row2{justify-content:flex-end;flex-direction:row-reverse}
+.cycle-row:before,.cycle-row:after{content:"";display:block;height:12px;border-top:2px solid #748CAB;border-bottom:2px solid transparent;border-radius:20px;width:12px}
+.cycle-row.row1:after{flex:1;border-top-color:#748CAB}
+.cycle-row.row2:before{flex:1;border-top-color:#748CAB}
+.chip{background:#F0EBD8;color:#0D1321;border:2px solid #748CAB;border-radius:999px;padding:.3rem .7rem;font-weight:700;white-space:nowrap;position:relative}
+.chip:after{content:"→";margin-left:.4rem;color:#3E5C76}
+.row2 .chip:after{content:"←";margin-left:.4rem}
+
+
+.topic-card{border:1px solid #748CAB;border-radius:12px;background:#fff;padding:.6rem .75rem;margin:.6rem 0}
+.topic-card ul{margin:.35rem 0 .1rem 1.1rem}
+
+
+.prevnext{display:flex;justify-content:space-between;align-items:flex-start;margin:18px 0}
+.pn{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid #748CAB;border-radius:10px;padding:.6rem .8rem;background:#fff;color:#0D1321}
+.pn small{color:#748CAB;font-size:.85em}
+
+
+  /* Fix arrows: ensure exactly one arrow per step, and none on the last chip */
+  #panel-1 .chip::after{ content: none !important; }  /* kill any global decorative arrows */
+  #panel-1 .cycle .chip:last-child::after{ content: none !important; }
+  #panel-1 .cycle{ text-align: left; } /* prevent text-justify look */
+
+  /* Cleaner distribution: equal-width pills in a 5-column grid on wide screens */
+  @media (min-width: 980px){
+    #panel-1 .cycle{
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px 16px;
+      align-items: center;
+    }
+    #panel-1 .cycle .chip{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+  }
+.sublist.smaller-font li button.sublink { font-size: 0.8em; line-height: 1.2em; }
+  #panel-2 .linklist a { text-decoration: underline; text-underline-offset: 2px; }
+</style>
+<style>
+  /* Ensure section labels in panel 1 use body font */
+  #panel-1 h3{ font-family: inherit; font-weight:700; }
+/* Font alignment across pages */
+html, body { font-family: 'Montserrat', system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color:#0D1321; }
+h1, h2, h3, h4 { font-family: 'Abril Fatface', Georgia, serif; color:#0D1321; letter-spacing:.2px; }
+
+:root{
+  --ink:#0D1321;
+  --brand-dark:#1D2D44;
+  --brand-mid:#3E5C76;
+  --brand-muted:#748CAB;
+  --bg-soft:#F0EBD8;
+}
+/* buttons & links adopt palette */
+a.btn { background: var(--brand-mid); color:#F0EBD8; border:1px solid var(--brand-dark); }
+a.btn:hover{ background: var(--brand-dark); }
+/* course list & panels */
+.course-item, .panel{ border:1px solid var(--brand-muted); background:#fff; }
+.badge{ background: var(--brand-mid); color:#F0EBD8; }
+.sidenav{ border-color: var(--brand-muted); }
+.navlink.active, .navlink:hover{ background: var(--bg-soft); border-color: var(--brand-muted); }
+.sublist .sublink:hover{ background: var(--bg-soft); }
+/* callouts (use only palette) */
+.callout{ border:1px solid var(--brand-muted); background:#F0EBD8; }
+.callout.goal{ background:#F0EBD8; }
+.callout.steps{ background:#F0EBD8; }
+.callout.quality{ background:#F0EBD8; }
+.callout.tips{ background:#F0EBD8; font-style:italic; }
+/* cycle */
+.cycle{ border:2px dashed var(--brand-muted); background:#fff; color:var(--ink); }
+
+.navlink .caret{display:inline-block;margin-right:.25rem;border:6px solid transparent;border-left-color:var(--brand-muted);transform:rotate(0deg);transition:transform .15s ease}
+.navlink.active .caret{transform:rotate(90deg)}
+
+
+.cycle-steps{display:flex;flex-wrap:wrap;gap:8px;margin:.6rem 0}
+.cycle-steps .node{background:#F0EBD8;border:1px solid #748CAB;border-radius:999px;padding:.35rem .6rem;position:relative}
+.cycle-steps .node::after{content:"→";margin-left:.5rem;margin-right:.1rem;color:#3E5C76}
+.cycle-steps .node:last-child::after{content:""}
+
+
+.cycle-loop{border:1px solid #748CAB;border-radius:12px;background:#fff;padding:10px;margin:.6rem 0}
+.cycle-svg{width:100%;height:120px;display:block}
+.cycle-nodes{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:-70px;padding:0 24px}
+.cycle-nodes span{background:#F0EBD8;border:1px solid #748CAB;border-radius:999px;padding:.25rem .6rem;white-space:nowrap;font-weight:600;color:#0D1321}
+@media (max-width: 640px){ .cycle-nodes{margin-top:-60px;gap:6px} .cycle-nodes span{font-size:.9rem} }
+
+
+.cycle-wrap{border:1px solid #748CAB;border-radius:14px;background:#fff;padding:10px;margin:.6rem 0}
+.cycle-row{display:flex;gap:10px;align-items:center;flex-wrap:nowrap}
+.cycle-row.row1{justify-content:flex-start}
+.cycle-row.row2{justify-content:flex-end;flex-direction:row-reverse}
+.cycle-row:before,.cycle-row:after{content:"";display:block;height:12px;border-top:2px solid #748CAB;border-bottom:2px solid transparent;border-radius:20px;width:12px}
+.cycle-row.row1:after{flex:1;border-top-color:#748CAB}
+.cycle-row.row2:before{flex:1;border-top-color:#748CAB}
+.chip{background:#F0EBD8;color:#0D1321;border:2px solid #748CAB;border-radius:999px;padding:.3rem .7rem;font-weight:700;white-space:nowrap;position:relative}
+.chip:after{content:"→";margin-left:.4rem;color:#3E5C76}
+.row2 .chip:after{content:"←";margin-left:.4rem}
+
+
+.topic-card{border:1px solid #748CAB;border-radius:12px;background:#fff;padding:.6rem .75rem;margin:.6rem 0}
+.topic-card ul{margin:.35rem 0 .1rem 1.1rem}
+
+
+.prevnext{display:flex;justify-content:space-between;align-items:flex-start;margin:18px 0}
+.pn{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid #748CAB;border-radius:10px;padding:.6rem .8rem;background:#fff;color:#0D1321}
+.pn small{color:#748CAB;font-size:.85em}
+
+.sublist.smaller-font li button.sublink { font-size: 0.8em; line-height: 1.2em; }
+  #panel-2 .linklist a { text-decoration: underline; text-underline-offset: 2px; }
+</style>
+<style>
+  /* Ensure section labels in panel 1 use body font */
+  #panel-1 h3{ font-family: inherit; font-weight:700; }
+/* Fonts */
+html, body { font-family: 'Montserrat', system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color:#0D1321; }
+h1, h2, h3, h4 { font-family: 'Abril Fatface', Georgia, serif; color:#0D1321; letter-spacing:.2px; }
+:root{
+  --ink:#0D1321;
+  --brand-dark:#1D2D44;
+  --brand-mid:#3E5C76;
+  --brand-muted:#748CAB;
+  --bg-soft:#F0EBD8;
+}
+a.btn { background: var(--brand-mid); color:#F0EBD8; border:1px solid var(--brand-dark); }
+a.btn:hover{ background: var(--brand-dark); }
+.course-item, .panel{ border:1px solid var(--brand-muted); background:#fff; }
+.badge{ background: var(--brand-mid); color:#F0EBD8; }
+.sidenav{ border-color: var(--brand-muted); }
+.navlink.active, .navlink:hover{ background: var(--bg-soft); border-color: var(--brand-muted); }
+.sublist .sublink:hover{ background: var(--bg-soft); }
+.callout{ border:1px solid var(--brand-muted); background:#F0EBD8; }
+.cycle{ border:2px dashed var(--brand-muted); background:#fff; color:var(--ink); padding:.6rem .8rem; border-radius:10px; }
+.prevnext{display:flex;justify-content:space-between;align-items:flex-start;margin:18px 0}
+.prevnext a{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid var(--brand-muted);border-radius:10px;padding:.6rem .8rem;background:#fff}
+.prevnext small{color:#748CAB}
+/* RACI table styling to match screenshot */
+.raci-wrap{background:#F0EBD8;padding:10px;border-radius:14px;border:1px solid var(--brand-muted)}
+.raci-table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--brand-muted);border-radius:12px;overflow:hidden;background:#fff}
+.raci-table th{background:#fff; font-weight:700}
+.raci-table th, .raci-table td{padding:.65rem .75rem;border-bottom:1px solid #e6e1d4;border-right:1px solid #e6e1d4}
+.raci-table th:last-child, .raci-table td:last-child{border-right:0}
+.raci-table tr:nth-child(odd) td{background:#fbfaf6}
+.legend{margin:.4rem 0 .8rem 0}
+.legend strong{font-weight:700}
+/* Sidebar toggle caret appears only when section has children */
+.navlink[data-has-children="true"] .caret{display:inline-block;margin-right:.25rem;border:6px solid transparent;border-left-color:var(--brand-muted);transform:rotate(0deg);transition:transform .15s ease}
+.navlink[data-has-children="true"].expanded .caret{transform:rotate(90deg)}
+
+.cycle-steps{display:flex;flex-wrap:wrap;gap:8px;margin:.6rem 0}
+.cycle-steps .node{background:#F0EBD8;border:1px solid #748CAB;border-radius:999px;padding:.35rem .6rem;position:relative}
+.cycle-steps .node::after{content:"→";margin-left:.5rem;margin-right:.1rem;color:#3E5C76}
+.cycle-steps .node:last-child::after{content:""}
+
+
+.cycle-loop{border:1px solid #748CAB;border-radius:12px;background:#fff;padding:10px;margin:.6rem 0}
+.cycle-svg{width:100%;height:120px;display:block}
+.cycle-nodes{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:-70px;padding:0 24px}
+.cycle-nodes span{background:#F0EBD8;border:1px solid #748CAB;border-radius:999px;padding:.25rem .6rem;white-space:nowrap;font-weight:600;color:#0D1321}
+@media (max-width: 640px){ .cycle-nodes{margin-top:-60px;gap:6px} .cycle-nodes span{font-size:.9rem} }
+
+
+.cycle-wrap{border:1px solid #748CAB;border-radius:14px;background:#fff;padding:10px;margin:.6rem 0}
+.cycle-row{display:flex;gap:10px;align-items:center;flex-wrap:nowrap}
+.cycle-row.row1{justify-content:flex-start}
+.cycle-row.row2{justify-content:flex-end;flex-direction:row-reverse}
+.cycle-row:before,.cycle-row:after{content:"";display:block;height:12px;border-top:2px solid #748CAB;border-bottom:2px solid transparent;border-radius:20px;width:12px}
+.cycle-row.row1:after{flex:1;border-top-color:#748CAB}
+.cycle-row.row2:before{flex:1;border-top-color:#748CAB}
+.chip{background:#F0EBD8;color:#0D1321;border:2px solid #748CAB;border-radius:999px;padding:.3rem .7rem;font-weight:700;white-space:nowrap;position:relative}
+.chip:after{content:"→";margin-left:.4rem;color:#3E5C76}
+.row2 .chip:after{content:"←";margin-left:.4rem}
+
+
+.topic-card{border:1px solid #748CAB;border-radius:12px;background:#fff;padding:.6rem .75rem;margin:.6rem 0}
+.topic-card ul{margin:.35rem 0 .1rem 1.1rem}
+
+
+.prevnext{display:flex;justify-content:space-between;align-items:flex-start;margin:18px 0}
+.pn{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid #748CAB;border-radius:10px;padding:.6rem .8rem;background:#fff;color:#0D1321}
+.pn small{color:#748CAB;font-size:.85em}
+
+.sublist.smaller-font li button.sublink { font-size: 0.8em; line-height: 1.2em; }
+  #panel-2 .linklist a { text-decoration: underline; text-underline-offset: 2px; }
+</style>
+<style>
+  /* Ensure section labels in panel 1 use body font */
+  #panel-1 h3{ font-family: inherit; font-weight:700; }
+/* Unify 5) visuals: neutral panels (no yellow cards) */
+#panel-5 .callout, [id^="panel-5-"] .callout{ background:#fff; border:1px solid #748CAB; }
+
+.cycle-wrap{border:1px solid #748CAB;border-radius:14px;background:#fff;padding:10px;margin:.6rem 0}
+.cycle-row{display:flex;gap:10px;align-items:center;flex-wrap:nowrap}
+.cycle-row.row1{justify-content:flex-start}
+.cycle-row.row2{justify-content:flex-end;flex-direction:row-reverse}
+.cycle-row:before,.cycle-row:after{content:"";display:block;height:12px;border-top:2px solid #748CAB;border-bottom:2px solid transparent;border-radius:20px;width:12px}
+.cycle-row.row1:after{flex:1;border-top-color:#748CAB}
+.cycle-row.row2:before{flex:1;border-top-color:#748CAB}
+.chip{background:#F0EBD8;color:#0D1321;border:2px solid #748CAB;border-radius:999px;padding:.3rem .7rem;font-weight:700;white-space:nowrap;position:relative}
+.chip:after{content:"→";margin-left:.4rem;color:#3E5C76}
+.row2 .chip:after{content:"←";margin-left:.4rem}
+
+
+.topic-card{border:1px solid #748CAB;border-radius:12px;background:#fff;padding:.6rem .75rem;margin:.6rem 0}
+.topic-card ul{margin:.35rem 0 .1rem 1.1rem}
+
+
+.prevnext{display:flex;justify-content:space-between;align-items:flex-start;margin:18px 0}
+.pn{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid #748CAB;border-radius:10px;padding:.6rem .8rem;background:#fff;color:#0D1321}
+.pn small{color:#748CAB;font-size:.85em}
+
+.sublist.smaller-font li button.sublink { font-size: 0.8em; line-height: 1.2em; }
+  #panel-2 .linklist a { text-decoration: underline; text-underline-offset: 2px; }
+</style>
+<style>
+  /* Ensure section labels in panel 1 use body font */
+  #panel-1 h3{ font-family: inherit; font-weight:700; }
+.prevnext{display:flex;justify-content:space-between;align-items:flex-start;margin:18px 0}
+.prevnext .pn{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid #748CAB;border-radius:10px;padding:.6rem .8rem;background:#fff;color:#0D1321}
+.prevnext small{color:#748CAB;font-size:.85em}
+
+.cycle-wrap{border:1px solid #748CAB;border-radius:14px;background:#fff;padding:10px;margin:.6rem 0}
+.cycle-row{display:flex;gap:10px;align-items:center;flex-wrap:nowrap}
+.cycle-row.row1{justify-content:flex-start}
+.cycle-row.row2{justify-content:flex-end;flex-direction:row-reverse}
+.cycle-row:before,.cycle-row:after{content:"";display:block;height:12px;border-top:2px solid #748CAB;border-bottom:2px solid transparent;border-radius:20px;width:12px}
+.cycle-row.row1:after{flex:1;border-top-color:#748CAB}
+.cycle-row.row2:before{flex:1;border-top-color:#748CAB}
+.chip{background:#F0EBD8;color:#0D1321;border:2px solid #748CAB;border-radius:999px;padding:.3rem .7rem;font-weight:700;white-space:nowrap;position:relative}
+.chip:after{content:"→";margin-left:.4rem;color:#3E5C76}
+.row2 .chip:after{content:"←";margin-left:.4rem}
+
+
+.topic-card{border:1px solid #748CAB;border-radius:12px;background:#fff;padding:.6rem .75rem;margin:.6rem 0}
+.topic-card ul{margin:.35rem 0 .1rem 1.1rem}
+
+
+.prevnext{display:flex;justify-content:space-between;align-items:flex-start;margin:18px 0}
+.pn{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid #748CAB;border-radius:10px;padding:.6rem .8rem;background:#fff;color:#0D1321}
+.pn small{color:#748CAB;font-size:.85em}
+
+.sublist.smaller-font li button.sublink { font-size: 0.8em; line-height: 1.2em; }
+  #panel-2 .linklist a { text-decoration: underline; text-underline-offset: 2px; }
+</style>
+<style>
+  /* Ensure section labels in panel 1 use body font */
+  #panel-1 h3{ font-family: inherit; font-weight:700; }.nav a.navlink[aria-current="page"]{background:rgba(62,92,118,.17); color:var(--deep); font-weight:600}.sublist.smaller-font li button.sublink { font-size: 0.8em; line-height: 1.2em; }
+  #panel-2 .linklist a { text-decoration: underline; text-underline-offset: 2px; }
+</style>
+<style>
+  /* Ensure section labels in panel 1 use body font */
+  #panel-1 h3{ font-family: inherit; font-weight:700; }.sidenav .sublist.smaller-font .sublink{font-size:0.85rem !important; line-height:1.2 !important;}  #panel-2 .linklist a { text-decoration: underline; text-underline-offset: 2px; }
+</style><style>
+  /* Ensure section labels in panel 1 use body font */
+  #panel-1 h3{ font-family: inherit; font-weight:700; }.navlink .caret{display:none !important;}  #panel-2 .linklist a { text-decoration: underline; text-underline-offset: 2px; }
+</style></head><body>
+<header class="site">
+<div class="container nav">
+<div class="brand"><span class="kicker">BMO</span><strong>Training Hub</strong></div>
+<span class="spacer"></span>
+<nav style="flex-wrap:nowrap; white-space:nowrap; display:flex; gap:10px">
+<a class="navlink" href="../index.html">Home</a>
+<a aria-current="page" class="navlink active" href="../training.html">Training</a>
+<a class="navlink" href="../capital.html">Capital Season</a>
+<a class="navlink" href="../sop-tor.html">SOP &amp; TOR</a>
+<a class="navlink" href="../projects.html">Projects</a>
+<a class="navlink" href="../quiz.html">Quiz</a>
+<a class="navlink" href="../faq.html">FAQ &amp; Contact</a>
+</nav>
+</div>
+</header>
+<main><div class="container">
+<a class="btn" href="additional-approvals.html">← Back to Additional Approvals and Budget Estimates</a>
+<h1>Additional Approvals and Budget Estimates</h1>
+<button class="btn openbtn" onclick="document.querySelector('.sidenav').classList.toggle('open')">Toggle contents</button>
+<div class="layout">
+<nav aria-label="Course contents" class="sidenav"><ul><li><button class="navlink" data-section="1">1) Scope &amp; Outcomes</button></li><li><button class="navlink" data-section="2">2) Building Infrastructure Readiness</button></li><li><button class="navlink" data-section="3">3) I-PASS Request</button></li><li><button class="navlink" data-section="4">4) Privacy Impact Assessment (PIA) &amp; STRA</button></li><li><button class="navlink" data-section="5">5) Step‑by‑Step — From Vetting to Go‑Live</button></li><li><button class="navlink" data-section="6">6) First‑Week Practice</button></li></ul></nav><div class="content"><section class="panel" id="panel-1">
+<h2>1) Scope &amp; Outcomes</h2>
+<div class="card">
+<p><strong>Applies to:</strong> all capital/equipment requests with any of the following:</p>
+<ul>
+<li>New equipment requires large footprint or new/additional electricity or HVAC needs.</li>
+<li>Replacement equipment requires deinstallation and reinstallation.</li>
+<li>Any equipment request requires room renovation or reconfiguration.</li>
+<li>Any request that FMO noted “Yes” for Budget Estimate.</li>
+<li>Device connects to the network or requestor noted at an “Integrated System”.</li>
+<li>Device that stores/transmits patient data or requires vendor remote support.</li>
+<li>Device that requires additional storage solutions.</li>
+<li>New software introduced for/as the equipment requested.</li>
+<li>New cloud/SaaS component or data leaving PHSA.</li>
+<li>Any request that Clinical Informatics noted “No” for Operating Environment, or “Yes” for Storage.</li>
+</ul>
+</div>
+<div class="card"><p><strong>Outcome:</strong> the item is installable and operatable on our building and IT infrastructure with no unresolved concerns by any key impacted partners involved before we raise a PO.</p></div>
+</section><section class="panel" id="panel-2">
+<h2>2) Building Infrastructure Readiness</h2>
+<div class="card"><h3>Power &amp; Facilities</h3>
+<ul>
+<li>Electrical: outlets, dedicated circuits, UPS/conditioning if required; plug type fits; breaker capacity.</li>
+<li>Heat/ventilation: device BTU output; room HVAC and airflow.</li>
+<li>Physical: space, clearances, ceiling/wall mounts/anchoring, floor load, casters/ramps.</li>
+</ul>
+</div>
+<div class="card"><h3>Scope Validation</h3>
+<ul>
+<li>FMO: any equipment to be installed in the Ambulatory Care Building, 1982 Building, or Shaughnessy Building.</li>
+<li>GMO: any equipment to be installed in the Teck Acute Care Center (TACC) Building.</li>
+</ul>
+</div>
+<div class="card"><h3>Additional Engagement</h3>
+<div class="grid two">
+<div class="card">
+<h4>FMO</h4>
+<ul>
+<li>Room Assessment</li>
+<li>Feasibility Study</li>
+<li>PIR Request</li>
+<li>1533 Budget Estimate</li>
+</ul>
+</div>
+<div class="card">
+<h4>GMO</h4>
+<ul>
+<li>Room Assessment</li>
+<li>Minor Works Request</li>
+<li>Minor Works Budget Estimate</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="card"><h3>Budget Estimates</h3>
+<ul>
+<li>During funding presentation or submission season, we would have to include any construction or renovation related costing with the request to ensure sufficient funding received for full implementation.</li>
+<li>Any delay in receiving a confirmed Budget Estimate would require leadership escalation.</li>
+<li>For any time constraint, we accept email recorded high-level budget estimate to be used as reference.</li>
+<li>For FMO: only acceptable email confirmation from Robin Ng.</li>
+<li>For GMO: only acceptable email confirmation from Reza Raminafshar</li>
+</ul>
+</div>
+</section><section class="panel" id="panel-3">
+<h2>3) I-PASS Request</h2>
+<div class="card"><h3>Network &amp; Identity</h3>
+<ul>
+<li>Port/VLAN assignment; static IP/DHCP; DNS entries.</li>
+<li>Directory integration (AD/Azure AD) or app‑local accounts; MFA if remote.</li>
+<li>Certificates (server, client); TLS versions; time sync (NTP).</li>
+<li>Interfaces (HL7/DICOM/REST/CSV); orders/results flow and identifiers; PACS/VNA if imaging.</li>
+<li>Remote support: method, broker, pre‑approved IPs; sign‑in/out procedure.</li>
+</ul>
+</div>
+<div class="card"><h3>Server/Hosting</h3>
+<ul>
+<li>Appliance/VM specs; hypervisor support; OS &amp; DB versions.</li>
+<li>Backups (policy, location, restore test plan); monitoring (up/down, capacity).</li>
+<li>Patch window and maintenance runway.</li>
+</ul>
+</div>
+<div class="card"><h3>Operations &amp; Support</h3>
+<ul>
+<li>Who owns: application admin, patching, backups, incident response.</li>
+<li>On‑call/escalation: vendor vs PHSA; contact lists and SLAs.</li>
+<li>In‑service plan for users; SOPs for downtime/contingency.</li>
+</ul>
+</div>
+<div class="card"><h3>Scope Validation</h3>
+<ul>
+<li>Clinical Informatics: verify IT needs and internal integration CST connection.</li>
+<li>Biomed: confirm IT support needs and configuration support at installation.</li>
+<li>PACS: configuration support and integration support for clinical team.</li>
+<li>PDHIS: initiate and complete all IT requests submitted with triage.</li>
+<li>CTIS: intake requests and present budget estimates/ solution delivery proposals.</li>
+<li>Privacy Office: review PIA form completed by us and approve privacy concerns.</li>
+<li>Security Office: review STRA form completed by us and approve security concerns.</li>
+<li>Network Access: complete any network connection request for modalities.</li>
+</ul>
+</div>
+<div class="card"><h3>Engagement Process</h3>
+<div class="card group-card">
+<div class="card"><h3>I-PASS</h3>
+<ul>
+<li>I-PASS</li>
+<li>Clinical Informatics noted for additional IT involvements are need.</li>
+<li>Engage PDHIS on reviewing the request for next steps guidance.</li>
+<li>Submit I-PASS when requested to initiate PDHIS review.</li>
+<li>Submit IAF when a Budget Estimate or SDP is required.</li>
+<li>IAF intake meeting to assign Proposal Manager to the request.</li>
+<li>Initial meeting for CTIS team to understand the project scope.</li>
+</ul>
+<h4>Depending on the need:</h4>
+<div class="grid two">
+<div class="card"><h4>Budget Estimate</h4>
+<ul><li>Budget Estimate</li><li>Draft Budget Estimate for review</li><li>BE will include 30% contingency</li></ul>
+</div>
+<div class="card"><h4>Implementation SDP</h4>
+<ul><li>Implementation SDP</li><li>Proposal Manager will review the request</li><li>Proposal Manager will draft the Consultation SDP first</li><li>Financial and Business sign off on CSDP</li><li>Subsequent meetings to fully understand scope and involvement</li><li>When funding secured – reinitiate IAF for project ISDP</li><li>Debit memos will be issued to CSDP charges</li><li>Full delivery and timeline confirmation</li><li>Proposal Manager present the final ISDP for approval</li></ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section><section class="panel" id="panel-4">
+<h2>4) Privacy Impact Assessment (PIA) &amp; Security Threat Risk Assessment (STRA)</h2>
+<div class="card"><h3>Privacy Review</h3>
+<ul>
+<li>PDHIS instruct to engage for Privacy Review.</li>
+<li>Verify if previous PIA has been completed for reference.</li>
+<li>Previous PIA for other HA can also be applicable to PHSA.</li>
+<li>Complete PIA form with requestor’s support.</li>
+<li>Submit completed PIA to Privacy Office.</li>
+<li>Privacy Advisor will be assigned to support with each case.</li>
+<li>Fully review the request involves agent’s coordination with vendor and requestor.</li>
+<li>All Privacy concerns resolved, and a full review documentation is shared.</li>
+<li>Client and Privacy Advisor sign-off.</li>
+</ul>
+</div>
+<div class="card"><h3>Security Review</h3>
+<ul>
+<li>PDHIS instruct to engage for Security Review.</li>
+<li>Complete Cybersecurity and Consultation request with requestor’s support.</li>
+<li>Security Advisor will be assigned to support with each case.</li>
+<li>If needed, a full Security review will be requested.</li>
+<li>Fully review the request involves agent’s coordination with vendor and requestor.</li>
+<li>All Security concerns resolved, and a full review documentation is shared.</li>
+<li>Client and Security Advisor sign-off.</li>
+</ul>
+</div>
+<div class="card"><h3>When to trigger</h3>
+<ul>
+<li>New system/device that collects, uses, discloses, stores, or provides access to personal information (incl. images, waveforms, logs with identifiers).</li>
+<li>New or materially changed system, cloud/SaaS, vendor remote access, or integration to PHSA systems.</li>
+</ul>
+</div>
+<div class="card"><h3>PIA — privacy compliance &amp; risk</h3>
+<ul>
+<li>Confirms lawful authority, data elements, use/disclosure, consent/notice, retention, data residency, and safeguards.</li>
+<li>Required for public bodies in B.C. before implementing initiatives that handle personal information.</li>
+</ul>
+</div>
+<div class="card"><h3>STRA — security risk &amp; controls</h3>
+<ul>
+<li>Identifies threats, vulnerabilities, risks, and treatments for the system/implementation.</li>
+<li>Results feed into security architecture, contracts, and go‑live conditions.</li>
+</ul>
+</div>
+<div class="card"><h3>Typical workflow at C&amp;W (who does what)</h3>
+<ul>
+<li><strong>BMO Agent:</strong> flags the need; collects vendor security/privacy artifacts; opens intake with IMITS/CI and Privacy/Security; tracks to closure.</li>
+<li><strong>Vendor:</strong> completes security questionnaire; provides architecture, encryption, hosting/data residency, backup/DR, support model, penetration/security test summaries, and sub‑processor list.</li>
+<li><strong>Privacy Office / Security (IMITS):</strong> confirms PIA/STRA scope, templates, and approvals; records risks and treatment plan.</li>
+</ul>
+</div>
+<div class="card"><h3>Artifacts to request from vendor</h3>
+<ul>
+<li>Data flow (diagram), hosting location(s), data classification.</li>
+<li>User roles/auth, audit logs, encryption at rest/in transit.</li>
+<li>Remote access method (VPN, broker, TLS, MFA), ports/protocols.</li>
+<li>Patching and vulnerability management cadence.</li>
+<li>Backup/DR RPO/RTO; support hours; incident response.</li>
+<li>Privacy addendum and sub‑processors with locations.</li>
+</ul>
+</div>
+<div class="card"><h3>Naming &amp; filing</h3>
+<ul>
+<li>CWBMO-### Vendor Security Questionnaire</li>
+<li>CWBMO-### Data Flow Diagram</li>
+<li>CWBMO-### PIA Package</li>
+<li>CWBMO-### STRA Package</li>
+</ul>
+</div>
+</section><section class="panel" id="panel-5">
+<h2>5) Step‑by‑Step — From Vetting to Go‑Live</h2>
+<div class="card">
+<ul>
+<li>Flag the need for PIR/MW/IPASS/PIA/STRA as soon as the request mentions renovation/construction/integration/software/network/data.</li>
+<li>Open PIR/MW intake with request details and requestor comments.</li>
+<li>Open IPASS intake with vendor security/architecture docs; request PIA/STRA scoping.</li>
+<li>Run the Checklist with support services; close gaps (power, ports, mounts, VLANs, backups).</li>
+<li>Record conditions (e.g., “MFA required for remote support”, “PHSA‑managed backups”) in the Request Progress.</li>
+<li>Pre‑install huddle (vendor + Biomed + CI/FMO + site): confirm dates, access, downtime, test plan, and rollback.</li>
+<li>In‑service users; capture attendance; file evidence.</li>
+</ul>
+</div>
+</section><section class="panel" id="panel-6">
+<h2>6) First‑Week Practice</h2>
+<div class="card">
+<ul>
+<li>Familiarize with all forms and additional engagement requests mentioned in this course.</li>
+<li>Walk through the engagement checklist on a new case; identify at least 3 infra questions to ask different key impacted parties.</li>
+<li>Able to draft out the roadmap of completing a complex project request.</li>
+</ul>
+</div>
+</section><div aria-label="Section pager" class="section-pager" role="navigation">
+<button class="pager-btn prev" type="button">
+<span class="kicker">Previous</span>
+<span class="subtitle" id="pager-prev-label"></span>
+</button>
+<button class="pager-btn next" type="button">
+<span class="kicker">Next</span>
+<span class="subtitle" id="pager-next-label"></span>
+</button>
+</div></div>
+</div>
+</div>
+</main>
+<script>
+</script>
+<script>
+</script>
+<script>
+</script>
+<footer class="site">
+<div class="container">
+<p>© 2025 For Business Management Office Internal Use Only.</p>
+</div>
+</footer>
+<script>
+(function(){
+  // Helpers
+  function $(sel, ctx){ return (ctx||document).querySelector(sel); }
+  function $all(sel, ctx){ return Array.from((ctx||document).querySelectorAll(sel)); }
+
+  // Show a top-level section, manage active states and sublist
+  window.showSection = function(n){
+    $all('.panel').forEach(function(p){ p.style.display = (p.id === 'panel-'+n ? 'block' : 'none'); });
+    $all('.navlink').forEach(function(b){
+      b.classList.toggle('active', b.getAttribute('data-section')===String(n));
+      b.classList.remove('open');
+    });
+    // Hide all sublists; show only the one for the active parent (if any)
+    $all('.sublist').forEach(function(s){ s.style.display='none'; });
+    var sl = $('.sublist[data-parent="'+n+'"]');
+    if(sl){
+      sl.style.display='block';
+      var parentBtn = $('.navlink[data-section="'+n+'"]');
+      if(parentBtn){ parentBtn.classList.add('open'); }
+    }
+    // Scroll to top for clarity
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  };
+
+  // Init from URL (?s and ?stage)
+  var params = new URLSearchParams(location.search);
+  var sec = params.get('s') || '1';
+  var stage = params.get('stage');
+  showSection(sec);
+  if (sec === '5' && stage){
+    var acc = $('.acc[data-stage="'+stage+'"]');
+    if (acc){ acc.setAttribute('open',''); acc.scrollIntoView({behavior:'smooth', block:'start'}); }
+  }
+
+  // Single delegated click handler for the whole sidenav
+  var sidenav = $('.sidenav');
+  if (sidenav){
+    sidenav.addEventListener('click', function(e){
+      // If caret inside 5) is clicked, toggle sublist only
+      var caret = e.target.closest('.caret');
+      if (caret){
+        var parentBtn = caret.closest('.navlink');
+        if (parentBtn && parentBtn.getAttribute('data-section') === '5'){
+          var sub = $('.sublist[data-parent="5"]');
+          if (sub){
+            var open = (sub.style.display === 'block');
+            sub.style.display = open ? 'none' : 'block';
+            parentBtn.classList.toggle('open', !open);
+          }
+          e.stopPropagation();
+          e.preventDefault();
+          return;
+        }
+      }
+
+      // Top-level item clicked
+      var navBtn = e.target.closest('.navlink');
+      if (navBtn){
+        var n = navBtn.getAttribute('data-section');
+        if (n){ showSection(n); }
+        e.preventDefault();
+        return;
+      }
+
+      // Sub-item clicked (5.1 - 5.9)
+      var subBtn = e.target.closest('.sublink');
+      if (subBtn){
+        var s = subBtn.getAttribute('data-stage');
+        showSection('5');
+        if (s){
+          var acc2 = $('.acc[data-stage="'+s+'"]');
+          if (acc2){ acc2.setAttribute('open',''); acc2.scrollIntoView({behavior:'smooth', block:'start'}); }
+        }
+        e.preventDefault();
+        return;
+      }
+    });
+  }
+})();
+</script>
+<script>
+(function(){
+    var TITLES = { 1:"1) Scope & Outcomes", 2:"2) Building Infrastructure Readiness", 3:"3) I-PASS Request", 4:"4) Privacy Impact Assessment (PIA) & STRA", 5:"5) Step‑by‑Step — From Vetting to Go‑Live", 6:"6) First‑Week Practice" };
+
+  function clamp(n){ n = Number(n); if(n<1) return 1; if(n>6) return 6; return n; }
+
+  var _origShow = window.showSection;
+  window.showSection = function(n){
+    n = String(n);
+    if (typeof _origShow === 'function') { _origShow(n); }
+    updatePager(Number(n));
+    try {
+      var params = new URLSearchParams(location.search);
+      params.set('s', String(n));
+      history.replaceState(null, "", location.pathname + "?" + params.toString());
+    } catch(e){}
+  };
+
+  function updatePager(n){
+    var prev = clamp(n-1);
+    var next = clamp(n+1);
+    var prevLbl = document.getElementById('pager-prev-label');
+    var nextLbl = document.getElementById('pager-next-label');
+    if(prevLbl) prevLbl.textContent = TITLES[prev] || "—";
+    if(nextLbl) nextLbl.textContent = TITLES[next] || "—";
+    var prevBtn = document.querySelector('.section-pager .prev');
+    var nextBtn = document.querySelector('.section-pager .next');
+    if(prevBtn){
+      prevBtn.disabled = (n<=1);
+      prevBtn.onclick = function(){ if(n>1) window.showSection(String(n-1)); };
+    }
+    if(nextBtn){
+      nextBtn.disabled = (n>=6);
+      nextBtn.onclick = function(){ if(n<6) window.showSection(String(n+1)); };
+    }
+  }
+
+  var params = new URLSearchParams(location.search);
+  var sec = Number(params.get('s') || document.querySelector('.navlink.active')?.getAttribute('data-section') || 1);
+  updatePager(sec);
+})();
+</script>
+</body></html>

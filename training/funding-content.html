@@ -1,0 +1,653 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<title>Funding Management – Coding World — Content</title>
+<style>
+  /* Ensure section labels in panel 1 use body font */
+  #panel-1 h3{ font-family: inherit; font-weight:700; }
+.layout{display:grid;grid-template-columns:280px 1fr;gap:16px}
+@media (max-width:980px){ .layout{grid-template-columns:1fr} .sidenav{position:fixed;inset:0 0 auto 0;background:#fff;transform:translateY(-100%);transition:.2s;padding:10px;border-bottom:1px solid rgba(0,0,0,.07);z-index:60} .sidenav.open{transform:translateY(0)} .openbtn{display:inline-block} }
+.sidenav{border:1px solid rgba(0,0,0,.07);border-radius:12px;padding:10px;position:sticky;top:70px;height:calc(100vh - 90px);overflow:auto}
+.openbtn{display:none;margin-bottom:10px}
+.sidenav ul{list-style:none;padding:0;margin:0}
+.navlink{display:block;width:100%;text-align:left;padding:.55rem .6rem;border-radius:8px;border:1px solid transparent;background:transparent;cursor:pointer}
+.navlink.active, .navlink:hover{background:#f3f4f6;border-color:#e5e7eb}
+.sublist{display:none;margin:.25rem 0 .5rem 1rem;}
+.sublist .sublink{padding:.35rem .45rem;margin:.15rem 0;border-radius:6px;border:1px solid transparent;background:transparent;cursor:pointer}
+.sublist .sublink:hover{background:#f3f4f6}
+.panel{border:1px solid rgba(0,0,0,.07);border-radius:12px;padding:14px;background:#fff}
+.acc summary{cursor:pointer;font-weight:600}
+.acc[open] summary{background:#f9fafb;padding:.3rem .4rem;border-radius:8px}
+
+/* Readability callouts (neutral palette) */
+.callout{padding:.6rem .8rem;margin:.6rem 0;border-radius:8px;border:1px solid rgba(0,0,0,.07);background:#f9fafb}
+.callout.goal{background:#f5faf7}
+.callout.steps{background:#f7f9ff}
+.callout.quality{background:#fffaf2}
+.callout.tips{background:#f6fbff;font-style:italic}
+.cycle{border:1px dashed rgba(0,0,0,.15);border-radius:10px;padding:.6rem .8rem;margin:.5rem 0;background:#ffffff}
+
+
+.prevnext{display:flex;justify-content:space-between;align-items:flex-start;margin:18px 0}
+.prevnext a{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid rgba(0,0,0,.07);border-radius:10px;padding:.6rem .8rem;background:#fff}
+.prevnext small{color:#6b7280}
+
+
+.navlink .caret{display:inline-block;margin-right:.25rem;border:6px solid transparent;border-left-color:var(--brand-muted);transform:rotate(0deg);transition:transform .15s ease}
+.navlink.active .caret{transform:rotate(90deg)}
+
+
+.cycle-steps{display:flex;flex-wrap:wrap;gap:8px;margin:.6rem 0}
+.cycle-steps .node{background:#F0EBD8;border:1px solid #748CAB;border-radius:999px;padding:.35rem .6rem;position:relative}
+.cycle-steps .node::after{content:"→";margin-left:.5rem;margin-right:.1rem;color:#3E5C76}
+.cycle-steps .node:last-child::after{content:""}
+
+
+.cycle-loop{border:1px solid #748CAB;border-radius:12px;background:#fff;padding:10px;margin:.6rem 0}
+.cycle-svg{width:100%;height:120px;display:block}
+.cycle-nodes{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:-70px;padding:0 24px}
+.cycle-nodes span{background:#F0EBD8;border:1px solid #748CAB;border-radius:999px;padding:.25rem .6rem;white-space:nowrap;font-weight:600;color:#0D1321}
+@media (max-width: 640px){ .cycle-nodes{margin-top:-60px;gap:6px} .cycle-nodes span{font-size:.9rem} }
+
+
+.cycle-wrap{border:1px solid #748CAB;border-radius:14px;background:#fff;padding:10px;margin:.6rem 0}
+.cycle-row{display:flex;gap:10px;align-items:center;flex-wrap:nowrap}
+.cycle-row.row1{justify-content:flex-start}
+.cycle-row.row2{justify-content:flex-end;flex-direction:row-reverse}
+.cycle-row:before,.cycle-row:after{content:"";display:block;height:12px;border-top:2px solid #748CAB;border-bottom:2px solid transparent;border-radius:20px;width:12px}
+.cycle-row.row1:after{flex:1;border-top-color:#748CAB}
+.cycle-row.row2:before{flex:1;border-top-color:#748CAB}
+.chip{background:#F0EBD8;color:#0D1321;border:2px solid #748CAB;border-radius:999px;padding:.3rem .7rem;font-weight:700;white-space:nowrap;position:relative}
+.chip:after{content:"→";margin-left:.4rem;color:#3E5C76}
+.row2 .chip:after{content:"←";margin-left:.4rem}
+
+
+.topic-card{border:1px solid #748CAB;border-radius:12px;background:#fff;padding:.6rem .75rem;margin:.6rem 0}
+.topic-card ul{margin:.35rem 0 .1rem 1.1rem}
+
+
+.prevnext{display:flex;justify-content:space-between;align-items:flex-start;margin:18px 0}
+.pn{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid #748CAB;border-radius:10px;padding:.6rem .8rem;background:#fff;color:#0D1321}
+.pn small{color:#748CAB;font-size:.85em}
+
+
+  /* Fix arrows: ensure exactly one arrow per step, and none on the last chip */
+  #panel-1 .chip::after{ content: none !important; }  /* kill any global decorative arrows */
+  #panel-1 .cycle .chip:last-child::after{ content: none !important; }
+  #panel-1 .cycle{ text-align: left; } /* prevent text-justify look */
+
+  /* Cleaner distribution: equal-width pills in a 5-column grid on wide screens */
+  @media (min-width: 980px){
+    #panel-1 .cycle{
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px 16px;
+      align-items: center;
+    }
+    #panel-1 .cycle .chip{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+  }
+.sublist.smaller-font li button.sublink { font-size: 0.8em; line-height: 1.2em; }
+  #panel-2 .linklist a { text-decoration: underline; text-underline-offset: 2px; }
+</style>
+<style>
+  /* Ensure section labels in panel 1 use body font */
+  #panel-1 h3{ font-family: inherit; font-weight:700; }
+/* Font alignment across pages */
+html, body { font-family: 'Montserrat', system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color:#0D1321; }
+h1, h2, h3, h4 { font-family: 'Abril Fatface', Georgia, serif; color:#0D1321; letter-spacing:.2px; }
+
+:root{
+  --ink:#0D1321;
+  --brand-dark:#1D2D44;
+  --brand-mid:#3E5C76;
+  --brand-muted:#748CAB;
+  --bg-soft:#F0EBD8;
+}
+/* buttons & links adopt palette */
+a.btn { background: var(--brand-mid); color:#F0EBD8; border:1px solid var(--brand-dark); }
+a.btn:hover{ background: var(--brand-dark); }
+/* course list & panels */
+.course-item, .panel{ border:1px solid var(--brand-muted); background:#fff; }
+.badge{ background: var(--brand-mid); color:#F0EBD8; }
+.sidenav{ border-color: var(--brand-muted); }
+.navlink.active, .navlink:hover{ background: var(--bg-soft); border-color: var(--brand-muted); }
+.sublist .sublink:hover{ background: var(--bg-soft); }
+/* callouts (use only palette) */
+.callout{ border:1px solid var(--brand-muted); background:#F0EBD8; }
+.callout.goal{ background:#F0EBD8; }
+.callout.steps{ background:#F0EBD8; }
+.callout.quality{ background:#F0EBD8; }
+.callout.tips{ background:#F0EBD8; font-style:italic; }
+/* cycle */
+.cycle{ border:2px dashed var(--brand-muted); background:#fff; color:var(--ink); }
+
+.navlink .caret{display:inline-block;margin-right:.25rem;border:6px solid transparent;border-left-color:var(--brand-muted);transform:rotate(0deg);transition:transform .15s ease}
+.navlink.active .caret{transform:rotate(90deg)}
+
+
+.cycle-steps{display:flex;flex-wrap:wrap;gap:8px;margin:.6rem 0}
+.cycle-steps .node{background:#F0EBD8;border:1px solid #748CAB;border-radius:999px;padding:.35rem .6rem;position:relative}
+.cycle-steps .node::after{content:"→";margin-left:.5rem;margin-right:.1rem;color:#3E5C76}
+.cycle-steps .node:last-child::after{content:""}
+
+
+.cycle-loop{border:1px solid #748CAB;border-radius:12px;background:#fff;padding:10px;margin:.6rem 0}
+.cycle-svg{width:100%;height:120px;display:block}
+.cycle-nodes{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:-70px;padding:0 24px}
+.cycle-nodes span{background:#F0EBD8;border:1px solid #748CAB;border-radius:999px;padding:.25rem .6rem;white-space:nowrap;font-weight:600;color:#0D1321}
+@media (max-width: 640px){ .cycle-nodes{margin-top:-60px;gap:6px} .cycle-nodes span{font-size:.9rem} }
+
+
+.cycle-wrap{border:1px solid #748CAB;border-radius:14px;background:#fff;padding:10px;margin:.6rem 0}
+.cycle-row{display:flex;gap:10px;align-items:center;flex-wrap:nowrap}
+.cycle-row.row1{justify-content:flex-start}
+.cycle-row.row2{justify-content:flex-end;flex-direction:row-reverse}
+.cycle-row:before,.cycle-row:after{content:"";display:block;height:12px;border-top:2px solid #748CAB;border-bottom:2px solid transparent;border-radius:20px;width:12px}
+.cycle-row.row1:after{flex:1;border-top-color:#748CAB}
+.cycle-row.row2:before{flex:1;border-top-color:#748CAB}
+.chip{background:#F0EBD8;color:#0D1321;border:2px solid #748CAB;border-radius:999px;padding:.3rem .7rem;font-weight:700;white-space:nowrap;position:relative}
+.chip:after{content:"→";margin-left:.4rem;color:#3E5C76}
+.row2 .chip:after{content:"←";margin-left:.4rem}
+
+
+.topic-card{border:1px solid #748CAB;border-radius:12px;background:#fff;padding:.6rem .75rem;margin:.6rem 0}
+.topic-card ul{margin:.35rem 0 .1rem 1.1rem}
+
+
+.prevnext{display:flex;justify-content:space-between;align-items:flex-start;margin:18px 0}
+.pn{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid #748CAB;border-radius:10px;padding:.6rem .8rem;background:#fff;color:#0D1321}
+.pn small{color:#748CAB;font-size:.85em}
+
+.sublist.smaller-font li button.sublink { font-size: 0.8em; line-height: 1.2em; }
+  #panel-2 .linklist a { text-decoration: underline; text-underline-offset: 2px; }
+</style>
+<style>
+  /* Ensure section labels in panel 1 use body font */
+  #panel-1 h3{ font-family: inherit; font-weight:700; }
+/* Fonts */
+html, body { font-family: 'Montserrat', system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color:#0D1321; }
+h1, h2, h3, h4 { font-family: 'Abril Fatface', Georgia, serif; color:#0D1321; letter-spacing:.2px; }
+:root{
+  --ink:#0D1321;
+  --brand-dark:#1D2D44;
+  --brand-mid:#3E5C76;
+  --brand-muted:#748CAB;
+  --bg-soft:#F0EBD8;
+}
+a.btn { background: var(--brand-mid); color:#F0EBD8; border:1px solid var(--brand-dark); }
+a.btn:hover{ background: var(--brand-dark); }
+.course-item, .panel{ border:1px solid var(--brand-muted); background:#fff; }
+.badge{ background: var(--brand-mid); color:#F0EBD8; }
+.sidenav{ border-color: var(--brand-muted); }
+.navlink.active, .navlink:hover{ background: var(--bg-soft); border-color: var(--brand-muted); }
+.sublist .sublink:hover{ background: var(--bg-soft); }
+.callout{ border:1px solid var(--brand-muted); background:#F0EBD8; }
+.cycle{ border:2px dashed var(--brand-muted); background:#fff; color:var(--ink); padding:.6rem .8rem; border-radius:10px; }
+.prevnext{display:flex;justify-content:space-between;align-items:flex-start;margin:18px 0}
+.prevnext a{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid var(--brand-muted);border-radius:10px;padding:.6rem .8rem;background:#fff}
+.prevnext small{color:#748CAB}
+/* RACI table styling to match screenshot */
+.raci-wrap{background:#F0EBD8;padding:10px;border-radius:14px;border:1px solid var(--brand-muted)}
+.raci-table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--brand-muted);border-radius:12px;overflow:hidden;background:#fff}
+.raci-table th{background:#fff; font-weight:700}
+.raci-table th, .raci-table td{padding:.65rem .75rem;border-bottom:1px solid #e6e1d4;border-right:1px solid #e6e1d4}
+.raci-table th:last-child, .raci-table td:last-child{border-right:0}
+.raci-table tr:nth-child(odd) td{background:#fbfaf6}
+.legend{margin:.4rem 0 .8rem 0}
+.legend strong{font-weight:700}
+/* Sidebar toggle caret appears only when section has children */
+.navlink[data-has-children="true"] .caret{display:inline-block;margin-right:.25rem;border:6px solid transparent;border-left-color:var(--brand-muted);transform:rotate(0deg);transition:transform .15s ease}
+.navlink[data-has-children="true"].expanded .caret{transform:rotate(90deg)}
+
+.cycle-steps{display:flex;flex-wrap:wrap;gap:8px;margin:.6rem 0}
+.cycle-steps .node{background:#F0EBD8;border:1px solid #748CAB;border-radius:999px;padding:.35rem .6rem;position:relative}
+.cycle-steps .node::after{content:"→";margin-left:.5rem;margin-right:.1rem;color:#3E5C76}
+.cycle-steps .node:last-child::after{content:""}
+
+
+.cycle-loop{border:1px solid #748CAB;border-radius:12px;background:#fff;padding:10px;margin:.6rem 0}
+.cycle-svg{width:100%;height:120px;display:block}
+.cycle-nodes{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:-70px;padding:0 24px}
+.cycle-nodes span{background:#F0EBD8;border:1px solid #748CAB;border-radius:999px;padding:.25rem .6rem;white-space:nowrap;font-weight:600;color:#0D1321}
+@media (max-width: 640px){ .cycle-nodes{margin-top:-60px;gap:6px} .cycle-nodes span{font-size:.9rem} }
+
+
+.cycle-wrap{border:1px solid #748CAB;border-radius:14px;background:#fff;padding:10px;margin:.6rem 0}
+.cycle-row{display:flex;gap:10px;align-items:center;flex-wrap:nowrap}
+.cycle-row.row1{justify-content:flex-start}
+.cycle-row.row2{justify-content:flex-end;flex-direction:row-reverse}
+.cycle-row:before,.cycle-row:after{content:"";display:block;height:12px;border-top:2px solid #748CAB;border-bottom:2px solid transparent;border-radius:20px;width:12px}
+.cycle-row.row1:after{flex:1;border-top-color:#748CAB}
+.cycle-row.row2:before{flex:1;border-top-color:#748CAB}
+.chip{background:#F0EBD8;color:#0D1321;border:2px solid #748CAB;border-radius:999px;padding:.3rem .7rem;font-weight:700;white-space:nowrap;position:relative}
+.chip:after{content:"→";margin-left:.4rem;color:#3E5C76}
+.row2 .chip:after{content:"←";margin-left:.4rem}
+
+
+.topic-card{border:1px solid #748CAB;border-radius:12px;background:#fff;padding:.6rem .75rem;margin:.6rem 0}
+.topic-card ul{margin:.35rem 0 .1rem 1.1rem}
+
+
+.prevnext{display:flex;justify-content:space-between;align-items:flex-start;margin:18px 0}
+.pn{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid #748CAB;border-radius:10px;padding:.6rem .8rem;background:#fff;color:#0D1321}
+.pn small{color:#748CAB;font-size:.85em}
+
+.sublist.smaller-font li button.sublink { font-size: 0.8em; line-height: 1.2em; }
+  #panel-2 .linklist a { text-decoration: underline; text-underline-offset: 2px; }
+</style>
+<style>
+  /* Ensure section labels in panel 1 use body font */
+  #panel-1 h3{ font-family: inherit; font-weight:700; }
+/* Unify 5) visuals: neutral panels (no yellow cards) */
+#panel-5 .callout, [id^="panel-5-"] .callout{ background:#fff; border:1px solid #748CAB; }
+
+.cycle-wrap{border:1px solid #748CAB;border-radius:14px;background:#fff;padding:10px;margin:.6rem 0}
+.cycle-row{display:flex;gap:10px;align-items:center;flex-wrap:nowrap}
+.cycle-row.row1{justify-content:flex-start}
+.cycle-row.row2{justify-content:flex-end;flex-direction:row-reverse}
+.cycle-row:before,.cycle-row:after{content:"";display:block;height:12px;border-top:2px solid #748CAB;border-bottom:2px solid transparent;border-radius:20px;width:12px}
+.cycle-row.row1:after{flex:1;border-top-color:#748CAB}
+.cycle-row.row2:before{flex:1;border-top-color:#748CAB}
+.chip{background:#F0EBD8;color:#0D1321;border:2px solid #748CAB;border-radius:999px;padding:.3rem .7rem;font-weight:700;white-space:nowrap;position:relative}
+.chip:after{content:"→";margin-left:.4rem;color:#3E5C76}
+.row2 .chip:after{content:"←";margin-left:.4rem}
+
+
+.topic-card{border:1px solid #748CAB;border-radius:12px;background:#fff;padding:.6rem .75rem;margin:.6rem 0}
+.topic-card ul{margin:.35rem 0 .1rem 1.1rem}
+
+
+.prevnext{display:flex;justify-content:space-between;align-items:flex-start;margin:18px 0}
+.pn{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid #748CAB;border-radius:10px;padding:.6rem .8rem;background:#fff;color:#0D1321}
+.pn small{color:#748CAB;font-size:.85em}
+
+.sublist.smaller-font li button.sublink { font-size: 0.8em; line-height: 1.2em; }
+  #panel-2 .linklist a { text-decoration: underline; text-underline-offset: 2px; }
+</style>
+
+<style>
+  /* Ensure section labels in panel 1 use body font */
+  #panel-1 h3{ font-family: inherit; font-weight:700; }
+.prevnext{display:flex;justify-content:space-between;align-items:flex-start;margin:18px 0}
+.prevnext .pn{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid #748CAB;border-radius:10px;padding:.6rem .8rem;background:#fff;color:#0D1321}
+.prevnext small{color:#748CAB;font-size:.85em}
+
+.cycle-wrap{border:1px solid #748CAB;border-radius:14px;background:#fff;padding:10px;margin:.6rem 0}
+.cycle-row{display:flex;gap:10px;align-items:center;flex-wrap:nowrap}
+.cycle-row.row1{justify-content:flex-start}
+.cycle-row.row2{justify-content:flex-end;flex-direction:row-reverse}
+.cycle-row:before,.cycle-row:after{content:"";display:block;height:12px;border-top:2px solid #748CAB;border-bottom:2px solid transparent;border-radius:20px;width:12px}
+.cycle-row.row1:after{flex:1;border-top-color:#748CAB}
+.cycle-row.row2:before{flex:1;border-top-color:#748CAB}
+.chip{background:#F0EBD8;color:#0D1321;border:2px solid #748CAB;border-radius:999px;padding:.3rem .7rem;font-weight:700;white-space:nowrap;position:relative}
+.chip:after{content:"→";margin-left:.4rem;color:#3E5C76}
+.row2 .chip:after{content:"←";margin-left:.4rem}
+
+
+.topic-card{border:1px solid #748CAB;border-radius:12px;background:#fff;padding:.6rem .75rem;margin:.6rem 0}
+.topic-card ul{margin:.35rem 0 .1rem 1.1rem}
+
+
+.prevnext{display:flex;justify-content:space-between;align-items:flex-start;margin:18px 0}
+.pn{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid #748CAB;border-radius:10px;padding:.6rem .8rem;background:#fff;color:#0D1321}
+.pn small{color:#748CAB;font-size:.85em}
+
+.sublist.smaller-font li button.sublink { font-size: 0.8em; line-height: 1.2em; }
+  #panel-2 .linklist a { text-decoration: underline; text-underline-offset: 2px; }
+</style>
+
+
+<style>
+  /* Ensure section labels in panel 1 use body font */
+  #panel-1 h3{ font-family: inherit; font-weight:700; }.nav a.navlink[aria-current="page"]{background:rgba(62,92,118,.17); color:var(--deep); font-weight:600}.sublist.smaller-font li button.sublink { font-size: 0.8em; line-height: 1.2em; }
+  #panel-2 .linklist a { text-decoration: underline; text-underline-offset: 2px; }
+</style>
+<style>
+  /* Ensure section labels in panel 1 use body font */
+  #panel-1 h3{ font-family: inherit; font-weight:700; }.sidenav .sublist.smaller-font .sublink{font-size:0.85rem !important; line-height:1.2 !important;}  #panel-2 .linklist a { text-decoration: underline; text-underline-offset: 2px; }
+</style><style>
+  /* Ensure section labels in panel 1 use body font */
+  #panel-1 h3{ font-family: inherit; font-weight:700; }.navlink .caret{display:none !important;}  #panel-2 .linklist a { text-decoration: underline; text-underline-offset: 2px; }
+</style><style>.panel .card{margin-bottom:1.1rem}.panel .card:last-child{margin-bottom:0}.panel p+ .card{margin-top:.8rem}</style><style>.funding-table{width:100%;border-collapse:separate;border-spacing:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);border-radius:.75rem;overflow:hidden}.funding-table thead th{background:#fafafa;font-weight:700;text-align:left;padding:14px 16px;border-bottom:1px solid rgba(0,0,0,.08)}.funding-table tbody td{padding:14px 16px;border-bottom:1px solid rgba(0,0,0,.06)}.funding-table tbody tr:last-child td{border-bottom:none}</style><style>.pager.within-content{display:flex;justify-content:space-between;gap:1rem;margin-top:1.25rem}.pager.within-content a{display:inline-block;padding:.9rem 1.2rem;border-radius:.75rem;box-shadow:0 1px 3px rgba(0,0,0,.12);background:#fff;border:1px solid rgba(31,56,88,.25)}.pager.within-content a:empty{visibility:hidden;height:0;padding:0;border:none;box-shadow:none}</style></head><body>
+<header class="site">
+  <div class="container nav">
+    <div class="brand"><span class="kicker">BMO</span><strong>Training Hub</strong></div>
+    <span class="spacer"></span>
+    <nav style="flex-wrap:nowrap; white-space:nowrap; display:flex; gap:10px">
+      <a class="navlink" href="../index.html">Home</a>
+      <a class="navlink active" aria-current="page" href="../training.html">Training</a>
+      <a class="navlink" href="../capital.html">Capital Season</a>
+      <a class="navlink" href="../sop-tor.html">SOP & TOR</a>
+      <a class="navlink" href="../projects.html">Projects</a>
+      <a class="navlink" href="../quiz.html">Quiz</a>
+      <a class="navlink" href="../faq.html">FAQ & Contact</a>
+    </nav>
+  </div>
+</header>
+<main><div class="container">
+<a class="btn" href="funding.html">← Back to Funding Management – Coding World</a>
+<h1>Funding Management – Coding World</h1>
+<button class="btn openbtn" onclick="document.querySelector('.sidenav').classList.toggle('open')">Toggle contents</button>
+<div class="layout">
+<nav class="sidenav" aria-label="Course contents"><ul><li><button class="navlink active" data-section="1">1) Understanding Funding Sources</button></li><li><button class="navlink" data-section="2">2) Funding & Reconciliation</button></li><li><button class="navlink" data-section="3">3) Funding Maintenance</button></li><li><button class="navlink" data-section="4">4) Practice Exercise</button></li></ul></nav>
+<div class="content">
+<section class="panel" id="panel-1">
+  <h2>1) Understanding Funding Sources</h2>
+  <p><em>Always confirm funding source and project code with Finance before requisition submission.</em></p>
+  <div class="card">
+    <h3>1.1 Foundation Funding (BCCHF &amp; BCWF)</h3>
+    <p>Foundation funding includes BC Children’s and BC Women’s Foundation allocations. Funds are donor-specific or part of the Annual Grant (BCCHF). Foundation Finance creates KDZ/MDZ (Children’s) or LDZ/LOZ (Women’s) codes as flow-through accounts.</p>
+    <ul>
+      <li><strong>Type:</strong> Project-specific or ad hoc funding tied to equipment or capital initiatives.</li>
+      <li><strong>Documents:</strong> Funding Letter or confirmation email; Mapping Sheet (Funding → Project Code → DeptID → Account). File as <em>CWBMO-### Funding Letter – BCCHF/BCWHF</em> under Purchasing Documents.</li>
+      <li><strong>Process:</strong> Foundation confirms donor-backed or Annual Grant-funded projects; Finance creates COZ flow-through accounts; BMO uses these accounts to process POs and payments (funds held by the Foundation).</li>
+      <li><strong>Important:</strong> Reconcile monthly with the Foundations—report PO#, CWBMO#, Description, Vendor, Funding Code (KDZ/COZ), and Remaining Balance.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>1.2 Annual Grant (AG)</h3>
+    <ul>
+      <li><strong>Type:</strong> Guaranteed yearly $2 million allocation from BCCHF to BC Children’s Hospital.</li>
+      <li><strong>Usage:</strong> Primarily for replacement requests or small equipment fleets.</li>
+      <li><strong>Governance:</strong> Requires BP endorsement before CEP submission; unspent AG moves to PYC; PYC supports future AG shortfalls or urgent items.</li>
+      <li><strong>Notes:</strong> Prioritize individual letter allocations; maintain AG KDZ mapping and carryforward balances; if purchase exceeds the AG line, verify total KDZ and determine if PYC offsets.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>1.3 Ministry / RCI / Non‑RCG / Corporate</h3>
+    <ul>
+      <li><strong>Type:</strong> Direct funding from the Ministry or PHSA corporate capital.</li>
+      <li><strong>Documents:</strong> Funding memo, budget submission details, and confirmation.</li>
+      <li><strong>Codes:</strong> CCZ project codes if applicable.</li>
+      <li><strong>Characteristics:</strong> Flows through PHSA Capital; typically high‑value, infrastructure or site‑wide; reconciliation follows PHSA Finance/Corporate Accounting timelines.</li>
+      <li><strong>Governance:</strong> Ministry/Corporate approvals required before requisition creation (file emails/letters under Funding Source).</li>
+    </ul>
+  </div>
+</section>
+<section class="panel" id="panel-2">
+  <h2>2) Funding &amp; Reconciliation</h2>
+  <div class="card">
+    <h3>2.1 Funding Source Map</h3>
+    <table class="funding-table">
+      <thead><tr><th>Prefix</th><th>Source</th><th>Used For</th></tr></thead>
+      <tbody>
+        <tr><td>KDZ/MDZ</td><td>BC Children’s Hospital Foundation</td><td>AG/Donor funded equipment</td></tr>
+        <tr><td>LDZ/LOZ</td><td>BC Women’s Foundation</td><td>Donor funded equipment</td></tr>
+        <tr><td>CCZ</td><td>Ministry of Health</td><td>MoH RCI/Non‑RCG project</td></tr>
+        <tr><td>COZ</td><td>KDZ/MDZ/LDZ/LOZ/CCZ</td><td>Equipment operating expenses</td></tr>
+        <tr><td>PYC</td><td>Prior Year Contingency (AG)</td><td>Urgent equipment needs</td></tr>
+      </tbody>
+    </table>
+    <p><em>Always confirm the correct project code with Finance/AP before submitting requisitions.</em></p>
+  </div>
+  <div class="card">
+    <h3>2.2 Reconciliation (Method)</h3>
+    <h4>Step 1: Build the Reconciliation Sheet</h4>
+    <table class="funding-table">
+      <thead><tr><th>Column</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td>PO Line</td><td>Req#/PO# and Description</td></tr>
+        <tr><td>Voucher / Invoice</td><td>Vendor Invoice # &amp; Date</td></tr>
+        <tr><td>Subtotal / Tax / Total</td><td>Breakout per Finance rate</td></tr>
+        <tr><td>Funding Source</td><td>KDZ/COZ/MDZ/LDZ + Letter Line</td></tr>
+        <tr><td>Journal Entries</td><td>PYC reversals or reclasses</td></tr>
+        <tr><td>Remaining Balance</td><td>Per letter or allocation</td></tr>
+      </tbody>
+    </table>
+    <h4>Step 2: Gather Data</h4>
+    <ul>
+      <li>PO Document Status — list vouchers &amp; payments.</li>
+      <li>DocuShare/Basware — obtain invoice copies.</li>
+      <li>GL Actuals — export YTD report by Project and DeptID.</li>
+    </ul>
+    <h4>Step 3: Tie‑Out Logic</h4>
+    <ul>
+      <li>Verify PO line totals match funding letter subtotal; confirm freight/install inclusions.</li>
+      <li>Apply composite tax rate consistently.</li>
+      <li>Over‑spend? → Flag to Finance for reallocation or top‑up.</li>
+    </ul>
+    <h4>Step 4: Finalize</h4>
+    <ul>
+      <li>Save reconciliation in ticket folder.</li>
+      <li>Email 1‑page summary to Finance (status: Paid / Pending / Variance).</li>
+    </ul>
+  </div>
+</section>
+<section class="panel" id="panel-3">
+  <h2>3) Funding Maintenance</h2>
+  <div class="card">
+    <h3>3.1 Funding Timeline</h3>
+    <table class="funding-table">
+      <thead><tr><th>Timeline</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td>August – October</td><td>Collect and vet capital requests; confirm eligibility and seek approval.</td></tr>
+        <tr><td>December</td><td>Obtain leadership and BP endorsement and COO approval for submission.</td></tr>
+        <tr><td>January – April</td><td>Receive notional funding; actual funds letter released in April (earliest).</td></tr>
+        <tr><td>Throughout Year</td><td>Manage PO creation, spending, and carryforward (PYC if needed).</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h3>3.2 Key Impacted Parties Communication</h3>
+    <table class="funding-table">
+      <thead><tr><th>Contact</th><th>Role</th><th>When to Contact</th></tr></thead>
+      <tbody>
+        <tr><td>Laura V (BCCHF)</td><td>Monthly reconciliation reviews</td><td>When reporting KDZ fund usage</td></tr>
+        <tr><td>Emily Y (Finance)</td><td>COZ/KDZ creation &amp; funding setup</td><td>When new letters arrive or projects start</td></tr>
+        <tr><td>Ricardo F (BP)</td><td>Capital reporting &amp; AG tracker</td><td>Mid‑month for Capital Status Updates</td></tr>
+        <tr><td>Frances C (Capital Management)</td><td>Capital coding &amp; PYC tracker</td><td>Procurement coding and PYC Reconciliation</td></tr>
+        <tr><td>PHSA AP</td><td>Invoice processing</td><td>For urgent payment follow‑ups</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="panel" id="panel-4">
+  <h2>4) Practice Exercise</h2>
+  <ul>
+    <li>Take a funded ticket with a BCCHF letter.</li>
+    <li>Create Mapping Sheet and input codes in mock Cap Req.</li>
+    <li>Build Reconciliation Sheet from PO → Voucher → GL.</li>
+    <li>Identify any variance and draft corrective JE.</li>
+    <li>Draft a PYC request scenario and walk through approval path.</li>
+  </ul>
+</section>
+<div class="section-pager" role="navigation" aria-label="Section pager">
+  <button class="pager-btn prev" type="button">
+    <span class="kicker">Previous</span>
+    <span class="subtitle" id="pager-prev-label"></span>
+  </button>
+  <button class="pager-btn next" type="button">
+    <span class="kicker">Next</span>
+    <span class="subtitle" id="pager-next-label"></span>
+  </button>
+</div><script>
+</script>
+
+
+<script>
+</script>
+
+
+<script>
+</script>
+
+
+
+  
+</div></div></main>
+<footer class="site">
+  <div class="container">
+    <p>© 2025 For Business Management Office Internal Use Only.</p>
+  </div>
+</footer>
+
+
+
+
+<script>
+(function(){
+  // Helpers
+  function $(sel, ctx){ return (ctx||document).querySelector(sel); }
+  function $all(sel, ctx){ return Array.from((ctx||document).querySelectorAll(sel)); }
+
+  // Show a top-level section, manage active states and sublist
+  window.showSection = function(n){
+    $all('.panel').forEach(function(p){ p.style.display = (p.id === 'panel-'+n ? 'block' : 'none'); });
+    $all('.navlink').forEach(function(b){
+      b.classList.toggle('active', b.getAttribute('data-section')===String(n));
+      b.classList.remove('open');
+    });
+    // Hide all sublists; show only the one for the active parent (if any)
+    $all('.sublist').forEach(function(s){ s.style.display='none'; });
+    var sl = $('.sublist[data-parent="'+n+'"]');
+    if(sl){
+      sl.style.display='block';
+      var parentBtn = $('.navlink[data-section="'+n+'"]');
+      if(parentBtn){ parentBtn.classList.add('open'); }
+    }
+    // Scroll to top for clarity
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  };
+
+  // Init from URL (?s and ?stage)
+  var params = new URLSearchParams(location.search);
+  var sec = params.get('s') || '1';
+  var stage = params.get('stage');
+  showSection(sec);
+  if (sec === '5' && stage){
+    var acc = $('.acc[data-stage="'+stage+'"]');
+    if (acc){ acc.setAttribute('open',''); acc.scrollIntoView({behavior:'smooth', block:'start'}); }
+  }
+
+  // Single delegated click handler for the whole sidenav
+  var sidenav = $('.sidenav');
+  if (sidenav){
+    sidenav.addEventListener('click', function(e){
+      // If caret inside 5) is clicked, toggle sublist only
+      var caret = e.target.closest('.caret');
+      if (caret){
+        var parentBtn = caret.closest('.navlink');
+        if (parentBtn && parentBtn.getAttribute('data-section') === '5'){
+          var sub = $('.sublist[data-parent="5"]');
+          if (sub){
+            var open = (sub.style.display === 'block');
+            sub.style.display = open ? 'none' : 'block';
+            parentBtn.classList.toggle('open', !open);
+          }
+          e.stopPropagation();
+          e.preventDefault();
+          return;
+        }
+      }
+
+      // Top-level item clicked
+      var navBtn = e.target.closest('.navlink');
+      if (navBtn){
+        var n = navBtn.getAttribute('data-section');
+        if (n){ showSection(n); }
+        e.preventDefault();
+        return;
+      }
+
+      // Sub-item clicked (5.1 - 5.9)
+      var subBtn = e.target.closest('.sublink');
+      if (subBtn){
+        var s = subBtn.getAttribute('data-stage');
+        showSection('5');
+        if (s){
+          var acc2 = $('.acc[data-stage="'+s+'"]');
+          if (acc2){ acc2.setAttribute('open',''); acc2.scrollIntoView({behavior:'smooth', block:'start'}); }
+        }
+        e.preventDefault();
+        return;
+      }
+    });
+  }
+})();
+</script>
+
+
+<script>
+(function(){
+    var TITLES = {
+    1: "1) Understanding Funding Sources",
+    2: "2) Funding & Reconciliation",
+    3: "3) Funding Maintenance",
+    4: "4) Practice Exercise"
+  };
+
+  function clamp(n){ n = Number(n); if(n<1) return 1; if(n>4) return 4; return n; }
+
+  var _origShow = window.showSection;
+  window.showSection = function(n){
+    n = String(n);
+    if (typeof _origShow === 'function') { _origShow(n); }
+    updatePager(Number(n));
+    try {
+      var params = new URLSearchParams(location.search);
+      params.set('s', String(n));
+      history.replaceState(null, "", location.pathname + "?" + params.toString());
+    } catch(e){}
+  };
+
+  function updatePager(n){
+    var prev = clamp(n-1);
+    var next = clamp(n+1);
+    var prevLbl = document.getElementById('pager-prev-label');
+    var nextLbl = document.getElementById('pager-next-label');
+    if(prevLbl) prevLbl.textContent = TITLES[prev] || "—";
+    if(nextLbl) nextLbl.textContent = TITLES[next] || "—";
+    var prevBtn = document.querySelector('.section-pager .prev');
+    var nextBtn = document.querySelector('.section-pager .next');
+    if(prevBtn){
+      prevBtn.disabled = (n<=1);
+      prevBtn.onclick = function(){ if(n>1) window.showSection(String(n-1)); };
+    }
+    if(nextBtn){
+      nextBtn.disabled = (n>=4);
+      nextBtn.onclick = function(){ if(n<4) window.showSection(String(n+1)); };
+    }
+  }
+
+  var params = new URLSearchParams(location.search);
+  var sec = Number(params.get('s') || document.querySelector('.navlink.active')?.getAttribute('data-section') || 1);
+  updatePager(sec);
+})();
+</script>
+
+
+<script>
+(function(){
+  function $all(sel, ctx){ return Array.from((ctx||document).querySelectorAll(sel)); }
+  function $(sel, ctx){ return (ctx||document).querySelector(sel); }
+  var nav = $all('.sidenav .navlink');
+  function setPager(n){
+    n = Number(n);
+    var prev = nav[n-2], next = nav[n];
+    var p = $('#prevLink'), nx = $('#nextLink');
+    if (p){
+      if (prev){ p.textContent = prev.textContent.trim(); p.href = '#'; p.onclick = function(e){ e.preventDefault(); window.showSection(n-1); }; p.style.visibility='visible'; }
+      else { p.textContent=''; p.removeAttribute('href'); p.style.visibility='hidden'; }
+    }
+    if (nx){
+      if (next){ nx.textContent = next.textContent.trim(); nx.href='#'; nx.onclick=function(e){ e.preventDefault(); window.showSection(n+1); }; nx.style.visibility='visible'; }
+      else { nx.textContent=''; nx.removeAttribute('href'); nx.style.visibility='hidden'; }
+    }
+  }
+  // Wrap showSection to update pager every time
+  var _orig = window.showSection;
+  window.showSection = function(n){ _orig(n); setPager(n); };
+  // Init from URL (?s=) if present
+  var m = location.search.match(/[?&]s=(\d+)/);
+  var start = m ? parseInt(m[1],10) : 1;
+  setTimeout(function(){ window.showSection(start); }, 0);
+})();
+</script>
+
+</body></html>

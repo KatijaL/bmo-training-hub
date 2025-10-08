@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="../assets/css/styles.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&amp;family=Montserrat:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<title>Basware Invoicing &amp; Match Exceptions — Content</title>
+<style>
+   .layout{display:grid;grid-template-columns:280px 1fr;gap:16px}
+@media (max-width:980px){ .layout{grid-template-columns:1fr} .sidenav{position:fixed;inset:0 0 auto 0;background:#fff;transform:translateY(-100%);transition:.2s;padding:10px;border-bottom:1px solid rgba(0,0,0,.07);z-index:60} .sidenav.open{transform:translateY(0)} .openbtn{display:inline-block} }
+.sidenav{border:1px solid rgba(0,0,0,.07);border-radius:12px;padding:10px;position:sticky;top:70px;height:calc(100vh - 90px);overflow:auto}
+.openbtn{display:none;margin-bottom:10px}
+.sidenav ul{list-style:none;padding:0;margin:0}
+.navlink{display:block;width:100%;text-align:left;padding:.55rem .6rem;border-radius:8px;border:1px solid transparent;background:transparent;cursor:pointer}
+.navlink.active, .navlink:hover{background:#f3f4f6;border-color:#e5e7eb}
+.sublist{display:none;margin:.25rem 0 .5rem 1rem;}
+.sublist .sublink{padding:.35rem .45rem;margin:.15rem 0;border-radius:6px;border:1px solid transparent;background:transparent;cursor:pointer}
+.sublist .sublink:hover{background:#f3f4f6}
+.panel{border:1px solid rgba(0,0,0,.07);border-radius:12px;padding:14px;background:#fff}
+.acc summary{cursor:pointer;font-weight:600}
+.acc[open] summary{background:#f9fafb;padding:.3rem .4rem;border-radius:8px}
+
+/* Readability callouts (neutral palette) */
+.callout{padding:.6rem .8rem;margin:.6rem 0;border-radius:8px;border:1px solid rgba(0,0,0,.07);background:#f9fafb}
+.callout.goal{background:#f5faf7}
+.callout.steps{background:#f7f9ff}
+.callout.quality{background:#fffaf2}
+.callout.tips{background:#f6fbff;font-style:italic}
+.cycle{border:1px dashed rgba(0,0,0,.15);border-radius:10px;padding:.6rem .8rem;margin:.5rem 0;background:#ffffff}
+
+
+.prevnext{display:flex;justify-content:space-between;align-items:flex-start;margin:18px 0}
+.prevnext a{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid rgba(0,0,0,.07);border-radius:10px;padding:.6rem .8rem;background:#fff}
+.prevnext small{color:#6b7280}
+
+
+.navlink .caret{display:inline-block;margin-right:.25rem;border:6px solid transparent;border-left-color:var(--brand-muted);transform:rotate(0deg);transition:transform .15s ease}
+.navlink.active .caret{transform:rotate(90deg)}
+
+
+.cycle-steps{display:flex;flex-wrap:wrap;gap:8px;margin:.6rem 0}
+.cycle-steps .node{background:#F0EBD8;border:1px solid #748CAB;border-radius:999px;padding:.35rem .6rem;position:relative}
+.cycle-steps .node::after{content:"→";margin-left:.5rem;margin-right:.1rem;color:#3E5C76}
+.cycle-steps .node:last-child::after{content:""}
+
+
+.cycle-loop{border:1px solid #748CAB;border-radius:12px;background:#fff;padding:10px;margin:.6rem 0}
+.cycle-svg{width:100%;height:120px;display:block}
+.cycle-nodes{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:-70px;padding:0 24px}
+.cycle-nodes span{background:#F0EBD8;border:1px solid #748CAB;border-radius:999px;padding:.25rem .6rem;white-space:nowrap;font-weight:600;color:#0D1321}
+@media (max-width: 640px){ .cycle-nodes{margin-top:-60px;gap:6px} .cycle-nodes span{font-size:.9rem} }
+
+
+.cycle-wrap{border:1px solid #748CAB;border-radius:14px;background:#fff;padding:10px;margin:.6rem 0}
+.cycle-row{display:flex;gap:10px;align-items:center;flex-wrap:nowrap}
+.cycle-row.row1{justify-content:flex-start}
+.cycle-row.row2{justify-content:flex-end;flex-direction:row-reverse}
+.cycle-row:before,.cycle-row:after{content:"";display:block;height:12px;border-top:2px solid #748CAB;border-bottom:2px solid transparent;border-radius:20px;width:12px}
+.cycle-row.row1:after{flex:1;border-top-color:#748CAB}
+.cycle-row.row2:before{flex:1;border-top-color:#748CAB}
+.chip{background:#F0EBD8;color:#0D1321;border:2px solid #748CAB;border-radius:999px;padding:.3rem .7rem;font-weight:700;white-space:nowrap;position:relative}
+.chip:after{content:"→";margin-left:.4rem;color:#3E5C76}
+.row2 .chip:after{content:"←";margin-left:.4rem}
+
+
+.topic-card{border:1px solid #748CAB;border-radius:12px;background:#fff;padding:.6rem .75rem;margin:.6rem 0}
+.topic-card ul{margin:.35rem 0 .1rem 1.1rem}
+
+
+.prevnext{display:flex;justify-content:space-between;align-items:flex-start;margin:18px 0}
+.pn{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid #748CAB;border-radius:10px;padding:.6rem .8rem;background:#fff;color:#0D1321}
+.pn small{color:#748CAB;font-size:.85em}
+
+
+  /* Fix arrows: ensure exactly one arrow per step, and none on the last chip */
+  #panel-1 .chip::after{ content: none !important; }  /* kill any global decorative arrows */
+  #panel-1 .cycle .chip:last-child::after{ content: none !important; }
+  #panel-1 .cycle{ text-align: left; } /* prevent text-justify look */
+
+  /* Cleaner distribution: equal-width pills in a 5-column grid on wide screens */
+  @media (min-width: 980px){
+    #panel-1 .cycle{
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px 16px;
+      align-items: center;
+    }
+    #panel-1 .cycle .chip{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+  }
+.sublist.smaller-font li button.sublink { font-size: 0.8em; line-height: 1.2em; }
+
+
+/* Added by spacing_fix: add gaps between content cards */
+.content .card { margin-bottom: 20px; }
+.content .card:last-child { margin-bottom: 0; }
+  
+/* Vertical swim-lane (single column) */
+.swimlane{position:relative;padding-left:28px;margin:10px 0 18px}
+.swimlane::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:2px;background:#d1d5db}
+.sw-step{position:relative;margin:10px 0;padding:10px 12px;border-radius:10px;background:#f9fafb;border:1px solid #e5e7eb;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.sw-step .dot{position:absolute;left:-18px;top:14px;width:10px;height:10px;background:#111827;border-radius:50%}
+.sw-step .sw-caption{display:block;font-weight:600}
+
+</style>
+<style>
+   /* Font alignment across pages */
+html, body { font-family: 'Montserrat', system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color:#0D1321; }
+h1, h2, h3, h4 { font-family: 'Abril Fatface', Georgia, serif; color:#0D1321; letter-spacing:.2px; }
+
+:root{
+  --ink:#0D1321;
+  --brand-dark:#1D2D44;
+  --brand-mid:#3E5C76;
+  --brand-muted:#748CAB;
+  --bg-soft:#F0EBD8;
+}
+/* buttons & links adopt palette */
+a.btn { background: var(--brand-mid); color:#F0EBD8; border:1px solid var(--brand-dark); }
+a.btn:hover{ background: var(--brand-dark); }
+/* course list & panels */
+.course-item, .panel{ border:1px solid var(--brand-muted); background:#fff; }
+.badge{ background: var(--brand-mid); color:#F0EBD8; }
+.sidenav{ border-color: var(--brand-muted); }
+.navlink.active, .navlink:hover{ background: var(--bg-soft); border-color: var(--brand-muted); }
+.sublist .sublink:hover{ background: var(--bg-soft); }
+/* callouts (use only palette) */
+.callout{ border:1px solid var(--brand-muted); background:#F0EBD8; }
+.callout.goal{ background:#F0EBD8; }
+.callout.steps{ background:#F0EBD8; }
+.callout.quality{ background:#F0EBD8; }
+.callout.tips{ background:#F0EBD8; font-style:italic; }
+/* cycle */
+.cycle{ border:2px dashed var(--brand-muted); background:#fff; color:var(--ink); }
+
+.navlink .caret{display:inline-block;margin-right:.25rem;border:6px solid transparent;border-left-color:var(--brand-muted);transform:rotate(0deg);transition:transform .15s ease}
+.navlink.active .caret{transform:rotate(90deg)}
+
+
+.cycle-steps{display:flex;flex-wrap:wrap;gap:8px;margin:.6rem 0}
+.cycle-steps .node{background:#F0EBD8;border:1px solid #748CAB;border-radius:999px;padding:.35rem .6rem;position:relative}
+.cycle-steps .node::after{content:"→";margin-left:.5rem;margin-right:.1rem;color:#3E5C76}
+.cycle-steps .node:last-child::after{content:""}
+
+
+.cycle-loop{border:1px solid #748CAB;border-radius:12px;background:#fff;padding:10px;margin:.6rem 0}
+.cycle-svg{width:100%;height:120px;display:block}
+.cycle-nodes{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:-70px;padding:0 24px}
+.cycle-nodes span{background:#F0EBD8;border:1px solid #748CAB;border-radius:999px;padding:.25rem .6rem;white-space:nowrap;font-weight:600;color:#0D1321}
+@media (max-width: 640px){ .cycle-nodes{margin-top:-60px;gap:6px} .cycle-nodes span{font-size:.9rem} }
+
+
+.cycle-wrap{border:1px solid #748CAB;border-radius:14px;background:#fff;padding:10px;margin:.6rem 0}
+.cycle-row{display:flex;gap:10px;align-items:center;flex-wrap:nowrap}
+.cycle-row.row1{justify-content:flex-start}
+.cycle-row.row2{justify-content:flex-end;flex-direction:row-reverse}
+.cycle-row:before,.cycle-row:after{content:"";display:block;height:12px;border-top:2px solid #748CAB;border-bottom:2px solid transparent;border-radius:20px;width:12px}
+.cycle-row.row1:after{flex:1;border-top-color:#748CAB}
+.cycle-row.row2:before{flex:1;border-top-color:#748CAB}
+.chip{background:#F0EBD8;color:#0D1321;border:2px solid #748CAB;border-radius:999px;padding:.3rem .7rem;font-weight:700;white-space:nowrap;position:relative}
+.chip:after{content:"→";margin-left:.4rem;color:#3E5C76}
+.row2 .chip:after{content:"←";margin-left:.4rem}
+
+
+.topic-card{border:1px solid #748CAB;border-radius:12px;background:#fff;padding:.6rem .75rem;margin:.6rem 0}
+.topic-card ul{margin:.35rem 0 .1rem 1.1rem}
+
+
+.prevnext{display:flex;justify-content:space-between;align-items:flex-start;margin:18px 0}
+.pn{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid #748CAB;border-radius:10px;padding:.6rem .8rem;background:#fff;color:#0D1321}
+.pn small{color:#748CAB;font-size:.85em}
+
+.sublist.smaller-font li button.sublink { font-size: 0.8em; line-height: 1.2em; }
+  </style>
+<style>
+   /* Fonts */
+html, body { font-family: 'Montserrat', system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color:#0D1321; }
+h1, h2, h3, h4 { font-family: 'Abril Fatface', Georgia, serif; color:#0D1321; letter-spacing:.2px; }
+:root{
+  --ink:#0D1321;
+  --brand-dark:#1D2D44;
+  --brand-mid:#3E5C76;
+  --brand-muted:#748CAB;
+  --bg-soft:#F0EBD8;
+}
+a.btn { background: var(--brand-mid); color:#F0EBD8; border:1px solid var(--brand-dark); }
+a.btn:hover{ background: var(--brand-dark); }
+.course-item, .panel{ border:1px solid var(--brand-muted); background:#fff; }
+.badge{ background: var(--brand-mid); color:#F0EBD8; }
+.sidenav{ border-color: var(--brand-muted); }
+.navlink.active, .navlink:hover{ background: var(--bg-soft); border-color: var(--brand-muted); }
+.sublist .sublink:hover{ background: var(--bg-soft); }
+.callout{ border:1px solid var(--brand-muted); background:#F0EBD8; }
+.cycle{ border:2px dashed var(--brand-muted); background:#fff; color:var(--ink); padding:.6rem .8rem; border-radius:10px; }
+.prevnext{display:flex;justify-content:space-between;align-items:flex-start;margin:18px 0}
+.prevnext a{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid var(--brand-muted);border-radius:10px;padding:.6rem .8rem;background:#fff}
+.prevnext small{color:#748CAB}
+/* RACI table styling to match screenshot */
+.raci-wrap{background:#F0EBD8;padding:10px;border-radius:14px;border:1px solid var(--brand-muted)}
+.raci-table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--brand-muted);border-radius:12px;overflow:hidden;background:#fff}
+.raci-table th{background:#fff; font-weight:700}
+.raci-table th, .raci-table td{padding:.65rem .75rem;border-bottom:1px solid #e6e1d4;border-right:1px solid #e6e1d4}
+.raci-table th:last-child, .raci-table td:last-child{border-right:0}
+.raci-table tr:nth-child(odd) td{background:#fbfaf6}
+.legend{margin:.4rem 0 .8rem 0}
+.legend strong{font-weight:700}
+/* Sidebar toggle caret appears only when section has children */
+.navlink[data-has-children="true"] .caret{display:inline-block;margin-right:.25rem;border:6px solid transparent;border-left-color:var(--brand-muted);transform:rotate(0deg);transition:transform .15s ease}
+.navlink[data-has-children="true"].expanded .caret{transform:rotate(90deg)}
+
+.cycle-steps{display:flex;flex-wrap:wrap;gap:8px;margin:.6rem 0}
+.cycle-steps .node{background:#F0EBD8;border:1px solid #748CAB;border-radius:999px;padding:.35rem .6rem;position:relative}
+.cycle-steps .node::after{content:"→";margin-left:.5rem;margin-right:.1rem;color:#3E5C76}
+.cycle-steps .node:last-child::after{content:""}
+
+
+.cycle-loop{border:1px solid #748CAB;border-radius:12px;background:#fff;padding:10px;margin:.6rem 0}
+.cycle-svg{width:100%;height:120px;display:block}
+.cycle-nodes{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:-70px;padding:0 24px}
+.cycle-nodes span{background:#F0EBD8;border:1px solid #748CAB;border-radius:999px;padding:.25rem .6rem;white-space:nowrap;font-weight:600;color:#0D1321}
+@media (max-width: 640px){ .cycle-nodes{margin-top:-60px;gap:6px} .cycle-nodes span{font-size:.9rem} }
+
+
+.cycle-wrap{border:1px solid #748CAB;border-radius:14px;background:#fff;padding:10px;margin:.6rem 0}
+.cycle-row{display:flex;gap:10px;align-items:center;flex-wrap:nowrap}
+.cycle-row.row1{justify-content:flex-start}
+.cycle-row.row2{justify-content:flex-end;flex-direction:row-reverse}
+.cycle-row:before,.cycle-row:after{content:"";display:block;height:12px;border-top:2px solid #748CAB;border-bottom:2px solid transparent;border-radius:20px;width:12px}
+.cycle-row.row1:after{flex:1;border-top-color:#748CAB}
+.cycle-row.row2:before{flex:1;border-top-color:#748CAB}
+.chip{background:#F0EBD8;color:#0D1321;border:2px solid #748CAB;border-radius:999px;padding:.3rem .7rem;font-weight:700;white-space:nowrap;position:relative}
+.chip:after{content:"→";margin-left:.4rem;color:#3E5C76}
+.row2 .chip:after{content:"←";margin-left:.4rem}
+
+
+.topic-card{border:1px solid #748CAB;border-radius:12px;background:#fff;padding:.6rem .75rem;margin:.6rem 0}
+.topic-card ul{margin:.35rem 0 .1rem 1.1rem}
+
+
+.prevnext{display:flex;justify-content:space-between;align-items:flex-start;margin:18px 0}
+.pn{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid #748CAB;border-radius:10px;padding:.6rem .8rem;background:#fff;color:#0D1321}
+.pn small{color:#748CAB;font-size:.85em}
+
+.sublist.smaller-font li button.sublink { font-size: 0.8em; line-height: 1.2em; }
+  </style>
+<style>
+   /* Unify 5) visuals: neutral panels (no yellow cards) */
+#panel-5 .callout, [id^="panel-5-"] .callout{ background:#fff; border:1px solid #748CAB; }
+
+.cycle-wrap{border:1px solid #748CAB;border-radius:14px;background:#fff;padding:10px;margin:.6rem 0}
+.cycle-row{display:flex;gap:10px;align-items:center;flex-wrap:nowrap}
+.cycle-row.row1{justify-content:flex-start}
+.cycle-row.row2{justify-content:flex-end;flex-direction:row-reverse}
+.cycle-row:before,.cycle-row:after{content:"";display:block;height:12px;border-top:2px solid #748CAB;border-bottom:2px solid transparent;border-radius:20px;width:12px}
+.cycle-row.row1:after{flex:1;border-top-color:#748CAB}
+.cycle-row.row2:before{flex:1;border-top-color:#748CAB}
+.chip{background:#F0EBD8;color:#0D1321;border:2px solid #748CAB;border-radius:999px;padding:.3rem .7rem;font-weight:700;white-space:nowrap;position:relative}
+.chip:after{content:"→";margin-left:.4rem;color:#3E5C76}
+.row2 .chip:after{content:"←";margin-left:.4rem}
+
+
+.topic-card{border:1px solid #748CAB;border-radius:12px;background:#fff;padding:.6rem .75rem;margin:.6rem 0}
+.topic-card ul{margin:.35rem 0 .1rem 1.1rem}
+
+
+.prevnext{display:flex;justify-content:space-between;align-items:flex-start;margin:18px 0}
+.pn{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid #748CAB;border-radius:10px;padding:.6rem .8rem;background:#fff;color:#0D1321}
+.pn small{color:#748CAB;font-size:.85em}
+
+.sublist.smaller-font li button.sublink { font-size: 0.8em; line-height: 1.2em; }
+  </style>
+<style>
+   .prevnext{display:flex;justify-content:space-between;align-items:flex-start;margin:18px 0}
+.prevnext .pn{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid #748CAB;border-radius:10px;padding:.6rem .8rem;background:#fff;color:#0D1321}
+.prevnext small{color:#748CAB;font-size:.85em}
+
+.cycle-wrap{border:1px solid #748CAB;border-radius:14px;background:#fff;padding:10px;margin:.6rem 0}
+.cycle-row{display:flex;gap:10px;align-items:center;flex-wrap:nowrap}
+.cycle-row.row1{justify-content:flex-start}
+.cycle-row.row2{justify-content:flex-end;flex-direction:row-reverse}
+.cycle-row:before,.cycle-row:after{content:"";display:block;height:12px;border-top:2px solid #748CAB;border-bottom:2px solid transparent;border-radius:20px;width:12px}
+.cycle-row.row1:after{flex:1;border-top-color:#748CAB}
+.cycle-row.row2:before{flex:1;border-top-color:#748CAB}
+.chip{background:#F0EBD8;color:#0D1321;border:2px solid #748CAB;border-radius:999px;padding:.3rem .7rem;font-weight:700;white-space:nowrap;position:relative}
+.chip:after{content:"→";margin-left:.4rem;color:#3E5C76}
+.row2 .chip:after{content:"←";margin-left:.4rem}
+
+
+.topic-card{border:1px solid #748CAB;border-radius:12px;background:#fff;padding:.6rem .75rem;margin:.6rem 0}
+.topic-card ul{margin:.35rem 0 .1rem 1.1rem}
+
+
+.prevnext{display:flex;justify-content:space-between;align-items:flex-start;margin:18px 0}
+.pn{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid #748CAB;border-radius:10px;padding:.6rem .8rem;background:#fff;color:#0D1321}
+.pn small{color:#748CAB;font-size:.85em}
+
+.sublist.smaller-font li button.sublink { font-size: 0.8em; line-height: 1.2em; }
+  </style>
+<style>
+   .nav a.navlink[aria-current="page"]{background:rgba(62,92,118,.17); color:var(--deep); font-weight:600}.sublist.smaller-font li button.sublink { font-size: 0.8em; line-height: 1.2em; }
+  </style>
+<style>
+   .sidenav .sublist.smaller-font .sublink{font-size:0.85rem !important; line-height:1.2 !important;}
+  </style>
+<style>
+   .navlink .caret{display:none !important;}
+  </style>
+<style>
+   html{scroll-behavior:smooth;}
+  </style>
+<style>
+   /* Scope only to this page using body[data-page='prepo-po-issuance'] */
+body[data-page='prepo-po-issuance'] .content .panel{display:none}
+body[data-page='prepo-po-issuance'] .content .panel.active{display:block}
+body[data-page='prepo-po-issuance'] nav.sidenav .navlink.active{background:#f1f5f9; box-shadow:inset 0 0 0 2px rgba(31,64,92,.25);}
+  </style>
+<style>/* glossary-like table style */
+
+/* Clean, rounded, spacious table similar to Glossary */
+table.glossary-like {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(14, 30, 37, 0.06);
+}
+table.glossary-like thead th {
+  font-weight: 700;
+}
+table.glossary-like th, table.glossary-like td {
+  padding: 16px 22px;
+  border-bottom: 1px solid #e6e8eb;
+  vertical-align: top;
+}
+table.glossary-like tr:last-child td {
+  border-bottom: 0;
+}
+table.glossary-like th:first-child, table.glossary-like td:first-child {
+  width: 32%;
+}
+</style></head>
+<body data-page="basware" data-router="hash">
+<header class="site">
+<div class="container nav">
+<div class="brand">
+<span class="kicker">
+      BMO
+     </span>
+<strong>
+      Training Hub
+     </strong>
+</div>
+<span class="spacer">
+</span>
+<nav style="flex-wrap:nowrap; white-space:nowrap; display:flex; gap:10px">
+<a class="navlink" href="../index.html">
+      Home
+     </a>
+<a aria-current="page" class="navlink active" href="../training.html">
+      Training
+     </a>
+<a class="navlink" href="../capital.html">
+      Capital Season
+     </a>
+<a class="navlink" href="../sop-tor.html">
+      SOP &amp; TOR
+     </a>
+<a class="navlink" href="../projects.html">
+      Projects
+     </a>
+<a class="navlink" href="../quiz.html">
+      Quiz
+     </a>
+<a class="navlink" href="../faq.html">
+      FAQ &amp; Contact
+     </a>
+</nav>
+</div>
+</header>
+<main>
+<div class="container">
+<a class="btn" href="recon.html">← Back to Payment &amp; Reconciliation</a>
+<h1 style="margin-top:12px">Payment &amp; Reconciliation</h1>
+<button class="btn openbtn" onclick="document.querySelector('.sidenav').classList.toggle('open')">
+     Toggle contents
+    </button>
+<div class="layout">
+<nav aria-label="Course contents" class="sidenav">
+<ul><li><button class="navlink" data-target="panel-1" type="button">1) Roles &amp; Responsibilities</button></li><li><button class="navlink" data-target="panel-2" type="button">2) Workflow – From Voucher to Payment</button></li><li><button class="navlink" data-target="panel-3" type="button">3) Voucher &amp; Payment Checks</button></li><li><button class="navlink" data-target="panel-4" type="button">4) Reconciliation</button></li><li><button class="navlink" data-target="panel-5" type="button">5) Checklists &amp; Troubleshooting</button></li><li><button class="navlink" data-target="panel-6" type="button">6) Communication &amp; Escalation Templates</button></li><li><button class="navlink" data-target="panel-7" type="button">7) First‑Week Practice</button></li></ul>
+</nav>
+<div class="content"><section class="panel" id="panel-1"><h2>1) Roles &amp; Responsibilities</h2><div class="card"><h3>Roles &amp; Responsibilities</h3><ul><li>Financial Analyst: Monitor voucher creation, verify payment progress, track variances, and reconcile funding vs. GL.</li><li>Post‑PO Coordinator: Ensure payment readiness (receipts, inspection, in‑service) and provide invoice details to Finance.</li><li>Accounts Payable (AP): Execute payments, manage vendor communication, and close out vouchers in PeopleSoft.</li><li>Note: The Financial Analyst partners with Post‑PO to ensure payment readiness and reconciliation accuracy.</li></ul></div></section><section class="panel" id="panel-2"><h2>2) Workflow – From Voucher to Payment</h2><div class="card"><h3>End‑to‑End Lifecycle</h3><ul><li>Goods received → Receipt posted → Invoice/Voucher created → Basware approval → Payment executed → GL reconciliation.</li></ul></div><div class="card"><h3>PeopleSoft – PO Document Status</h3><ul><li>Each PO shows REQ, Receipt, Voucher, and Payment lines — click into each for detail.</li><li>Payment line may represent part of a voucher — verify voucher # and subtotal before reconciliation.</li><li>Receipt ≠ physical delivery confirmation — confirm against inspection/in‑service records.</li><li>For multi‑PO requisitions, use ‘Manage Requisitions’ to see consolidated status.</li></ul></div></section><section class="panel" id="panel-3"><h2>3) Voucher &amp; Payment Checks</h2><div class="card"><h3>Payment Timing &amp; Checks</h3><ul><li>Voucher creation typically occurs within 5–10 business days of invoice submission.</li><li>Payment follows invoice date + vendor terms (typically Net 30).</li><li>Use Voucher &gt; Payment &gt; Batch in PeopleSoft to confirm payment schedule and totals.</li><li>Confirm all lines are received; AP cannot release payment while items remain un‑receipted.</li></ul></div></section><section class="panel" id="panel-4"><h2>4) Reconciliation</h2><div class="card"><h3>Reconciling PO</h3><ul><li>Identify inquiry type (internal vs vendor); open PO Document Status to list all vouchers and payments.</li><li>Cross‑check invoice lines vs PO lines and vendor quote; retrieve voucher image in DocuShare if needed.</li><li>Sum all voucher amounts to confirm payment completeness; if overdue, escalate to AP or Service Delivery Manager.</li></ul></div><div class="card"><h3>Reconciling to Funding GL</h3><ul><li>Match each PO spend to its funding letter/allocation; apply PHSA tax assumptions (7.85% on subtotal; 0.85% for debit memos).</li><li>Update Capital Budget Tracker with actuals, variances, and savings; confirm reallocation needs with Finance/Foundation.</li><li>Capture reconciliation summary (GL vs Funding) for monthly reporting.</li></ul></div></section><section class="panel" id="panel-5"><h2>5) Checklists &amp; Troubleshooting</h2><div class="card"><h3>Payment &amp; Recon Checklist</h3><ul><li>Goods received and inspected; receipts posted.</li><li>PO match clean; no match exceptions outstanding.</li><li>Voucher created and approved; payment batch confirmed.</li><li>All supporting docs filed (invoice, voucher, payment proof).</li><li>Funding letter reconciled to GL; variance justified.</li></ul></div><div class="card"><h3>Troubleshooting</h3><ul><li>Invoice not routing → Incorrect FSR mapping or approval chain → Verify FSR assignment and correct approver in Basware.</li><li>Invoice rejected/held → Attachment error or missing receipt → Review rejection reason, correct, and resubmit.</li><li>Vendor reports unpaid → Voucher unpaid or in next batch → Check voucher/payment batch; confirm next pay date with AP.</li><li>Service/training PO unpaid → Receipt not required but system waiting for one → Notify AP and attach proof of completion.</li></ul></div></section><section class="panel" id="panel-6"><h2>6) Communication &amp; Escalation Templates</h2><div class="card"><h3>Vendor Payment Status</h3><ul><li>Hello [Vendor],</li><li>Thank you for following up. The payment for invoice #[XXXX] has been approved and is scheduled for payment on [Date]. Please note that the typical processing time from voucher creation to payment is up to 30 days.</li><li>Best regards,</li></ul></div><div class="card"><h3>Escalation to AP</h3><ul><li>Hi AP Team,</li><li>Could you please review payment status for voucher #[XXXX] (PO#[XXXX])? The vendor has confirmed delivery and inspection. Please confirm whether this is queued in the next payment batch or requires manual release.</li><li>Thank you,</li></ul></div></section><section class="panel" id="panel-7"><h2>7) First‑Week Practice</h2><div class="card"><h3>Exercises</h3><ul><li>Trace three live POs from REQ to Payment; record voucher and batch IDs.</li><li>Reconcile a Foundation‑funded PO to its funding letter and record variance.</li><li>Draft one vendor status update and one AP escalation email.</li></ul></div></section><div aria-label="Section pager" class="section-pager" role="navigation"><button class="pager-btn prev" type="button"><span class="kicker">Previous</span><span class="subtitle" id="pager-prev-label"></span></button><button class="pager-btn next" type="button"><span class="kicker">Next</span><span class="subtitle" id="pager-next-label"></span></button></div></div>
+</div>
+</div>
+<!-- Section Pager -->
+</main>
+<footer class="site">
+<div class="container">
+<p>
+     © 2025 For Business Management Office Internal Use Only.
+    </p>
+</div>
+</footer>
+<script>
+(function(){
+  const navs = Array.from(document.querySelectorAll('.sidenav .navlink'));
+  const panels = Array.from(document.querySelectorAll('.layout .content > .panel'));
+  function clamp(i){ return Math.max(0, Math.min(i, panels.length-1)); }
+  function indexFromHash(){ const m=(location.hash||'').match(/panel-(\d+)/); return m? clamp(parseInt(m[1],10)-1):0; }
+  let current = indexFromHash();
+  const prevBtn = document.querySelector('.pager-btn.prev');
+  const nextBtn = document.querySelector('.pager-btn.next');
+  function setActive(i){
+    current = clamp(i);
+    navs.forEach((b,idx)=>{ const on=idx===current; b.classList.toggle('active',on); b.setAttribute('aria-current',on?'true':'false'); });
+    panels.forEach((p,idx)=>{ const on=idx===current; p.style.display= on? '':'none'; p.setAttribute('aria-hidden', on?'false':'true'); });
+    const prevLabel = current>0? navs[current-1].textContent.trim():'';
+    const nextLabel = current<panels.length-1? navs[current+1].textContent.trim():'';
+    if(prevBtn){ prevBtn.disabled=current===0; const l=prevBtn.querySelector('#pager-prev-label'); if(l) l.textContent=prevLabel; }
+    if(nextBtn){ nextBtn.disabled=current===panels.length-1; const l=nextBtn.querySelector('#pager-next-label'); if(l) l.textContent=nextLabel; }
+    window.scrollTo({top:0,left:0,behavior:'auto'});
+  }
+  navs.forEach((b,idx)=> b.addEventListener('click', (e)=>{ e.preventDefault(); location.hash = '#panel-'+(idx+1); setActive(idx);}));
+  if(prevBtn) prevBtn.addEventListener('click', (e)=>{ e.preventDefault(); const i = clamp(current-1); location.hash = '#panel-'+(i+1); setActive(i); });
+  if(nextBtn) nextBtn.addEventListener('click', (e)=>{ e.preventDefault(); const i = clamp(current+1); location.hash = '#panel-'+(i+1); setActive(i); });
+  window.addEventListener('hashchange', ()=> setActive(indexFromHash()));
+  setActive(current);
+})();
+</script>
+</body>
+</html>

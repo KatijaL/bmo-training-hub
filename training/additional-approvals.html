@@ -1,0 +1,114 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<title>Additional Approvals and Budget Estimates — Course</title>
+<style>.maingrid{display:grid;grid-template-columns:1fr;gap:18px}.hero{background:#f8fafc;border:1px solid rgba(0,0,0,.06);border-radius:14px;padding:16px}.course-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}.course-item{border:1px solid rgba(0,0,0,.07);border-radius:12px;background:#fff}.course-link{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;text-decoration:none;color:inherit}.badge{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;border-radius:999px;background:#0ea5e9;color:#fff;font-weight:700}.ctitle{font-weight:700}.teaser{display:block;color:#5b6472;font-size:.92rem;margin-top:2px}</style>
+<style>
+/* Font alignment across pages */
+html, body { font-family: 'Montserrat', system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color:#0D1321; }
+h1, h2, h3, h4 { font-family: 'Abril Fatface', Georgia, serif; color:#0D1321; letter-spacing:.2px; }
+
+:root{
+  --ink:#0D1321;
+  --brand-dark:#1D2D44;
+  --brand-mid:#3E5C76;
+  --brand-muted:#748CAB;
+  --bg-soft:#F0EBD8;
+}
+/* buttons & links adopt palette */
+a.btn { background: var(--brand-mid); color:#F0EBD8; border:1px solid var(--brand-dark); }
+a.btn:hover{ background: var(--brand-dark); }
+/* course list & panels */
+.course-item, .panel{ border:1px solid var(--brand-muted); background:#fff; }
+.badge{ background: var(--brand-mid); color:#F0EBD8; }
+.sidenav{ border-color: var(--brand-muted); }
+.navlink.active, .navlink:hover{ background: var(--bg-soft); border-color: var(--brand-muted); }
+.sublist .sublink:hover{ background: var(--bg-soft); }
+/* callouts (use only palette) */
+.callout{ border:1px solid var(--brand-muted); background:#F0EBD8; }
+.callout.goal{ background:#F0EBD8; }
+.callout.steps{ background:#F0EBD8; }
+.callout.quality{ background:#F0EBD8; }
+.callout.tips{ background:#F0EBD8; font-style:italic; }
+/* cycle */
+.cycle{ border:2px dashed var(--brand-muted); background:#fff; color:var(--ink); }
+</style>
+<style>
+/* Fonts */
+html, body { font-family: 'Montserrat', system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color:#0D1321; }
+h1, h2, h3, h4 { font-family: 'Abril Fatface', Georgia, serif; color:#0D1321; letter-spacing:.2px; }
+:root{
+  --ink:#0D1321;
+  --brand-dark:#1D2D44;
+  --brand-mid:#3E5C76;
+  --brand-muted:#748CAB;
+  --bg-soft:#F0EBD8;
+}
+a.btn { background: var(--brand-mid); color:#F0EBD8; border:1px solid var(--brand-dark); }
+a.btn:hover{ background: var(--brand-dark); }
+.course-item, .panel{ border:1px solid var(--brand-muted); background:#fff; }
+.badge{ background: var(--brand-mid); color:#F0EBD8; }
+.sidenav{ border-color: var(--brand-muted); }
+.navlink.active, .navlink:hover{ background: var(--bg-soft); border-color: var(--brand-muted); }
+.sublist .sublink:hover{ background: var(--bg-soft); }
+.callout{ border:1px solid var(--brand-muted); background:#F0EBD8; }
+.cycle{ border:2px dashed var(--brand-muted); background:#fff; color:var(--ink); padding:.6rem .8rem; border-radius:10px; }
+.prevnext{display:flex;justify-content:space-between;align-items:flex-start;margin:18px 0}
+.prevnext a{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid var(--brand-muted);border-radius:10px;padding:.6rem .8rem;background:#fff}
+.prevnext small{color:#748CAB}
+/* RACI table styling to match screenshot */
+.raci-wrap{background:#F0EBD8;padding:10px;border-radius:14px;border:1px solid var(--brand-muted)}
+.raci-table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--brand-muted);border-radius:12px;overflow:hidden;background:#fff}
+.raci-table th{background:#fff; font-weight:700}
+.raci-table th, .raci-table td{padding:.65rem .75rem;border-bottom:1px solid #e6e1d4;border-right:1px solid #e6e1d4}
+.raci-table th:last-child, .raci-table td:last-child{border-right:0}
+.raci-table tr:nth-child(odd) td{background:#fbfaf6}
+.legend{margin:.4rem 0 .8rem 0}
+.legend strong{font-weight:700}
+/* Sidebar toggle caret appears only when section has children */
+.navlink[data-has-children="true"] .caret{display:inline-block;margin-right:.25rem;border:6px solid transparent;border-left-color:var(--brand-muted);transform:rotate(0deg);transition:transform .15s ease}
+.navlink[data-has-children="true"].expanded .caret{transform:rotate(90deg)}
+</style>
+</head><body>
+<header class="site">
+  <div class="container nav">
+    <div class="brand"><span class="kicker">BMO</span><strong>Training Hub</strong></div>
+    <span class="spacer"></span>
+    <nav style="flex-wrap:nowrap; white-space:nowrap; display:flex; gap:10px">
+      <a class="navlink" href="../index.html">Home</a>
+      <a class="navlink active" href="../training.html">Training</a>
+      <a class="navlink" href="../capital.html">Capital Season</a>
+      <a class="navlink" href="../sop-tor.html">SOP & TOR</a>
+      <a class="navlink" href="../projects.html">Projects</a>
+      <a class="navlink" href="../quiz.html">Quiz</a>
+      <a class="navlink" href="../faq.html">FAQ & Contact</a>
+    </nav>
+  </div>
+</header>
+<main><div class="container">
+<a class="btn" href="../training.html">← Back to Training</a>
+<h1 style="margin-top:12px">Additional Approvals and Budget Estimates</h1>
+<div class="maingrid">
+  <section class="hero"><h2>Introduction</h2>
+  <div class="card">
+    <p class="eyebrow">Business Management Office (BMO)</p>
+    <h3 class="intro-title">Additional Approvals and Budget Estimates</h3>
+    <p class="lead">Use this guide when a request involves regulated medical devices, renovation, room capability, IT operating system, patient data, or networked equipment. It shows what to check for how to trigger different additional approvals and how to confirm infrastructure readiness before procurement and install.</p>
+  </div>
+</section>
+  <section><h2>Course content</h2><ul class="course-list"><li class="course-item"><a class="course-link" href="additional-approvals-content.html#1"><span class="cbadge">1</span><span class="ctitle">1) Scope &amp; Outcomes</span></a></li><li class="course-item"><a class="course-link" href="additional-approvals-content.html#2"><span class="cbadge">2</span><span class="ctitle">2) Building Infrastructure Readiness</span></a></li><li class="course-item"><a class="course-link" href="additional-approvals-content.html#3"><span class="cbadge">3</span><span class="ctitle">3) I-PASS Request</span></a></li><li class="course-item"><a class="course-link" href="additional-approvals-content.html#4"><span class="cbadge">4</span><span class="ctitle">4) Privacy Impact Assessment (PIA) &amp; STRA</span></a></li><li class="course-item"><a class="course-link" href="additional-approvals-content.html#5"><span class="cbadge">5</span><span class="ctitle">5) Step‑by‑Step — From Vetting to Go‑Live</span></a></li><li class="course-item"><a class="course-link" href="additional-approvals-content.html#6"><span class="cbadge">6</span><span class="ctitle">6) First‑Week Practice</span></a></li></ul></section>
+</div></div></main>
+
+
+
+
+
+
+
+  <footer class="site">
+  <div class="container">
+    <p>© 2025 For Business Management Office Internal Use Only.</p>
+  </div>
+</footer>
+</body></html>

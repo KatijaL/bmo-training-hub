@@ -1,0 +1,1906 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<title>Capital Training — Overview of the Season — Content</title>
+<style>
+.layout{display:grid;grid-template-columns:280px 1fr;gap:16px}
+@media (max-width:980px){ .layout{grid-template-columns:1fr} .sidenav{position:fixed;inset:0 0 auto 0;background:#fff;transform:translateY(-100%);transition:.2s;padding:10px;border-bottom:1px solid rgba(0,0,0,.07);z-index:60} .sidenav.open{transform:translateY(0)} .openbtn{display:inline-block} }
+.sidenav{border:1px solid rgba(0,0,0,.07);border-radius:12px;padding:10px;position:sticky;top:70px;height:calc(100vh - 90px);overflow:auto}
+.openbtn{display:none;margin-bottom:10px}
+.sidenav ul{list-style:none;padding:0;margin:0}
+.navlink{display:block;width:100%;text-align:left;padding:.55rem .6rem;border-radius:8px;border:1px solid transparent;background:transparent;cursor:pointer}
+.navlink.active, .navlink:hover{background:#f3f4f6;border-color:#e5e7eb}
+.sublist{display:none;margin:.25rem 0 .5rem 1rem;}
+.sublist .sublink{padding:.35rem .45rem;margin:.15rem 0;border-radius:6px;border:1px solid transparent;background:transparent;cursor:pointer}
+.sublist .sublink:hover{background:#f3f4f6}
+.panel{border:1px solid rgba(0,0,0,.07);border-radius:12px;padding:14px;background:#fff}
+.acc summary{cursor:pointer;font-weight:600}
+.acc[open] summary{background:#f9fafb;padding:.3rem .4rem;border-radius:8px}
+
+/* Readability callouts (neutral palette) */
+.callout{padding:.6rem .8rem;margin:.6rem 0;border-radius:8px;border:1px solid rgba(0,0,0,.07);background:#f9fafb}
+.callout.goal{background:#f5faf7}
+.callout.steps{background:#f7f9ff}
+.callout.quality{background:#fffaf2}
+.callout.tips{background:#f6fbff;font-style:italic}
+.cycle{border:1px dashed rgba(0,0,0,.15);border-radius:10px;padding:.6rem .8rem;margin:.5rem 0;background:#ffffff}
+
+
+.prevnext{display:flex;justify-content:space-between;align-items:flex-start;margin:18px 0}
+.prevnext a{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid rgba(0,0,0,.07);border-radius:10px;padding:.6rem .8rem;background:#fff}
+.prevnext small{color:#6b7280}
+
+
+.navlink .caret{display:inline-block;margin-right:.25rem;border:6px solid transparent;border-left-color:var(--brand-muted);transform:rotate(0deg);transition:transform .15s ease}
+.navlink.active .caret{transform:rotate(90deg)}
+
+
+.cycle-steps{display:flex;flex-wrap:wrap;gap:8px;margin:.6rem 0}
+.cycle-steps .node{background:#F0EBD8;border:1px solid #748CAB;border-radius:999px;padding:.35rem .6rem;position:relative}
+.cycle-steps .node::after{content:"→";margin-left:.5rem;margin-right:.1rem;color:#3E5C76}
+.cycle-steps .node:last-child::after{content:""}
+
+
+.cycle-loop{border:1px solid #748CAB;border-radius:12px;background:#fff;padding:10px;margin:.6rem 0}
+.cycle-svg{width:100%;height:120px;display:block}
+.cycle-nodes{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:-70px;padding:0 24px}
+.cycle-nodes span{background:#F0EBD8;border:1px solid #748CAB;border-radius:999px;padding:.25rem .6rem;white-space:nowrap;font-weight:600;color:#0D1321}
+@media (max-width: 640px){ .cycle-nodes{margin-top:-60px;gap:6px} .cycle-nodes span{font-size:.9rem} }
+
+
+.cycle-wrap{border:1px solid #748CAB;border-radius:14px;background:#fff;padding:10px;margin:.6rem 0}
+.cycle-row{display:flex;gap:10px;align-items:center;flex-wrap:nowrap}
+.cycle-row.row1{justify-content:flex-start}
+.cycle-row.row2{justify-content:flex-end;flex-direction:row-reverse}
+.cycle-row:before,.cycle-row:after{content:"";display:block;height:12px;border-top:2px solid #748CAB;border-bottom:2px solid transparent;border-radius:20px;width:12px}
+.cycle-row.row1:after{flex:1;border-top-color:#748CAB}
+.cycle-row.row2:before{flex:1;border-top-color:#748CAB}
+.chip{background:#F0EBD8;color:#0D1321;border:2px solid #748CAB;border-radius:999px;padding:.3rem .7rem;font-weight:700;white-space:nowrap;position:relative}
+.chip:after{content:"→";margin-left:.4rem;color:#3E5C76}
+.row2 .chip:after{content:"←";margin-left:.4rem}
+
+
+.topic-card{border:1px solid #748CAB;border-radius:12px;background:#fff;padding:.6rem .75rem;margin:.6rem 0}
+.topic-card ul{margin:.35rem 0 .1rem 1.1rem}
+
+
+.prevnext{display:flex;justify-content:space-between;align-items:flex-start;margin:18px 0}
+.pn{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid #748CAB;border-radius:10px;padding:.6rem .8rem;background:#fff;color:#0D1321}
+.pn small{color:#748CAB;font-size:.85em}
+
+
+  /* Fix arrows: ensure exactly one arrow per step, and none on the last chip */
+  #panel-1 .chip::after{ content: none !important; }  /* kill any global decorative arrows */
+  #panel-1 .cycle .chip:last-child::after{ content: none !important; }
+  #panel-1 .cycle{ text-align: left; } /* prevent text-justify look */
+
+  /* Cleaner distribution: equal-width pills in a 5-column grid on wide screens */
+  @media (min-width: 980px){
+    #panel-1 .cycle{
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px 16px;
+      align-items: center;
+    }
+    #panel-1 .cycle .chip{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+  }
+.sublist.smaller-font li button.sublink { font-size: 0.8em; line-height: 1.2em; }
+</style>
+<style>
+/* Font alignment across pages */
+html, body { font-family: 'Montserrat', system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color:#0D1321; }
+h1, h2, h3, h4 { font-family: 'Abril Fatface', Georgia, serif; color:#0D1321; letter-spacing:.2px; }
+
+:root{
+  --ink:#0D1321;
+  --brand-dark:#1D2D44;
+  --brand-mid:#3E5C76;
+  --brand-muted:#748CAB;
+  --bg-soft:#F0EBD8;
+}
+/* buttons & links adopt palette */
+a.btn { background: var(--brand-mid); color:#F0EBD8; border:1px solid var(--brand-dark); }
+a.btn:hover{ background: var(--brand-dark); }
+/* course list & panels */
+.course-item, .panel{ border:1px solid var(--brand-muted); background:#fff; }
+.badge{ background: var(--brand-mid); color:#F0EBD8; }
+.sidenav{ border-color: var(--brand-muted); }
+.navlink.active, .navlink:hover{ background: var(--bg-soft); border-color: var(--brand-muted); }
+.sublist .sublink:hover{ background: var(--bg-soft); }
+/* callouts (use only palette) */
+.callout{ border:1px solid var(--brand-muted); background:#F0EBD8; }
+.callout.goal{ background:#F0EBD8; }
+.callout.steps{ background:#F0EBD8; }
+.callout.quality{ background:#F0EBD8; }
+.callout.tips{ background:#F0EBD8; font-style:italic; }
+/* cycle */
+.cycle{ border:2px dashed var(--brand-muted); background:#fff; color:var(--ink); }
+
+.navlink .caret{display:inline-block;margin-right:.25rem;border:6px solid transparent;border-left-color:var(--brand-muted);transform:rotate(0deg);transition:transform .15s ease}
+.navlink.active .caret{transform:rotate(90deg)}
+
+
+.cycle-steps{display:flex;flex-wrap:wrap;gap:8px;margin:.6rem 0}
+.cycle-steps .node{background:#F0EBD8;border:1px solid #748CAB;border-radius:999px;padding:.35rem .6rem;position:relative}
+.cycle-steps .node::after{content:"→";margin-left:.5rem;margin-right:.1rem;color:#3E5C76}
+.cycle-steps .node:last-child::after{content:""}
+
+
+.cycle-loop{border:1px solid #748CAB;border-radius:12px;background:#fff;padding:10px;margin:.6rem 0}
+.cycle-svg{width:100%;height:120px;display:block}
+.cycle-nodes{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:-70px;padding:0 24px}
+.cycle-nodes span{background:#F0EBD8;border:1px solid #748CAB;border-radius:999px;padding:.25rem .6rem;white-space:nowrap;font-weight:600;color:#0D1321}
+@media (max-width: 640px){ .cycle-nodes{margin-top:-60px;gap:6px} .cycle-nodes span{font-size:.9rem} }
+
+
+.cycle-wrap{border:1px solid #748CAB;border-radius:14px;background:#fff;padding:10px;margin:.6rem 0}
+.cycle-row{display:flex;gap:10px;align-items:center;flex-wrap:nowrap}
+.cycle-row.row1{justify-content:flex-start}
+.cycle-row.row2{justify-content:flex-end;flex-direction:row-reverse}
+.cycle-row:before,.cycle-row:after{content:"";display:block;height:12px;border-top:2px solid #748CAB;border-bottom:2px solid transparent;border-radius:20px;width:12px}
+.cycle-row.row1:after{flex:1;border-top-color:#748CAB}
+.cycle-row.row2:before{flex:1;border-top-color:#748CAB}
+.chip{background:#F0EBD8;color:#0D1321;border:2px solid #748CAB;border-radius:999px;padding:.3rem .7rem;font-weight:700;white-space:nowrap;position:relative}
+.chip:after{content:"→";margin-left:.4rem;color:#3E5C76}
+.row2 .chip:after{content:"←";margin-left:.4rem}
+
+
+.topic-card{border:1px solid #748CAB;border-radius:12px;background:#fff;padding:.6rem .75rem;margin:.6rem 0}
+.topic-card ul{margin:.35rem 0 .1rem 1.1rem}
+
+
+.prevnext{display:flex;justify-content:space-between;align-items:flex-start;margin:18px 0}
+.pn{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid #748CAB;border-radius:10px;padding:.6rem .8rem;background:#fff;color:#0D1321}
+.pn small{color:#748CAB;font-size:.85em}
+
+.sublist.smaller-font li button.sublink { font-size: 0.8em; line-height: 1.2em; }
+</style>
+<style>
+/* Fonts */
+html, body { font-family: 'Montserrat', system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color:#0D1321; }
+h1, h2, h3, h4 { font-family: 'Abril Fatface', Georgia, serif; color:#0D1321; letter-spacing:.2px; }
+:root{
+  --ink:#0D1321;
+  --brand-dark:#1D2D44;
+  --brand-mid:#3E5C76;
+  --brand-muted:#748CAB;
+  --bg-soft:#F0EBD8;
+}
+a.btn { background: var(--brand-mid); color:#F0EBD8; border:1px solid var(--brand-dark); }
+a.btn:hover{ background: var(--brand-dark); }
+.course-item, .panel{ border:1px solid var(--brand-muted); background:#fff; }
+.badge{ background: var(--brand-mid); color:#F0EBD8; }
+.sidenav{ border-color: var(--brand-muted); }
+.navlink.active, .navlink:hover{ background: var(--bg-soft); border-color: var(--brand-muted); }
+.sublist .sublink:hover{ background: var(--bg-soft); }
+.callout{ border:1px solid var(--brand-muted); background:#F0EBD8; }
+.cycle{ border:2px dashed var(--brand-muted); background:#fff; color:var(--ink); padding:.6rem .8rem; border-radius:10px; }
+.prevnext{display:flex;justify-content:space-between;align-items:flex-start;margin:18px 0}
+.prevnext a{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid var(--brand-muted);border-radius:10px;padding:.6rem .8rem;background:#fff}
+.prevnext small{color:#748CAB}
+/* RACI table styling to match screenshot */
+.raci-wrap{background:#F0EBD8;padding:10px;border-radius:14px;border:1px solid var(--brand-muted)}
+.raci-table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--brand-muted);border-radius:12px;overflow:hidden;background:#fff}
+.raci-table th{background:#fff; font-weight:700}
+.raci-table th, .raci-table td{padding:.65rem .75rem;border-bottom:1px solid #e6e1d4;border-right:1px solid #e6e1d4}
+.raci-table th:last-child, .raci-table td:last-child{border-right:0}
+.raci-table tr:nth-child(odd) td{background:#fbfaf6}
+.legend{margin:.4rem 0 .8rem 0}
+.legend strong{font-weight:700}
+/* Sidebar toggle caret appears only when section has children */
+.navlink[data-has-children="true"] .caret{display:inline-block;margin-right:.25rem;border:6px solid transparent;border-left-color:var(--brand-muted);transform:rotate(0deg);transition:transform .15s ease}
+.navlink[data-has-children="true"].expanded .caret{transform:rotate(90deg)}
+
+.cycle-steps{display:flex;flex-wrap:wrap;gap:8px;margin:.6rem 0}
+.cycle-steps .node{background:#F0EBD8;border:1px solid #748CAB;border-radius:999px;padding:.35rem .6rem;position:relative}
+.cycle-steps .node::after{content:"→";margin-left:.5rem;margin-right:.1rem;color:#3E5C76}
+.cycle-steps .node:last-child::after{content:""}
+
+
+.cycle-loop{border:1px solid #748CAB;border-radius:12px;background:#fff;padding:10px;margin:.6rem 0}
+.cycle-svg{width:100%;height:120px;display:block}
+.cycle-nodes{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:-70px;padding:0 24px}
+.cycle-nodes span{background:#F0EBD8;border:1px solid #748CAB;border-radius:999px;padding:.25rem .6rem;white-space:nowrap;font-weight:600;color:#0D1321}
+@media (max-width: 640px){ .cycle-nodes{margin-top:-60px;gap:6px} .cycle-nodes span{font-size:.9rem} }
+
+
+.cycle-wrap{border:1px solid #748CAB;border-radius:14px;background:#fff;padding:10px;margin:.6rem 0}
+.cycle-row{display:flex;gap:10px;align-items:center;flex-wrap:nowrap}
+.cycle-row.row1{justify-content:flex-start}
+.cycle-row.row2{justify-content:flex-end;flex-direction:row-reverse}
+.cycle-row:before,.cycle-row:after{content:"";display:block;height:12px;border-top:2px solid #748CAB;border-bottom:2px solid transparent;border-radius:20px;width:12px}
+.cycle-row.row1:after{flex:1;border-top-color:#748CAB}
+.cycle-row.row2:before{flex:1;border-top-color:#748CAB}
+.chip{background:#F0EBD8;color:#0D1321;border:2px solid #748CAB;border-radius:999px;padding:.3rem .7rem;font-weight:700;white-space:nowrap;position:relative}
+.chip:after{content:"→";margin-left:.4rem;color:#3E5C76}
+.row2 .chip:after{content:"←";margin-left:.4rem}
+
+
+.topic-card{border:1px solid #748CAB;border-radius:12px;background:#fff;padding:.6rem .75rem;margin:.6rem 0}
+.topic-card ul{margin:.35rem 0 .1rem 1.1rem}
+
+
+.prevnext{display:flex;justify-content:space-between;align-items:flex-start;margin:18px 0}
+.pn{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid #748CAB;border-radius:10px;padding:.6rem .8rem;background:#fff;color:#0D1321}
+.pn small{color:#748CAB;font-size:.85em}
+
+.sublist.smaller-font li button.sublink { font-size: 0.8em; line-height: 1.2em; }
+</style>
+<style>
+/* Unify 5) visuals: neutral panels (no yellow cards) */
+#panel-5 .callout, [id^="panel-5-"] .callout{ background:#fff; border:1px solid #748CAB; }
+
+.cycle-wrap{border:1px solid #748CAB;border-radius:14px;background:#fff;padding:10px;margin:.6rem 0}
+.cycle-row{display:flex;gap:10px;align-items:center;flex-wrap:nowrap}
+.cycle-row.row1{justify-content:flex-start}
+.cycle-row.row2{justify-content:flex-end;flex-direction:row-reverse}
+.cycle-row:before,.cycle-row:after{content:"";display:block;height:12px;border-top:2px solid #748CAB;border-bottom:2px solid transparent;border-radius:20px;width:12px}
+.cycle-row.row1:after{flex:1;border-top-color:#748CAB}
+.cycle-row.row2:before{flex:1;border-top-color:#748CAB}
+.chip{background:#F0EBD8;color:#0D1321;border:2px solid #748CAB;border-radius:999px;padding:.3rem .7rem;font-weight:700;white-space:nowrap;position:relative}
+.chip:after{content:"→";margin-left:.4rem;color:#3E5C76}
+.row2 .chip:after{content:"←";margin-left:.4rem}
+
+
+.topic-card{border:1px solid #748CAB;border-radius:12px;background:#fff;padding:.6rem .75rem;margin:.6rem 0}
+.topic-card ul{margin:.35rem 0 .1rem 1.1rem}
+
+
+.prevnext{display:flex;justify-content:space-between;align-items:flex-start;margin:18px 0}
+.pn{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid #748CAB;border-radius:10px;padding:.6rem .8rem;background:#fff;color:#0D1321}
+.pn small{color:#748CAB;font-size:.85em}
+
+.sublist.smaller-font li button.sublink { font-size: 0.8em; line-height: 1.2em; }
+</style>
+
+<style>
+.prevnext{display:flex;justify-content:space-between;align-items:flex-start;margin:18px 0}
+.prevnext .pn{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid #748CAB;border-radius:10px;padding:.6rem .8rem;background:#fff;color:#0D1321}
+.prevnext small{color:#748CAB;font-size:.85em}
+
+.cycle-wrap{border:1px solid #748CAB;border-radius:14px;background:#fff;padding:10px;margin:.6rem 0}
+.cycle-row{display:flex;gap:10px;align-items:center;flex-wrap:nowrap}
+.cycle-row.row1{justify-content:flex-start}
+.cycle-row.row2{justify-content:flex-end;flex-direction:row-reverse}
+.cycle-row:before,.cycle-row:after{content:"";display:block;height:12px;border-top:2px solid #748CAB;border-bottom:2px solid transparent;border-radius:20px;width:12px}
+.cycle-row.row1:after{flex:1;border-top-color:#748CAB}
+.cycle-row.row2:before{flex:1;border-top-color:#748CAB}
+.chip{background:#F0EBD8;color:#0D1321;border:2px solid #748CAB;border-radius:999px;padding:.3rem .7rem;font-weight:700;white-space:nowrap;position:relative}
+.chip:after{content:"→";margin-left:.4rem;color:#3E5C76}
+.row2 .chip:after{content:"←";margin-left:.4rem}
+
+
+.topic-card{border:1px solid #748CAB;border-radius:12px;background:#fff;padding:.6rem .75rem;margin:.6rem 0}
+.topic-card ul{margin:.35rem 0 .1rem 1.1rem}
+
+
+.prevnext{display:flex;justify-content:space-between;align-items:flex-start;margin:18px 0}
+.pn{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid #748CAB;border-radius:10px;padding:.6rem .8rem;background:#fff;color:#0D1321}
+.pn small{color:#748CAB;font-size:.85em}
+
+.sublist.smaller-font li button.sublink { font-size: 0.8em; line-height: 1.2em; }
+</style>
+
+
+<style>.nav a.navlink[aria-current="page"]{background:rgba(62,92,118,.17); color:var(--deep); font-weight:600}.sublist.smaller-font li button.sublink { font-size: 0.8em; line-height: 1.2em; }
+</style>
+<style>.sidenav .sublist.smaller-font .sublink{font-size:0.85rem !important; line-height:1.2 !important;}</style><style>.navlink .caret{display:none !important;}</style></head><body>
+<header class="site">
+  <div class="container nav">
+    <div class="brand"><span class="kicker">BMO</span><strong>Training Hub</strong></div>
+    <span class="spacer"></span>
+    <nav style="flex-wrap:nowrap; white-space:nowrap; display:flex; gap:10px">
+      <a class="navlink" href="../index.html">Home</a>
+      <a class="navlink active" aria-current="page" href="../training.html">Training</a>
+      <a class="navlink" href="../capital.html">Capital Season</a>
+      <a class="navlink" href="../sop-tor.html">SOP & TOR</a>
+      <a class="navlink" href="../projects.html">Projects</a>
+      <a class="navlink" href="../quiz.html">Quiz</a>
+      <a class="navlink" href="../faq.html">FAQ & Contact</a>
+    </nav>
+  </div>
+</header>
+<main><div class="container">
+<a class="btn" href="capital-overview-course.html">← Back to Capital Training — Overview of the Season</a>
+<h1 style="margin-top:12px">Capital Training — Overview of the Season</h1>
+<button class="btn openbtn" onclick="document.querySelector('.sidenav').classList.toggle('open')">Toggle contents</button>
+<div class="layout">
+<nav class="sidenav" aria-label="Course contents"><ul>
+<li><button class="navlink" data-section="1">1) Purpose &amp; Outcomes</button></li>
+<li><button class="navlink" data-section="2"> 2) Two Typical Intake Scenarios </button></li>
+<li><button class="navlink" data-section="3"> 3) Request Types &amp; Classification </button></li>
+<li><button class="navlink" data-section="4"> 4) Common Documentation Types </button></li>
+<li>
+  <button class="navlink" data-section="5" data-has-children="true">5) Vetting & Procurement Process <span class="caret"></span></button>
+  <ul class="sublist smaller-font" data-parent="5"><li><button class="sublink" data-stage="1">5.1 Stage 1 — Request Intake</button></li><li><button class="sublink" data-stage="2">5.2 Stage 2 — Vendor Engagement</button></li><li><button class="sublink" data-stage="3">5.3 Stage 3 — Clinical Approval</button></li><li><button class="sublink" data-stage="4">5.4 Stage 4 — Support Services Engagement (7 services)</button></li><li><button class="sublink" data-stage="5">5.5 Stage 5 — Senior Leadership Approval</button></li><li><button class="sublink" data-stage="6">5.6 Stage 6 — Funding Submission &amp; Approval</button></li><li><button class="sublink" data-stage="7">5.7 Stage 7 — Pre‑PO (Procurement Initiation)</button></li><li><button class="sublink" data-stage="8">5.8 Stage 8 — Post‑PO (Delivery, Install, In‑Service)</button></li><li><button class="sublink" data-stage="9">5.9 Stage 9 — Invoice &amp; Reconciliation</button></li></ul>
+</li>
+<li><button class="navlink" data-section="6">6) Quality Gates &amp; Common Pitfalls</button></li>
+<li><button class="navlink" data-section="7">7) Roles &amp; RACI</button></li>
+<li><button class="navlink" data-section="8">8) Glossary</button></li>
+<li><button class="navlink" data-section="9">9) On Boarding Practice</button></li>
+<li><button class="navlink" data-section="10">10) Key Links</button></li>
+</ul></nav>
+<div class="content"><section class="panel" id="panel-1">
+  <h2>1) Purpose &amp; Outcomes</h2>
+  <p class="lead"><strong>Goal:</strong> Understand the capital workflow, key partners, your role, and how we as a team work to manage BCCW vetting and procurement.</p>
+
+  <div class="callout cycle-note">
+    <strong>The capital request cycle takes a request from:</strong>
+    <div class="cycle">
+  <span class="chip">idea →</span>
+  <span class="chip">approved idea →</span>
+  <span class="chip">submitted request →</span>
+  <span class="chip">vetted request →</span>
+  <span class="chip">funded →</span>
+  <span class="chip">purchased →</span>
+  <span class="chip">installed →</span>
+  <span class="chip">in service →</span>
+  <span class="chip">paid →</span>
+  <span class="chip">new idea</span>
+</div>
+  </div>
+
+  <p><strong>Throughout this process we ensure:</strong></p>
+
+  <div class="grid ensure-list">
+    <div class="card">
+      <h3>Clinical readiness &amp; safety</h3>
+      <ul>
+        <li>Supportable (Biomed/FMO)</li>
+        <li>Installable (Biomed/FMO)</li>
+        <li>Cleanable (IPAC/MDRD)</li>
+        <li>Integration operatable (PDHIS/CI)</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Funding compliance</h3>
+      <ul>
+        <li>Correct source (Ministry of Health and the Foundations)</li>
+        <li>Completed records of approvals</li>
+        <li>Clear documentations and costing</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Procurement integrity</h3>
+      <ul>
+        <li>Policy-aligned quotes</li>
+        <li>Competitive considerations</li>
+        <li>Accurate coding</li>
+        <li>Comprehensive record management</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Operational preparation &amp; continuity</h3>
+      <ul>
+        <li>Deficiency management</li>
+        <li>Inspection and in-service</li>
+        <li>Invoice and reconciliation</li>
+        <li>Complete handover and operations transition.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Capital season cadence</h3>
+      <ul>
+        <li>Main cycle runs roughly Aug 31 → March (+2)</li>
+        <li>Funding approval releases in April (+1)</li>
+        <li>Completed procurement in March (+2) – if funding approved</li>
+      </ul>
+    </div>
+  </div>
+
+  <style>
+  /* Scoped styles for panel 1 only to avoid changing the rest of site */
+  #panel-1 .lead{ font-style: italic; margin-bottom: 12px; }
+  #panel-1 .callout{
+    background: rgba(0,0,0,.03);
+    border: 1px solid rgba(0,0,0,.08);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin: 8px 0 18px;
+  }
+  #panel-1 .cycle{ display:flex; flex-wrap:wrap; gap:10px 12px; align-items:center; margin-top:10px; }
+  #panel-1 .chip{ font-size: .85rem;
+    padding: 8px 14px;
+    border: 1px solid rgba(62,92,118,.35);
+    border-radius: 999px;
+    background: #f3efe3;
+    font-weight: 600;
+    color: var(--deep, #1f282f);
+    box-shadow: 0 1px 0 rgba(0,0,0,.04) inset;
+  }
+  #panel-1 .grid.ensure-list{
+    display:grid; gap:14px;
+    grid-template-columns: 1fr; /* force single column order */
+  }
+  #panel-1 .card{
+    background:#fff;
+    border:1px solid rgba(0,0,0,.12);
+    border-radius:12px;
+    padding:14px 16px;
+  }
+  #panel-1 .card h3{ font-family: inherit; font-size: 1rem; font-weight: 600; margin:0 0 8px 0;  }
+  #panel-1 ul{ margin:0; padding-left: 18px; }
+   @media (min-width: 980px){
+    #panel-1 .cycle{
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px 12px;
+      align-items: center;
+    }
+    #panel-1 .chip{ justify-self: start; }
+  }
+.sublist.smaller-font li button.sublink { font-size: 0.8em; line-height: 1.2em; }
+</style>
+</section><section class="panel" id="panel-2">
+  <h2> 2) Two Typical Intake Scenarios </h2>
+  <style>#panel-2 .lead{ font-style: italic; }.sublist.smaller-font li button.sublink { font-size: 0.8em; line-height: 1.2em; }
+</style>
+  <p class="lead"><strong><em>Goal:</em></strong> <em>Understand the difference between request intake scenarios to ensure protocols are followed.</em></p>
+
+  <div class="req-grid">
+    <section class="req-card card">
+      <h3><em>1. Requestor submitted — via SPO Capital Request Form</em></h3>
+      <div class="sub">
+        <p class="kicker"><em>Requestor would pre‑populate fields:</em></p>
+        <ul>
+          <li>Site</li>
+          <li>Department</li>
+          <li>Request type</li>
+          <li>NURE</li>
+          <li>Description and Justification</li>
+          <li>Equipment Details</li>
+          <li>Storage</li>
+          <li>Contact</li>
+        </ul>
+      </div>
+      <div class="sub">
+        <p class="kicker"><em>Agent will:</em></p>
+        <ul>
+          <li>Verify information and complete gaps</li>
+          <li>Update on each step and engage key partners</li>
+          <li>Resolve any unclear items and record changes</li>
+          <li>Seek approvals</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="req-card card">
+      <h3><em>2. Manually generated by BMO — via Add New Item</em></h3>
+      <div class="sub">
+        <p class="kicker"><em>Why?</em></p>
+        <ul>
+          <li>Triggered by Biomed‑recommended high‑risk replacement needs</li>
+          <li>Site‑wide action to incorporate multi‑department strategic needs</li>
+        </ul>
+      </div>
+      <div class="sub">
+        <p class="kicker"><em>What process to follow?</em></p>
+        <ul>
+          <li>Use existing information to populate limited request information</li>
+          <li>Use Cost Centre choice = “Undetermined” during data entry</li>
+          <li>Requires an extra Request Initiation step in SPO for department’s input</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <section class="faq-card card">
+    <h3><em>FAQ: What is Biomed Recommendation?</em></h3>
+    <p>Lower Mainland Biomedical Engineering (LMBME) manages technical &amp; engineering expertise, medical equipment repairs, and lifecycle records. Each year, we work with them to understand which higher‑risk equipment needs replacement for the upcoming fiscal.</p>
+  </section>
+
+  <style>
+    /* Panel 2 styles are scoped here to avoid affecting other panels */
+    #panel-2 .lead{ margin-bottom: 12px; }
+    #panel-2 .req-grid{
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin: 10px 0 16px;
+    }
+    @media (min-width: 960px){
+      #panel-2 .req-grid{ grid-template-columns: 1fr 1fr; }
+    }
+    #panel-2 .req-card, #panel-2 .faq-card{
+      background: #fff;
+      border: 1px solid rgba(0,0,0,.12);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    #panel-2 h3{ margin: 0 0 8px; font-weight: 600; font-family: inherit; }
+    #panel-2 .kicker{ margin: 8px 0 6px; font-weight: 600; }
+    #panel-2 ul{ margin: 0 0 4px 0; padding-left: 18px; }
+  .sublist.smaller-font li button.sublink { font-size: 0.8em; line-height: 1.2em; }
+</style>
+</section><section class="panel" id="panel-3">
+  <h2>3) Request Types &amp; Classification</h2>
+<style>#panel-3 .class-block, #panel-3 .note-block{ background:#fff; border:1px solid rgba(0,0,0,.12); border-radius:12px; padding:14px 16px; }#panel-3 .class-block{ margin: 10px 0 14px; }#panel-3 .note-block{ margin-top: 10px; }.sublist.smaller-font li button.sublink { font-size: 0.8em; line-height: 1.2em; }
+</style>
+  <p class="lead"><strong><em>Goal:</em></strong> <em>Understand the difference in request classification for prioritization purposes.</em></p>
+
+  <section class="class-block card">
+    <h3>1. Minor request</h3>
+    <ul>
+      <li>Equipment unit price valued less than $10,000</li>
+      <li>Probes, implants, and instruments valued greater than $10,000</li>
+      <li>Software, licenses, and Saas products valued greater than $10,000</li>
+    </ul>
+  </section>
+
+  <section class="class-block card">
+    <h3>2. Capital request</h3>
+    <ul>
+      <li>Equipment valued at $10,000 per unit or greater</li>
+      <li>Individual units of IMIT equipment valued at $10,000 per unit or greater</li>
+    </ul>
+  </section>
+
+  <section class="class-block card">
+    <h3>3. Capital project (meets ≥3 items below)</h3>
+    <ul>
+      <li>≥5 vendors / multiple product lines to compare</li>
+      <li>IMITS/ database component (requires an SDP &amp; technical PM)</li>
+      <li>Renovation scope (power, data, millwork)</li>
+      <li>Competitive bid (RFP or formal bid) required before PO</li>
+      <li>Multiple/ Sitewide trials to select the right model</li>
+      <li>Multi-year service/ extended warranty/ case support to be managed</li>
+      <li>Multiple consumables/SKUs needing direct purchasing &amp; inventory</li>
+      <li>Business case required for approval</li>
+      <li>Total cost &gt; $1M</li>
+      <li>First/ only system in BC</li>
+    </ul>
+  </section>
+
+  <section class="note-block card">
+    <h4><strong>Please note:</strong></h4>
+    <ul>
+      <li>Requestor may make mistakes when submitting requests</li>
+      <li>You will be responsible to correctly classify the requests assigned to you.</li>
+      <li>Always inform the requestor if there is a change in categorization for alignment of expectation.</li>
+    </ul>
+  </section>
+
+  <section class="tip-block">
+    <p><strong>Tip:</strong> <em>When in doubt, treat as a capital request and escalate to your Project Advisor for project designation.</em></p>
+  </section>
+
+  <style>
+    /* Panel 3 scoped styles */
+    #panel-3 .lead{ margin-bottom: 12px; }
+    #panel-3 .class-block{ margin: 10px 0 14px; }
+    #panel-3 h3{ margin: 0 0 6px; font-weight: 600; font-family: inherit; }
+    #panel-3 ul{ margin: 0; padding-left: 18px; }
+    #panel-3 .note-block{ margin-top: 6px; }
+    #panel-3 .note-block h4{ margin: 0 0 6px; font-weight: 700; font-family: inherit; }
+    #panel-3 .tip-block{ margin-top: 8px; padding-top: 6px; border-top: 1px dashed rgba(0,0,0,.12); }
+  .sublist.smaller-font li button.sublink { font-size: 0.8em; line-height: 1.2em; }
+</style>
+</section><section class="panel" id="panel-4">
+  <h2>4) Common Documentation Types</h2>
+  <p class="lead"><strong><em>Goal:</em></strong> <em>Understand your role when validating each step completeness and checkpoints.</em></p>
+
+  <section class="doc-card card">
+    <h3>Vendor package</h3>
+    <ul>
+      <li>Quote(s), brochure and specs</li>
+      <li>Warranty/PM/coverage years</li>
+      <li>Consumables list &amp; costs</li>
+      <li>Health Canada certificate (MDALL and MDEL)</li>
+      <li>MIFU/IFU (Manufacture Instructions for Use)</li>
+      <li>ESS (Equipment Specification Summary)</li>
+    </ul>
+  </section>
+
+  <section class="doc-card card">
+    <h3>Approvals &amp; answers</h3>
+    <ul class="descriptive">
+      <li><strong>Requestor approval</strong><br><span class="desc">Meeting clinical requirement; components and quantity; Program Director endorsement</span></li>
+      <li><strong>7 Support Services approvals</strong><br><span class="desc">Meeting site requirement; support model; additional process and costing; recommendations</span></li>
+      <li><strong>Senior Leadership approval</strong><br><span class="desc">Endorsement and prioritization</span></li>
+    </ul>
+  </section>
+
+  <section class="doc-card card">
+    <h3>Additional processes</h3>
+    <div class="twocol">
+      <div>
+        <p class="kicker"><em>As needed (IT):</em></p>
+        <ul>
+          <li>New Initiative Request (I-PASS)</li>
+          <li>Privacy Review (PIA)</li>
+          <li>Security Threat/Risk Assessment (STRA)</li>
+        </ul>
+      </div>
+      <div>
+        <p class="kicker"><em>As needed (Reno):</em></p>
+        <ul>
+          <li>Facility Intake Request (1553 BE)</li>
+          <li>Minor Works (MW)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="doc-card card">
+    <h3>Naming &amp; subject convention</h3>
+    <ul>
+      <li>Documentation Link: CWBMO-### Documentation</li>
+      <li>Comment Link: CWBMO-### Comment and Upload</li>
+      <li>Intake Link: CWBMO-### Information Intake</li>
+      <li>Folder: CWBMO-### [Request Title]</li>
+      <li>Files: CWBMO-### [Title] [Vendor Model] [Doc Type]</li>
+      <li>Vendor email subject: [Hospital] CWBMO-### – Inquiry for Supporting Documentation</li>
+    </ul>
+  </section>
+
+  <style>
+    /* Panel 4 scoped styles */
+    #panel-4 .lead{ margin-bottom: 12px; font-style: italic; }
+    #panel-4 .doc-card{
+      background:#fff; border:1px solid rgba(0,0,0,.12); border-radius:12px; padding:14px 16px;
+      margin: 10px 0 14px;
+    }
+    #panel-4 h3{ margin:0 0 8px; font-weight:600; font-family: inherit; }
+    #panel-4 ul{ margin:0; padding-left:18px; }
+    #panel-4 .descriptive li{ margin-bottom:6px; }
+    #panel-4 .descriptive .desc{ opacity:.9; }
+    #panel-4 .twocol{ display:grid; grid-template-columns:1fr; gap:12px; }
+    @media (min-width: 900px){
+      #panel-4 .twocol{ grid-template-columns:1fr 1fr; }
+    }
+    #panel-4 .kicker{ margin:0 0 6px; font-weight:600; }
+  .sublist.smaller-font li button.sublink { font-size: 0.8em; line-height: 1.2em; }
+</style>
+</section><section class="panel" id="panel-5">
+  <style>
+    #panel-5 details.stage-toggle{
+      border:1.5px solid #e5e7eb; border-radius:14px; background:#fff; margin:12px 0; overflow:hidden;
+    }
+    #panel-5 details.stage-toggle > summary{
+      cursor:pointer; list-style:none; padding:14px 16px; font-weight:600; font-size:1rem; font-family:inherit;
+      display:flex; align-items:center;
+    }
+    #panel-5 details.stage-toggle > summary::-webkit-details-marker{ display:none; }
+    #panel-5 details.stage-toggle > summary::before{ content:"▶"; margin-right:10px; font-size:0.95rem; }
+    #panel-5 details.stage-toggle[open] > summary::before{ content:"▼"; }
+    #panel-5 details.stage-toggle .toggle-body{ padding:10px 16px 14px; border-top:1px dashed rgba(0,0,0,.12); }
+  
+#panel-5 details.stage-toggle:focus-within{ box-shadow:0 0 0 2px rgba(30,64,175,.15); }
+#panel-5 details.stage-toggle:hover{ border-color:#cbd5e1; }
+
+#panel-5 .mini-label{ margin:4px 0 4px; font-style:italic; font-weight:600; }
+
+#panel-5 .funding-link{ text-decoration: underline; font-weight: 400; }
+
+#panel-5 .text-link{ text-decoration: underline; font-weight: 400; }
+
+#panel-5 details.stage-toggle{ scroll-margin-top: 110px; }
+.sublist.smaller-font li button.sublink { font-size: 0.8em; line-height: 1.2em; }
+</style>
+
+  <h2>5) Vetting and Procurement Process</h2>
+  <style>
+    /* Accordion styling within Panel 5 */
+    #panel-5 details.acc{ border:1px solid rgba(0,0,0,.12); border-radius:12px; background:#fff; margin: 10px 0 14px; }
+    #panel-5 details.acc > summary{
+      cursor: pointer; padding: 12px 14px; font-weight: 600; list-style: none;
+    }
+    #panel-5 details.acc > summary::-webkit-details-marker{ display:none; }
+    #panel-5 details.acc > summary::before{ content: "▶ "; display:inline-block; transform: translateY(-1px); }
+    #panel-5 details.acc[open] > summary::before{ content: "▼ "; }
+    #panel-5 details.acc .acc-body{ padding: 6px 14px 12px; border-top:1px dashed rgba(0,0,0,.12); }
+    #panel-5 .stage-card, #panel-5 .decision-card{
+      background: transparent; border: none; border-radius: 0; padding: 8px 0;
+    }
+    #panel-5 .decision-card{ margin-top: 6px; }
+  
+#panel-5 .toggle-body .stage-card{ background:#fff; border:1px solid rgba(0,0,0,.12); border-radius:12px; padding:12px 14px; margin:10px 0; }
+#panel-5 .toggle-body h4{ margin:0 0 6px; font-weight:600; font-family:inherit; }
+#panel-5 .decision-card{ padding:8px 0; margin-top:6px; border-top:1px dashed rgba(0,0,0,.12); }
+
+#panel-5 .lead.goal{ font-style: italic; margin-bottom: 10px; }
+
+#panel-5 .section-label{ margin:10px 0 6px; font-weight:600; font-style:normal; font-family:inherit; }
+.sublist.smaller-font li button.sublink { font-size: 0.8em; line-height: 1.2em; }
+</style>
+
+  <p class="lead"><strong><em>Goal:</em></strong> <em>Understand the entire capital workflow and how each request completes a cycle.</em></p>
+
+  <section class="phase-card card">
+    <h3>Vetting Process</h3>
+    
+    <details class="stage-toggle" data-stage="1" id="stage-5-1">
+      <summary>5.1 Stage 1 — Request Intake</summary>
+<div class="toggle-body">
+    <p class="lead goal"><strong><em>Goal:</em></strong> <em>Capture a complete, triageable request with the right descriptors and early risk flags.</em></p>
+
+    <h4 class="section-label">Your checks:</h4>
+    <section class="stage-card card">
+      <ul>
+        <li>Request Type (Minor / Capital / Project)</li>
+        <li>NURE (New / Upgrade / Replacement / Expansion)</li>
+        <li>Department and cost centre context</li>
+        <li>Clinical rationale &amp; patient impact (from Request Description and Justification)
+          <ul>
+            <li>Department urgency</li>
+            <li>Trial needs and completion status</li>
+          </ul>
+        </li>
+        <li>Equipment details including:
+          <ul>
+            <li>Specific make/model</li>
+            <li>Quantity</li>
+            <li>Options</li>
+            <li>Storage location</li>
+            <li>Needed consumables for New requests</li>
+          </ul>
+        </li>
+        <li>Quote recency &amp; validity with your price math</li>
+        <li>Contact details</li>
+      </ul>
+    
+
+
+<script>
+// Expand + scroll-to for 5.x sublist clicks (handles sticky header and scroll containers)
+(function(){
+  var HEADER_OFFSET = 96; // approximate header height so target isn't hidden
+
+  function getScrollParent(el){
+    var p = el.parentElement;
+    while(p && p !== document.body){
+      var st = getComputedStyle(p);
+      if ((st.overflowY === 'auto' || st.overflowY === 'scroll') && p.scrollHeight > p.clientHeight) return p;
+      p = p.parentElement;
+    }
+    return document.scrollingElement || document.documentElement;
+  }
+
+  function scrollToTarget(target){
+    if(!target) return;
+    // Prefer native smooth scroll into view
+    try {
+      target.scrollIntoView({behavior:'smooth', block:'start'});
+    } catch(e){}
+    // Fallback adjust by header height
+    setTimeout(function(){
+      var sp = getScrollParent(target);
+      var rect = target.getBoundingClientRect();
+      var top = rect.top + window.pageYOffset - HEADER_OFFSET;
+      if(sp === document.scrollingElement || sp === document.documentElement || sp === document.body){
+        window.scrollTo({top: top, behavior: 'smooth'});
+      }else{
+        var spRect = sp.getBoundingClientRect();
+        sp.scrollTo({top: sp.scrollTop + (rect.top - spRect.top) - HEADER_OFFSET, behavior: 'smooth'});
+      }
+    }, 20);
+  }
+
+  function openStage(stage, opts){
+    opts = opts || {};
+    var panel = document.querySelector('#panel-5');
+    if(!panel) return;
+    var detailsList = panel.querySelectorAll('details.stage-toggle');
+    var target = null;
+    detailsList.forEach(function(dt){
+      if(dt.getAttribute('data-stage') === String(stage)){ target = dt; }
+    });
+    if(!target) return;
+    var willOpen = (opts.forceOpen === true) ? true : !target.open; // toggle unless forced open
+    detailsList.forEach(function(dt){
+      dt.open = (dt === target) ? willOpen : false;
+    });
+    if(opts.scroll !== false){ scrollToTarget(target); }
+    try { history.replaceState(null, '', willOpen ? ('#stage-5-' + stage) : '#'); } catch(e){}
+  }
+
+  // Utility: find stage number from text like "5.4 Stage 4 — ..."
+  function findStageFromNode(node){
+    while(node && node !== document.body){
+      var ds = node.getAttribute && node.getAttribute('data-stage');
+      if(ds) return ds;
+      var txt = (node.textContent || '').trim();
+      var m = txt.match(/^5\.(\d)\s+Stage\s+\d\b/);
+      if(m) return m[1];
+      node = node.parentElement;
+    }
+    return null;
+  }
+
+  // Global click handler: anchors (#stage-5-n) and textual clicks inside content (toggle behavior)
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a');
+    if(a){
+      var href = a.getAttribute('href') || '';
+      var h = href.match(/^#stage-5-(\d)$/);
+      if(h){
+        e.preventDefault();
+        openStage(h[1], {forceOpen:true, scroll:true});
+        return;
+      }
+    }
+    // Clicks on the left sublist buttons (data-stage on .sublink)
+    var subBtn = e.target.closest && e.target.closest('.sublist [data-stage]');
+    if(subBtn){
+      e.preventDefault();
+      openStage(subBtn.getAttribute('data-stage'), {forceOpen:true, scroll:true});
+      return;
+    }
+    // Clicks inside the content headers should toggle
+    var stage = findStageFromNode(e.target);
+    if(stage){
+      e.preventDefault();
+      openStage(stage, {forceOpen:false, scroll:true});
+    }
+  }, true);
+
+  // If arriving with hash, open and scroll
+  if(location.hash && /^#stage-5-(\d)$/.test(location.hash)){
+    openStage(location.hash.replace('#stage-5-',''), {forceOpen:true, scroll:true});
+  }
+})();</script>
+</section>
+
+    <h4 class="section-label">SPO data entry tips:</h4>
+    <section class="stage-card card">
+      <ul>
+        <li>Always enter subtotal (before tax) for costing</li>
+        <li>SPO auto-calculates 7.85% tax and 10% contingency</li>
+        <li>Fright/Shipping/Handling cost will be recorded separately</li>
+        <li>Use the pre-discount field where present</li>
+        <li>Document discounts in notes/attachments</li>
+      </ul>
+    </section>
+
+    <h4 class="section-label">You must:</h4>
+    <section class="stage-card card">
+      <ul>
+        <li>Confirm zero discrepency from our guidelin on request intake</li>
+        <li>Use Request Intake – Request Description to record any changes</li>
+        <li>Use Request Comment &amp; Upload to answer/ask questions</li>
+        <li>Use Request Progress to leave notes</li>
+      </ul>
+    </section>
+
+    <section class="decision-card card">
+      <h4>Decision gates</h4>
+      <p>If core info is missing, set status to On Hold and email the requestor with a clear checklist of gaps.</p>
+    </section>
+  </div>
+</details>
+    
+
+    <details class="stage-toggle" data-stage="2" id="stage-5-2">
+      <summary>5.2 Stage 2 — Clinical Approval</summary>
+<div class="toggle-body">
+    <p class="lead goal"><strong><em>Goal:</em></strong> <em>Confirm the request reflects the clinical need and chosen configuration.</em></p>
+
+    <h4 class="section-label">Steps to follow:</h4>
+    <section class="stage-card card">
+      <ul>
+        <li>Flip status to Requested – Clinical Approval</li>
+        <li>SPO auto-emails the requestor/clinical lead an approval form</li>
+        <li>Clinical/Requestor will confirm:
+          <ul>
+            <li>Meeting clinical requirement</li>
+            <li>Components and quantity</li>
+            <li>Program Director endorsement</li>
+          </ul>
+        </li>
+        <li>Monitor the Request Engagement tab for completeness</li>
+        <li>Follow up with Requestor in a timely manner</li>
+        <li>Respond to comments or emails for clarify</li>
+        <li>Adjust ticket details and documentation if clinicians request changes</li>
+        <li>Record outcome: Approved/Rejected – Clinical</li>
+      </ul>
+    </section>
+
+    <h4 class="section-label">On hold indication:</h4>
+    <section class="stage-card card">
+      <ul>
+        <li>Department pending trial to finalize make and model</li>
+        <li>Missing Program Director endorsement</li>
+        <li>Site wide fleet replacement in action</li>
+        <li>Known RFP in progress</li>
+        <li>Other extreme scenarios</li>
+      </ul>
+    </section>
+
+    <section class="decision-card card"><h4>Notes</h4><ul><li><strong>For completed trials:</strong> Summarize outcomes (fit, usability, image quality, workflow); update in Request Description; attach trial notes in Documentation.</li><li><strong>For fleets:</strong> Ensure model/qty and deployment plan are explicit.</li></ul></section>
+  </div>
+</details>
+    
+
+    <details class="stage-toggle" data-stage="3" id="stage-5-3">
+      <summary>5.3 Stage 3 — Vendor Engagement</summary>
+<div class="toggle-body">
+    <p class="lead goal"><strong><em>Goal:</em></strong> <em>Obtain a complete vendor package for assessment and approvals.</em></p>
+
+    <h4 class="section-label">Steps to follow:</h4>
+    <section class="stage-card card">
+      <ul>
+        <li>Flip status to <strong>Vendor Engagement</strong></li>
+        <li>SPO auto-emails you the initiation process with the vendor engagement email draft (includes ESS template)</li>
+        <li>Use the email draft and fill placeholders accordingly</li>
+        <li>Ensure the current quote is attached for reference</li>
+        <li>Use naming convention so the subject meets standard</li>
+        <li>SPO will auto-change status to <strong>Pending – Vendor Engagement</strong></li>
+        <li>You will receive auto reminders from SPO for follow‑ups</li>
+      </ul>
+    </section>
+
+    <h4 class="section-label">On receipt, validate:</h4>
+    <section class="stage-card card">
+      <ul>
+        <li>Item numbers and configurations</li>
+        <li>Warranty terms (e.g., 1‑yr warranty + 7‑yr service)</li>
+        <li>Install / in‑service scope</li>
+        <li>Lead time (e.g., production timeline)</li>
+        <li>Training (clinical and/or Biomed)</li>
+        <li>Trade‑ins and/or other discount</li>
+        <li>Consumables</li>
+        <li>MIFU/IFU</li>
+        <li>Health Canada</li>
+        <li>Carefully review ESS and clarify ambiguity</li>
+      </ul>
+    </section>
+
+    <h4 class="section-label">After validation completes:</h4>
+    <section class="stage-card card">
+      <ul>
+        <li>Upload docs to <strong>Documentation</strong></li>
+        <li>Apply naming convention and <strong>Document Type</strong></li>
+        <li>For multi‑vendor scenarios: create a vendor‑named subfolder; archive losing vendor once a finalist is confirmed</li>
+      </ul>
+    </section>
+
+    <section class="decision-card card">
+      <h4>Notes</h4>
+      <ul>
+        <li><strong>Follow‑up cadence:</strong> First request → wait 3–5 business days → polite reminder → escalate to alt contact / sales manager if no reply by day 10.</li>
+        <li><strong>No advancement</strong> until the vendor package is complete enough for Support Services to review.</li>
+        <li>If the request will not proceed to next step based on direction received, set status to <strong>Completed – Vendor Engagement</strong>.</li>
+      </ul>
+    </section>
+  </div>
+</details>
+    
+
+    <details class="stage-toggle" data-stage="4" id="stage-5-4">
+      <summary>5.4 Stage 4 — Support Services Engagement (7 services)</summary>
+<div class="toggle-body">
+    <p class="lead goal"><strong><em>Goal:</em></strong> <em>Ensure feasibility, safety, and supportability across C&amp;W.</em></p>
+
+    <h4 class="section-label">Steps to follow:</h4>
+    <section class="stage-card card">
+      <ul>
+        <li>Flip status to <strong>Requested – Support Services</strong></li>
+        <li>SPO auto-emails seven support services the different engagement forms</li>
+        <li><strong>Biomed</strong> – serviceability, inspection, PM ownership</li>
+        <li><strong>FMO</strong> – power, data, space, renovations</li>
+        <li><strong>Clinical Informatics / PDHIS</strong> – network, licensing, VMs/servers, interface</li>
+        <li><strong>IPAC</strong> – cleaning/disinfection/sterilization suitability</li>
+        <li><strong>MDRD</strong> – reprocessing needs (if applicable)</li>
+        <li><strong>MED</strong> – storage/loaner logistics</li>
+        <li>SPO will auto-change status to <strong>Pending – Support Services</strong></li>
+        <li>You will receive auto reminders from SPO on follow ups (up to 5); if still pending, escalate to the service lead with a concise summary and blockers.</li>
+        <li>Check/respond to comments in <strong>Request Engagement</strong> and <strong>Request Comment &amp; Upload</strong></li>
+      </ul>
+    </section>
+
+    <h4 class="section-label">What happens if…</h4>
+    <section class="stage-card card">
+      <p class="mini-label"><em>A service/support model changes:</em></p>
+      <ul>
+        <li>Obtain vendor service contract/PM coverage and updated quote.</li>
+        <li>Document the change and re‑circulate if it impacts other services (e.g., FMO for install power).</li>
+      </ul>
+      <p class="mini-label"><em>An integration system is unclear with operating environment changes:</em></p>
+      <ul>
+        <li>Consult with PDHIS on the additional steps needed.</li>
+        <li>Depending on the response, an IPASS/PIA/STRA may need to be completed as instructed.</li>
+        <li>Document the change and request number.</li>
+        <li>Follow the instructions on completing validation across all requirements and any additional costing.</li>
+      </ul>
+      <p class="mini-label"><em>A required renovation/construction is needed for implementation:</em></p>
+      <ul>
+        <li>Follow FMO or GMO instruction on completing a Facility Intake Request or Minor Works Intake Form.</li>
+        <li>Complete validation across all related requirements and additional costing.</li>
+      </ul>
+    </section>
+
+    <section class="decision-card card">
+      <h4>Note</h4>
+      <p>Proceed only when all required services are <strong>Approved</strong> (or a documented, endorsed condition is noted).</p>
+    </section>
+  </div>
+</details>
+    
+
+    <details class="stage-toggle" data-stage="5" id="stage-5-5">
+      <summary>5.5 Stage 5 — Senior Leadership Approval</summary>
+<div class="toggle-body">
+    <p class="lead goal"><strong><em>Goal:</em></strong> <em>Confirm program priority and operational impact.</em></p>
+
+    <h4 class="section-label">Steps to follow:</h4>
+    <section class="stage-card card">
+      <ul>
+        <li>Identify approver via Org Chart</li>
+        <li>Populate <strong>Director/MDH Approver</strong> field in SPO</li>
+        <li>Flip status to <strong>Requested – Senior Leadership</strong></li>
+        <li>SPO auto-emails the populated leader the approval email</li>
+        <li>If requested, attach a 1-page summary (what/why/cost/funding path/impacts)</li>
+        <li>SPO will log approval/rejection history and date</li>
+        <li>Notify the Project Advisor if you receive any rejection</li>
+      </ul>
+    </section>
+
+    <h4 class="section-label">Complete Checklist: in parallel when Senior Leadership approval awaits</h4>
+    <section class="stage-card card">
+      <ul>
+        <li>In the ticket, go to <strong>Function</strong> tab &rarr; <strong>Upload to Checklist</strong> to generate a <strong>Request Checklist</strong> entry.</li>
+        <li>In <strong>Request Checklist</strong>:
+          <ul>
+            <li>Validate NURE (cross-check past tickets/biomed DB)</li>
+            <li>Enter reviewer name (Project Advisors)</li>
+            <li>Leave Director Review Date blank if not needed</li>
+            <li>Request Review</li>
+          </ul>
+        </li>
+        <li>SPO auto emails the reviewer the review form</li>
+        <li>During the review you will address reviewer comments and re-submit if asked</li>
+        <li>Reviewer will add the final review notes upon completion and request Director Review</li>
+        <li>SPO will log both review date and Director review date</li>
+      </ul>
+    </section>
+
+    <section class="decision-card card">
+      <h4>Quality gate</h4>
+      <p><strong>Leadership approval</strong> + <strong>checklist entry with Director Review completed</strong>.</p>
+    </section>
+  </div>
+</details>
+    
+
+
+
+
+
+
+
+
+</section>
+
+  <section class="phase-card card">
+    <h3>Procurement Process</h3>
+    
+    <details class="stage-toggle" data-stage="6" id="stage-5-6">
+      <summary>5.6 Stage 6 — Funding Submission & Approval</summary>
+<div class="toggle-body">
+    <p class="lead goal"><strong><em>Goal:</em></strong> <em>Align with organizational prioritization requirements to match the request to the best funding source and secure approvals.</em></p>
+
+    <h4 class="section-label">CEP (Capital Equipment Prioritization)</h4>
+    <section class="stage-card card">
+      <ul>
+        <li>The Annual CEP meeting presents all capital requests for the upcoming fiscal year to finalize prioritization with Executive Directors and Division Heads.</li>
+        <li>After CEP, ED and DH provide endorsement on the list for further COO approval to meet Health Organization prioritization needs.</li>
+        <li>Final endorsement determines the funding channel and next steps.</li>
+      </ul>
+    </section>
+
+    <h4 class="section-label">Budget details for the Ministry submission</h4>
+    <section class="stage-card card">
+      <ul>
+        <li>Grand workbook of all requests submitted under different funding types.</li>
+        <li>Detailed justification of need with risk analysis and financial impact for each request.</li>
+        <li>May require additional Business Case/IPASS materials.</li>
+      </ul>
+    </section>
+
+    <h4 class="section-label">Foundation booklets</h4>
+    <section class="stage-card card">
+      <p class="mini-label"><em>Booklet entry would include:</em></p>
+      <ul>
+        <li>Short description</li>
+        <li>Quantity</li>
+        <li>Price basis</li>
+        <li>Clinical impact</li>
+        <li>Technology (if applicable)</li>
+      </ul>
+      <p class="mini-label"><em>Examples:</em></p>
+      <ul>
+        <li>BC Children’s Hospital Foundation 2025–2026 AG Booklet</li>
+        <li>BC Children’s Hospital Foundation 2025–2026 BTL Booklet</li>
+        <li>BC Women’s Foundation 2025–2026 Booklet</li>
+      </ul>
+    </section>
+
+    <section class="decision-card card">
+      <h4>See also</h4>
+      <p>See <a href="funding.html" class="funding-link">Funding: KDZ/COZ, Funding Letters &amp; Annual Grant</a> for more information.</p>
+    </section>
+  </div>
+</details>
+    
+
+    <details class="stage-toggle" data-stage="7" id="stage-5-7">
+      <summary>5.7 Stage 7 — Pre‑PO (Procurement Initiation)</summary>
+<div class="toggle-body">
+    <p class="lead goal"><strong><em>Goal:</em></strong> <em>Convert the funded, approved, confirmed request into a clean PO.</em></p>
+
+    <h4 class="section-label">Request confirmation:</h4>
+    <section class="stage-card card">
+      <ul>
+        <li>Flip the request to <strong>Funded</strong></li>
+        <li>SPO will transfer the request from <em>Request Intake</em> to <em>Request Intake – Funded</em></li>
+        <li>Confirm contract details (PHSA contract expiry dates)</li>
+        <li>Notify the Program Manager for the funded request on funding update</li>
+        <li>Confirm with the Program Manager that the requested model and quantity are still aligned with department need</li>
+        <li>Confirm Biomed service model; FMO scope &amp; costs known if applicable</li>
+        <li>Take actions accordingly if any changes are needed</li>
+      </ul>
+    </section>
+
+    <h4 class="section-label">Procurement preparation:</h4>
+    <section class="stage-card card">
+      <ul>
+        <li>Package vendor products if possible for better pricing</li>
+        <li>Reach out to the vendor for updated quote(s)</li>
+        <li>Confirm the vendor package (right config/qty; install, training, freight; warranty/service lines clear)</li>
+        <li>Confirm the Checklist is fully completed and reviewed</li>
+      </ul>
+    </section>
+
+    <h4 class="section-label">Requisition to PO:</h4>
+    <section class="stage-card card">
+      <ul>
+        <li>Requisition(s) drafted (capital/ePro)</li>
+        <li>Confirm correct coding</li>
+        <li>Route for approvals per Financial Signing Registry</li>
+        <li>Include BP approval and/or note operating impact</li>
+        <li>Submit to Capital Management for capital coding</li>
+        <li>Supply Chain for PO issuance</li>
+        <li>Follow up accordingly</li>
+      </ul>
+    </section>
+
+    <section class="decision-card card">
+      <h4>Quality gate</h4>
+      <p>All PO(s) related to the request have been issued and recorded on SPO with confirmed package, finalized documented service model, and correct PO details.</p>
+    </section>
+
+    <section class="decision-card card">
+      <h4>See also</h4>
+      <p>See <a href="from-funding-to-po-issuance.html" class="text-link">From Funding to PO Issuance (Pre‑PO)</a> for more information.</p>
+    </section>
+  </div>
+</details>
+    
+
+    <details class="stage-toggle" data-stage="8" id="stage-5-8">
+      <summary>5.8 Stage 8 — Post‑PO (Delivery, Install, In‑Service)</summary>
+<div class="toggle-body">
+    <p class="lead goal"><strong><em>Goal:</em></strong> <em>Receive, inspect, install, and train users without surprises.</em></p>
+
+    <h4 class="section-label">Receives PO and initiate Post‑PO:</h4>
+    <section class="stage-card card">
+      <ul>
+        <li>Pre‑PO to draft and send the handoff emails to requestors and vendor, cc Post‑PO.</li>
+        <li>Request ETA and confirm install / in‑service scope.</li>
+        <li>Update requestors on ETA and facilitate any implementation prep work.</li>
+        <li>Update Biomed on PO issuance and notify on inspection needs when applicable.</li>
+        <li>Notify vendor on Basware invoicing process from the beginning to avoid future gaps.</li>
+      </ul>
+    </section>
+
+    <h4 class="section-label">Follow up and updates:</h4>
+    <section class="stage-card card">
+      <ul>
+        <li>Confirm firm shipping date at 70% of ETA timeline.</li>
+        <li>Update requestors and support services of any changes that may impact their workflow.</li>
+        <li>Obtain tracking information and track shipment details.</li>
+        <li>Arrange inspection and site‑readiness as needed.</li>
+        <li>For any replacement, start preparing NoS (Notice of Surplus).</li>
+        <li>Coordinate with Biomed and/or Equipment Coordinators if any technical and/or clinical training is required.</li>
+      </ul>
+    </section>
+
+    <h4 class="section-label">At delivery:</h4>
+    <section class="stage-card card">
+      <ul>
+        <li>Verify all line items on arrival.</li>
+        <li>Coordinate with IHR if one‑time moving support is needed.</li>
+        <li>Facilitate temporary storage in staging room.</li>
+        <li>Provide updates to requestor to further ensure transition.</li>
+        <li>Remind vendor on invoice submission instructions.</li>
+        <li>Log any deficiencies / change orders.</li>
+        <li>Resolve any Post‑PO issues promptly and document.</li>
+        <li>Proper handoff to Financial Analyst for invoice processing.</li>
+      </ul>
+    </section>
+
+    <section class="decision-card card">
+      <h4>Quality gate</h4>
+      <p>Equipment in place, passes inspection, SPO updated at all time, and end users trained (attendance or confirmation captured).</p>
+    </section>
+
+    <section class="decision-card card">
+      <h4>See also</h4>
+      <p>See <a href="postpo.html" class="text-link">From Receiving to In‑Service (Post‑PO)</a> for more information.</p>
+    </section>
+  </div>
+</details>
+    
+
+    <details class="stage-toggle" data-stage="9" id="stage-5-9">
+      <summary>5.9 Stage 9 — Invoice & Reconciliation</summary>
+<div class="toggle-body">
+    <p class="lead goal"><strong><em>Goal:</em></strong> <em>Pay accurately and close the loop with funding.</em></p>
+
+    <h4 class="section-label">Invoice submission:</h4>
+    <section class="stage-card card">
+      <ul>
+        <li>Follow up on invoices with the vendor rep</li>
+        <li>Instruct again of the Basware submission process</li>
+        <li>Confirm invoice issue date and submission date</li>
+        <li>Log net 30 to start count down</li>
+      </ul>
+    </section>
+
+    <h4 class="section-label">Basware processing:</h4>
+    <section class="stage-card card">
+      <ul>
+        <li>Manual check three-way matching</li>
+        <li>Triage mismatches (qty/price/freight) with vendor AR &amp; Supply Chain</li>
+        <li>Facilitate payment and follow up as needed</li>
+        <li>Escalate to AP management when all match invoice is blocked at payment</li>
+        <li>Resolve any invoice issues promptly and document</li>
+        <li>Ensure cost hits the correct funding source</li>
+      </ul>
+    </section>
+
+    <h4 class="section-label">Documentation and reconciliation:</h4>
+    <section class="stage-card card">
+      <ul>
+        <li>Update SPO and confirm all funding source remainder</li>
+        <li>Flag to Project Advisor if close to funding exhaustion</li>
+        <li>Reconcile against Funding Letter or approved allocation</li>
+        <li>Document any variance/savings</li>
+      </ul>
+    </section>
+
+    <section class="decision-card card">
+      <h4>Quality gate</h4>
+      <p>Mismatch issues get resolved in a timely manner following correct process to ensure on‑time payment against designated funding source.</p>
+    </section>
+
+    <section class="decision-card card">
+      <h4>See also</h4>
+      <p>See <a href="recon.html" class="text-link">Payment &amp; Reconciliation</a> for more information.</p>
+    </section>
+  </div>
+</details>
+    
+  </section>
+
+  <section class="tip-block">
+    <p><strong>Tip:</strong> <em>Expand on the navigation panel to view more.</em></p>
+  </section>
+
+  <style>
+    /* Panel 5 scoped styles only */
+    #panel-5 .lead{ margin-bottom: 12px; font-style: italic; }
+    #panel-5 .phase-card{
+      background:#fff; border:1px solid rgba(0,0,0,.12); border-radius:12px; padding:14px 16px;
+      margin: 10px 0 14px;
+    }
+    #panel-5 h3{ margin:0 0 8px; font-weight:600; font-family: inherit; }
+    #panel-5 ul{ margin:0; padding-left:18px; }
+    #panel-5 .tip-block{ margin-top: 8px; padding-top: 6px; border-top: 1px dashed rgba(0,0,0,.12); }
+  .sublist.smaller-font li button.sublink { font-size: 0.8em; line-height: 1.2em; }
+</style>
+</section><section class="panel" id="panel-5-1">
+  <h2>5.1 Stage 1 — Request Intake</h2>
+  <p class="lead"><strong><em>Goal:</em></strong> <em>Capture a complete, triageable request with the right descriptors and early risk flags.</em></p>
+
+  <section class="stage-card card">
+    <h3><em>Your checks:</em></h3>
+    <ul>
+      <li>Request Type (Minor / Capital / Project)</li>
+      <li>NURE (New / Upgrade / Replacement / Expansion)</li>
+      <li>Department and cost centre context</li>
+      <li>Clinical rationale &amp; patient impact (from Request Description and Justification)
+        <ul>
+          <li>Department urgency</li>
+          <li>Trial needs and completion status</li>
+        </ul>
+      </li>
+      <li>Equipment details including:
+        <ul>
+          <li>Specific make/model</li>
+          <li>Quantity</li>
+          <li>Options</li>
+          <li>Storage location</li>
+          <li>Needed consumables for New requests</li>
+        </ul>
+      </li>
+      <li>Quote recency &amp; validity with your price math</li>
+      <li>Contact details</li>
+    </ul>
+  </section>
+
+  <section class="stage-card card">
+    <h3><em>SPO data entry tips:</em></h3>
+    <ul>
+      <li>Always enter subtotal (before tax) for costing</li>
+      <li>SPO auto-calculates 7.85% tax and 10% contingency</li>
+      <li>Fright/Shipping/Handling cost will be recorded separately</li>
+      <li>Use the pre-discount field where present</li>
+      <li>Document discounts in notes/attachments</li>
+    </ul>
+  </section>
+
+  <section class="stage-card card">
+    <h3><em>You must:</em></h3>
+    <ul>
+      <li>Confirm zero discrepency from our guidelin on request intake</li>
+      <li>Use Request Intake – Request Description to record any changes</li>
+      <li>Use Request Comment &amp; Upload to answer/ask questions</li>
+      <li>Use Request Progress to leave notes</li>
+    </ul>
+  </section>
+
+  <section class="decision-card card">
+    <h3>Decision gates</h3>
+    <p>If core info is missing, set status to On Hold and email the requestor with a clear checklist of gaps.</p>
+  </section>
+
+  <style>
+    /* Panel 5.1 scoped styles */
+    #panel-5-1 .lead{ margin-bottom: 12px; font-style: italic; }
+    #panel-5-1 .stage-card, #panel-5-1 .decision-card{
+      background:#fff; border:1px solid rgba(0,0,0,.12); border-radius:12px; padding:14px 16px;
+      margin: 10px 0 14px;
+    }
+    #panel-5-1 h3{ margin:0 0 8px; font-weight:600; font-family: inherit; }
+    #panel-5-1 ul{ margin:0; padding-left:18px; }
+    #panel-5-1 ul ul{ margin-top:6px; }
+  .sublist.smaller-font li button.sublink { font-size: 0.8em; line-height: 1.2em; }
+</style>
+</section><section class="panel" id="panel-5-2"> <h2>5.2 Stage 2 — Vendor Engagement</h2><p><div class="callout goal">Goal: Obtain a complete vendor package for assessment and approvals.</p>
+<p></div><div class="callout steps">Steps</p>
+<p>Copy the latest Vendor Engagement Email Template (do not overwrite the master) and fill placeholders.</p>
+<p>Attach ESS (if required). Use naming subject standard.</p>
+<p>Change SPO Status → Vendor Engagement; log date and any follow‑ups.</p>
+<div class="topic-card card"><p><strong>On receipt, validate:</strong></p><ul><li>item numbers</li><li>configurations</li><li>warranty terms (e.g., 1‑yr warranty + 7‑yr service)</li><li>install/in‑service scope</li><li>lead time</li><li>training</li><li>trade‑ins</li><li>consumables</li><li>MIFU/IFU</li><li>Health Canada</li><li>Upload docs to Documentation. Apply naming convention and Document Type. For multi‑vendor scenarios, create a vendor‑named subfolder. Archive losing vendor once a finalist is confirmed.</li><li>No advancement until the vendor package is complete enough for support services to review.</li><li>Follow‑up cadence</li><li>First request → wait 3–5 business days → polite reminder → escalate to alt contact / sales manager if no reply by day 10.</li></ul></div></div></section><section class="panel" id="panel-5-3"> <h2>5.3 Stage 3 — Clinical Approval</h2><p><div class="callout goal">Goal: Confirm the request reflects the clinical need and chosen configuration.</p>
+<p></div><div class="callout steps">Steps</p>
+<p>Flip status to Requested – Clinical Approval (SPO auto‑emails the requestor/clinical lead a short approval form).</p>
+<p>Monitor the Request Engagement tab; respond to comments; adjust ticket details and documentation if clinicians request changes.</p>
+<p>Record outcome: Approved/Rejected – Clinical.</p>
+<p></div><div class="callout tips">Notes</p>
+<p>For trials: summarize outcomes (fit, usability, image quality, workflow). Attach trial notes in Documentation.</p>
+<p>For fleets: ensure model/qty and deployment plan are explicit.</p></div></section><section class="panel" id="panel-5-4"> <h2>5.4 Stage 4 — Support Services Engagement (7 services)</h2><p><div class="callout goal">Goal: Ensure feasibility, safety, and supportability across C&amp;W.</p>
+<p>Trigger</p>
+<div class="topic-card card"><p><strong>Set status to Requested – Support Services (SPO sends to all seven):</strong></p><ul><li>Biomed – serviceability, inspection, PM ownership</li><li>FMO – power, data, space, renovations</li><li>Clinical Informatics / PDHIS – network, licensing, VMs/servers, interface</li><li>IPAC – cleaning/disinfection/sterilization suitability</li><li>MDRD – reprocessing needs (if applicable)</li><li>MED – storage/loaner logistics</li><li>Working the queue</li><li>Check/respond to comments in Request Engagement and Request Comment &amp; Upload.</li></ul></div>
+<div class="topic-card card"><p><strong>If a service requests changes (e.g., Biomed cannot service):</strong></p><ul><li>Obtain vendor service contract/PM coverage and updated quote.</li><li>Document the change and re‑circulate if it impacts other services (e.g., FMO for install power).</li><li>Reminder cadence</li><li>Use SPO’s Agent Reminders (up to ×5). Typical rhythm: day 3, 6, 9, 12, 15.</li><li>If still pending, escalate to service lead with a concise summary and blockers.</li><li>Proceed only when all required services are Approved (or a documented, endorsed condition is noted).</li></ul></div></div></section><section class="panel" id="panel-5-5"> <h2>5.5 Stage 5 — Senior Leadership Approval</h2><p><div class="callout goal">Goal: Confirm program priority and operational impact.</p>
+<p></div><div class="callout steps">Steps</p>
+<p>Identify approver via Org Chart; populate Director/MDH Approver field in SPO.</p>
+<p>Obtain approval. If requested, attach a 1‑page summary (what/why/cost/funding path/impacts).</p>
+<p>In the ticket, go to Function Tab → Upload to Checklist to generate a Request Checklist entry.</p>
+<p>In Request Checklist: validate NURE (cross‑check past tickets/biomed DB), enter reviewer name, leave Director Review Date blank if not needed, and Request Review.</p>
+<p>Address reviewer comments and re‑submit if asked.</p>
+<p></div><div class="callout quality">Quality gate</p>
+<p>Leadership approval + checklist entry completed.</p></div></section><section class="panel" id="panel-5-6"> <h2>5.6 Stage 6 — Funding Submission &amp; Approval</h2><p><div class="callout goal">Goal: Match the request to the best funding source and secure approvals.</p>
+<p>Actions</p>
+<p>Prepare the Funding Booklet entry (short description, quantity, price basis, clinical impact, support status).</p>
+<p>Track deadlines in Capital Season Planner.</p>
+<div class="topic-card card"><p><strong>Understand source behavior:</strong></p><ul><li>Annual Grant / Guaranteed – typically Notional approval in Jan; Actual in Apr.</li><li>Foundation Letters – arrive post‑donation; file in Documentation and update the Funding tab.</li><li>MoH/RCI/IMITS – may require additional business case/IPASS materials.</li><li>A written funding decision exists in the record (letter, email, notional/actual note) and the Funding fields are updated.</li></ul></div></div></section><section class="panel" id="panel-5-7"> <h2>5.7 Stage 7 — Pre‑PO (Procurement Initiation)</h2><p><div class="callout goal">Goal: Convert the funded, approved request into a clean PO.</p>
+<p>Checklist</p>
+<p>Final vendor quote (right config/qty; install, training, freight; warranty/service lines clear)</p>
+<p>Confirm Biomed service model; FMO scope &amp; costs known if applicable</p>
+<p>Requisition(s) drafted (capital/ePro), coded correctly; route for approvals per Financial Signing Register</p>
+<p>Coordinate with Capital Management for capital coding and with Supply Chain for PO issuance</p>
+<p>Confirm vendor lead time and delivery plan; add expected dates to tracker</p>
+<p>Common adds</p>
+<p>Extended warranty years, PM coverage, and any required accessories.</p></div></section><section class="panel" id="panel-5-8"> <h2>5.8 Stage 8 — Post‑PO (Delivery, Install, In‑Service)</h2><p><div class="callout goal">Goal: Receive, inspect, install, and train users without surprises.</p>
+<p></div><div class="callout steps">Steps</p>
+<p>Track shipments; verify all line items on arrival.</p>
+<p>Arrange inspection (Biomed) and site‑readiness (FMO) as needed.</p>
+<p>Coordinate vendor install and in‑service training with the clinical area.</p>
+<p>Log any deficiencies/change orders; resolve promptly and document.</p>
+<p></div><div class="callout quality">Quality gate</p>
+<p>Equipment in place, passes inspection, and end users trained (attendance or confirmation captured).</p></div></section><section class="panel" id="panel-5-9"> <h2>5.9 Stage 9 — Invoice &amp; Reconciliation</h2><p><div class="callout goal">Goal: Pay accurately and close the loop with funding.</p>
+<p></div><div class="callout steps">Steps</p>
+<p>Collect invoices (from vendor/AP/DocuShare) and match to PO lines.</p>
+<p>Resolve mismatches (qty/price/freight) with vendor &amp; Supply Chain.</p>
+<p>Approve for payment; ensure cost hits the correct funding source.</p>
+<p>Reconcile against Funding Letter or approved allocation; document any variance/savings.</p>
+<p>Archive unused vendor folders; ensure the winning vendor’s folder contains the final set.</p></div></section><section class="panel" id="panel-6"> <h2> 6) Quality Gates &amp; Common Pitfalls </h2>
+
+<style>
+#panel-6 .section-label{ margin:10px 0 6px; font-weight:600; font-style:normal;  font-family: inherit; }
+#panel-6 .stage-card, #panel-6 .decision-card{
+  background:#fff; border:1px solid rgba(0,0,0,.12); border-radius:12px; padding:14px 16px;
+  margin: 10px 0 14px;
+}
+#panel-6 .stage-card ul{ margin:0; padding-left:1.1rem; }
+#panel-6 .stage-card li{ margin:6px 0; }
+
+/* Pitfalls table styling (panel 6 only) */
+#panel-6 .table-card{ padding:0; overflow:auto; }
+#panel-6 .table-card table{ width:100%; min-width:680px; border-collapse:collapse; }
+#panel-6 .table-card thead th{
+  text-align:left; font-weight:700; padding:12px 14px;
+  border-bottom:2px solid rgba(0,0,0,.18);
+}
+#panel-6 .table-card td{
+  padding:12px 14px; vertical-align:top; border-top:1px solid rgba(0,0,0,.12);
+}
+#panel-6 .pitfalls-table td:first-child{ width:40%; font-weight:600; }
+#panel-6 .pitfalls-table tr:nth-child(even) td{ background:rgba(0,0,0,.02); }
+@media (max-width: 760px){
+  #panel-6 .table-card table{ min-width:600px; }
+}
+
+#panel-6 .pitfalls-table td:first-child strong{ font-weight: 400; }
+.sublist.smaller-font li button.sublink { font-size: 0.8em; line-height: 1.2em; }
+</style>
+
+<h4 class="section-label">Quality gates</h4>
+<section class="stage-card card">
+  <ul>
+    <li>Vendor package complete</li>
+    <li>7 services approved or documented conditions accepted</li>
+    <li>Leadership approval recorded</li>
+    <li>Checklist generated &amp; reviewed</li>
+    <li>Funding decision on record</li>
+    <li>Funding fields updated</li>
+    <li>Naming standards applied across links/folders/files/emails</li>
+    <li>Budget math checked (subtotals in SPO; tax auto‑calculates)</li>
+  </ul>
+</section>
+
+<h4 class="section-label">Common pitfalls &amp; how to avoid them</h4>
+<section class="stage-card table-card card card">
+  <table class="pitfalls-table">
+    <thead>
+      <tr>
+        <th>Common pitfalls</th>
+        <th>How to avoid them</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Missing cost centre department after funding</strong></td>
+        <td>Look it up in <em>Funding Source List</em>; update the ticket.</td>
+      </tr>
+      <tr>
+        <td><strong>Stale quotes</strong></td>
+        <td>Refresh within 30–60 days of submission/PO.</td>
+      </tr>
+      <tr>
+        <td><strong>Ambiguous justification</strong></td>
+        <td>Tie to safety, access/throughput, quality; quantify where possible.</td>
+      </tr>
+      <tr>
+        <td><strong>Hidden install scope</strong></td>
+        <td>Confirm FMO early (power, data, millwork).</td>
+      </tr>
+      <tr>
+        <td><strong>Biomed service gap</strong></td>
+        <td>Add vendor PM/warranty coverage; reflect in opex notes.</td>
+      </tr>
+      <tr>
+        <td><strong>Naming drift</strong></td>
+        <td>Always use CWBMO‑### in subjects, folders, and file names.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+</section>
+<section class="panel" id="panel-7"><h2>7) Roles &amp; RACI</h2>
+
+<style>
+  /* Panel 7 RACI table — aligned style without yellow header */
+  #panel-7 .raci-table{
+    width:100%;
+    border-collapse:separate;
+    border-spacing:0;
+    background:#fff;
+    border:1px solid rgba(0,0,0,.12);
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow: var(--shadow);
+  }
+  #panel-7 .raci-table thead th{
+    text-align:left;
+    font-weight:700;
+    padding:12px 14px;
+    border-bottom:2px solid rgba(0,0,0,.18);
+    background:#fff; /* header stays white */
+  }
+  #panel-7 .raci-table td{
+    padding:12px 14px;
+    vertical-align:top;
+    border-top:1px solid rgba(0,0,0,.12);
+  }
+  #panel-7 .raci-table tr:nth-child(even) td{
+    background:rgba(0,0,0,.02); /* subtle gray striping */
+  }
+  @media (max-width: 760px){
+    #panel-7 .raci-table{ min-width: 640px; display:block; overflow:auto; }
+  }
+</style>
+
+
+<div class="legend"><strong>Legend:</strong> R = Responsible, A = Accountable, C = Consulted, I = Informed</div>
+<div class="raci-wrap">
+<table class="raci-table">
+<thead>
+<tr>
+<th>Stage</th><th>BMO Agent</th><th>Requestor / Clinic</th><th>Support Services</th><th>Leadership</th><th>Supply Chain / Cap Mgmt / AP</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Intake</td><td>R quality</td><td>C clarity</td><td>C if needed</td><td>I</td><td>I</td></tr>
+<tr><td>Vendor Engagement</td><td>R/A</td><td>I</td><td>I</td><td>I</td><td>I</td></tr>
+<tr><td>Clinical Approval</td><td>A (trigger/track)</td><td>R approve</td><td>I</td><td>I</td><td>I</td></tr>
+<tr><td>Support Services</td><td>A (trigger/track)</td><td>I</td><td>R approve</td><td>I</td><td>I</td></tr>
+<tr><td>Senior Leadership</td><td>A (prep/route)</td><td>I</td><td>I</td><td>R approve</td><td>I</td></tr>
+<tr><td>Funding</td><td>R/A (booklet)</td><td>I</td><td>I</td><td>C/I</td><td>I</td></tr>
+<tr><td>Pre-PO</td><td>R (reqs, coding)</td><td>I</td><td>C (Biomed/FMO)</td><td>I</td><td>A/R (PO)</td></tr>
+<tr><td>Post-PO</td><td>A (coord)</td><td>C readiness</td><td>C/R (inspect/install)</td><td>I</td><td>R (receiving)</td></tr>
+<tr><td>Payment</td><td>A (match/recon)</td><td>I</td><td>I</td><td>I</td><td>R (AP)</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="panel" id="panel-8"><style>
+/* Glossary table styling (panel 8 only) */
+#panel-8 .table-card{ padding:0; overflow:auto; }
+#panel-8 .table-card table{ width:100%; min-width:600px; border-collapse:collapse; }
+#panel-8 .table-card thead th{
+  text-align:left; font-weight:700; padding:12px 14px;
+  border-bottom:2px solid rgba(0,0,0,.18);
+}
+#panel-8 .table-card td{
+  padding:12px 14px; vertical-align:top; border-top:1px solid rgba(0,0,0,.12);
+}
+#panel-8 .glossary-table td:first-child{ width:28%; font-weight:500; white-space:nowrap; }
+#panel-8 .glossary-table tr:nth-child(even) td{ background:rgba(0,0,0,.02); }
+@media (max-width: 760px){
+  #panel-8 .table-card table{ min-width:520px; }
+}
+.sublist.smaller-font li button.sublink { font-size: 0.8em; line-height: 1.2em; }
+</style>
+ <h2>8) Glossary</h2>
+<section class="stage-card table-card card card">
+  <table class="glossary-table">
+    <thead>
+      <tr><th>Term</th><th>Meaning</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>NURE</td><td>New / Upgrade / Replacement / Expansion (request classification)</td></tr>
+      <tr><td>ESS</td><td>Equipment Specification Summary</td></tr>
+      <tr><td>MIFU/IFU</td><td>Manufacturer’s Instructions for Use</td></tr>
+      <tr><td>BME</td><td>Biomedical Engineering</td></tr>
+      <tr><td>FMO</td><td>Facility Management Office</td></tr>
+      <tr><td>GMO</td><td>General Management Office</td></tr>
+      <tr><td>CI</td><td>Clinical Informatics</td></tr>
+      <tr><td>IPAC</td><td>Infection Prevention &amp; Control</td></tr>
+      <tr><td>MED</td><td>Medical Equipment Depot</td></tr>
+      <tr><td>MDRD</td><td>Medical Device Reprocessing Dept</td></tr>
+      <tr><td>PDHIS</td><td>Provincial Digital Health &amp; Information Systems</td></tr>
+      <tr><td>I‑PASS</td><td>IMITS new initiative request</td></tr>
+      <tr><td>PIA</td><td>Privacy Impact Assessment</td></tr>
+      <tr><td>STRA</td><td>Security Threat &amp; Risk Assessment</td></tr>
+      <tr><td>P3</td><td>Phase 3 (TACC Building)</td></tr>
+      <tr><td>CAPEX</td><td>Capital Expense</td></tr>
+      <tr><td>OPEX</td><td>Operating Expense</td></tr>
+      <tr><td>BE</td><td>Budget Estimate</td></tr>
+      <tr><td>CEP</td><td>Capital Equipment Prioritization (meeting and rubric)</td></tr>
+      <tr><td>MOH</td><td>Ministry of Health</td></tr>
+      <tr><td>BCCHF</td><td>BC Children’s Hospital Foundation</td></tr>
+      <tr><td>BCWF</td><td>BC Women’s Foundation</td></tr>
+      <tr><td>AG</td><td>Annual Grant</td></tr>
+      <tr><td>BTL</td><td>Below the Line</td></tr>
+      <tr><td>RCI</td><td>Restricted Capital Investment</td></tr>
+      <tr><td>RCG</td><td>Restricted Capital Grant</td></tr>
+      <tr><td>FY</td><td>Fiscal Year</td></tr>
+      <tr><td>FYE</td><td>Fiscal Year End</td></tr>
+    </tbody>
+  </table>
+</section></section><section class="panel" id="panel-9"><style>#panel-9 .section-label{ font-family: inherit; }.sublist.smaller-font li button.sublink { font-size: 0.8em; line-height: 1.2em; }
+</style>
+ <h2>9) On Boarding Practice</h2>
+<style>
+/* Panel 10 specific tweaks */
+#panel-9 .stage-card{ margin:10px 0 14px; }
+#panel-9 .checklist{ margin:0; padding-left:1.1rem; }
+#panel-9 .checklist li{ margin:8px 0; }
+#panel-9 .callout{
+  background: #fff; border:1px solid rgba(0,0,0,.12); border-radius:12px;
+  padding:14px 16px; display:flex; gap:10px; align-items:flex-start;
+}
+#panel-9 .callout .tag{ font-weight:700; font-style:italic; margin-right:.25rem; white-space:nowrap; }
+#panel-9 .inline-link{ text-decoration:underline; font-weight:500; }
+.sublist.smaller-font li button.sublink { font-size: 0.8em; line-height: 1.2em; }
+</style>
+
+<section class="stage-card card">
+  <h4 class="section-label">Complete within your first two weeks</h4>
+  <section class="stage-card card">
+<ul class="checklist">
+    <li>Shadow: open 3 completed tickets and retrace each stage using this guide.</li>
+    <li>Create a mock vendor engagement email using the template; check the subject/attachments.</li>
+    <li>Practice uploading and renaming 5 files to the correct vendor subfolder with Document Types.</li>
+    <li>Draft a one‑pager for senior leadership (what/why/cost/funding/impacts) using a real ticket.</li>
+    <li>Reconcile a sample invoice to a PO and funding letter (paired exercise with AP).</li>
+  </ul>
+</section>
+</section>
+
+<section class="callout">
+  <div class="tag">Most importantly:</div>
+  <div>Complete the quizzes — <a class="inline-link" href="quiz.html">Go to New‑Hire Quizzes</a> and good luck!</div>
+</section>
+</section><section class="panel" id="panel-10"> <h2>10) Key Links</h2>
+<style>
+/* Panel 10: Key Links */
+#panel-10 .keylinks{ margin:6px 0 0; padding-left:1.25rem; }
+#panel-10 .keylinks li{ margin:6px 0; }
+#panel-10 .keylinks a{ text-decoration: underline; }
+#panel-10 .keylinks a.pending{ opacity:.85; cursor: pointer; }
+#panel-10 .keylinks a.pending:hover{ text-decoration: underline dotted; }
+.sublist.smaller-font li button.sublink { font-size: 0.8em; line-height: 1.2em; }
+</style>
+<section class="stage-card card">
+  <h4 class="section-label">SPO</h4>
+  <ul class="keylinks">
+      <li><a class="keylink pending" href="" onclick="return false;" title="Add URL later">Capital Request Form</a></li>
+      <li><a class="keylink pending" href="" onclick="return false;" title="Add URL later">Request Intake</a></li>
+      <li><a class="keylink pending" href="" onclick="return false;" title="Add URL later">Request Documentation</a></li>
+      <li><a class="keylink pending" href="" onclick="return false;" title="Add URL later">Request Engagement</a></li>
+      <li><a class="keylink pending" href="" onclick="return false;" title="Add URL later">Request Comment and Upload</a></li>
+      <li><a class="keylink pending" href="" onclick="return false;" title="Add URL later">Request Checklist</a></li>
+      <li><a class="keylink pending" href="" onclick="return false;" title="Add URL later">Request Progress</a></li>
+      <li><a class="keylink pending" href="" onclick="return false;" title="Add URL later">Support Services intake forms</a></li>
+      <li><a class="keylink pending" href="" onclick="return false;" title="Add URL later">Request Intake Funded</a></li>
+      <li><a class="keylink pending" href="" onclick="return false;" title="Add URL later">Request Documentation – Funded</a></li>
+      <li><a class="keylink pending" href="" onclick="return false;" title="Add URL later">Funding Source</a></li>
+      <li><a class="keylink pending" href="" onclick="return false;" title="Add URL later">Request Procurement</a></li>
+  </ul>
+</section>
+<section class="stage-card card">
+  <h4 class="section-label">PDHIS</h4>
+  <ul class="keylinks">
+      <li><a class="keylink pending" href="" onclick="return false;" title="Add URL later">Service Desk</a></li>
+      <li><a class="keylink pending" href="" onclick="return false;" title="Add URL later">PASS</a></li>
+      <li><a class="keylink pending" href="" onclick="return false;" title="Add URL later">Security Review</a></li>
+  </ul>
+</section>
+<section class="stage-card card">
+  <h4 class="section-label">FMO</h4>
+  <ul class="keylinks">
+      <li><a class="keylink pending" href="" onclick="return false;" title="Add URL later">Facility Intake Request</a></li>
+      <li><a class="keylink pending" href="" onclick="return false;" title="Add URL later">Work Order</a></li>
+  </ul>
+</section>
+<section class="stage-card card">
+  <h4 class="section-label">Other systems</h4>
+  <ul class="keylinks">
+      <li><a class="keylink pending" href="" onclick="return false;" title="Add URL later">PeopleSoft</a></li>
+      <li><a class="keylink pending" href="" onclick="return false;" title="Add URL later">TMS</a></li>
+      <li><a class="keylink pending" href="" onclick="return false;" title="Add URL later">Supply Chain Request</a></li>
+      <li><a class="keylink pending" href="" onclick="return false;" title="Add URL later">Procurement Contract BI</a></li>
+      <li><a class="keylink pending" href="" onclick="return false;" title="Add URL later">Docushare</a></li>
+      <li><a class="keylink pending" href="" onclick="return false;" title="Add URL later">Basware</a></li>
+  </ul>
+</section>
+<section class="stage-card card">
+  <h4 class="section-label">Historical records</h4>
+  <ul class="keylinks">
+      <li><a class="keylink pending" href="" onclick="return false;" title="Add URL later">JIRA</a></li>
+      <li><a class="keylink pending" href="" onclick="return false;" title="Add URL later">Sharepoint 2013</a></li>
+  </ul>
+</section></section><!-- Section Pager -->
+<div class="section-pager" role="navigation" aria-label="Section pager">
+  <button class="pager-btn prev" type="button">
+    <span class="kicker">Previous</span>
+    <span class="subtitle" id="pager-prev-label"></span>
+  </button>
+  <button class="pager-btn next" type="button">
+    <span class="kicker">Next</span>
+    <span class="subtitle" id="pager-next-label"></span>
+  </button>
+</div>
+</div>
+</div></div>
+</main>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+</script>
+
+
+<script>
+</script>
+
+
+<script>
+</script>
+
+
+
+  <footer class="site">
+  <div class="container">
+    <p>© 2025 For Business Management Office Internal Use Only.</p>
+  </div>
+</footer>
+
+
+
+
+<script>
+(function(){
+  // Helpers
+  function $(sel, ctx){ return (ctx||document).querySelector(sel); }
+  function $all(sel, ctx){ return Array.from((ctx||document).querySelectorAll(sel)); }
+
+  // Show a top-level section, manage active states and sublist
+  window.showSection = function(n){
+    $all('.panel').forEach(function(p){ p.style.display = (p.id === 'panel-'+n ? 'block' : 'none'); });
+    $all('.navlink').forEach(function(b){
+      b.classList.toggle('active', b.getAttribute('data-section')===String(n));
+      b.classList.remove('open');
+    });
+    // Hide all sublists; show only the one for the active parent (if any)
+    $all('.sublist').forEach(function(s){ s.style.display='none'; });
+    var sl = $('.sublist[data-parent="'+n+'"]');
+    if(sl){
+      sl.style.display='block';
+      var parentBtn = $('.navlink[data-section="'+n+'"]');
+      if(parentBtn){ parentBtn.classList.add('open'); }
+    }
+    // Scroll to top for clarity
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  };
+
+  // Init from URL (?s and ?stage)
+  var params = new URLSearchParams(location.search);
+  var sec = params.get('s') || '1';
+  var stage = params.get('stage');
+  showSection(sec);
+  if (sec === '5' && stage){
+    var acc = $('.acc[data-stage="'+stage+'"]');
+    if (acc){ acc.setAttribute('open',''); acc.scrollIntoView({behavior:'smooth', block:'start'}); }
+  }
+
+  // Single delegated click handler for the whole sidenav
+  var sidenav = $('.sidenav');
+  if (sidenav){
+    sidenav.addEventListener('click', function(e){
+      // If caret inside 5) is clicked, toggle sublist only
+      var caret = e.target.closest('.caret');
+      if (caret){
+        var parentBtn = caret.closest('.navlink');
+        if (parentBtn && parentBtn.getAttribute('data-section') === '5'){
+          var sub = $('.sublist[data-parent="5"]');
+          if (sub){
+            var open = (sub.style.display === 'block');
+            sub.style.display = open ? 'none' : 'block';
+            parentBtn.classList.toggle('open', !open);
+          }
+          e.stopPropagation();
+          e.preventDefault();
+          return;
+        }
+      }
+
+      // Top-level item clicked
+      var navBtn = e.target.closest('.navlink');
+      if (navBtn){
+        var n = navBtn.getAttribute('data-section');
+        if (n){ showSection(n); }
+        e.preventDefault();
+        return;
+      }
+
+      // Sub-item clicked (5.1 - 5.9)
+      var subBtn = e.target.closest('.sublink');
+      if (subBtn){
+        var s = subBtn.getAttribute('data-stage');
+        showSection('5');
+        if (s){
+          var acc2 = $('.acc[data-stage="'+s+'"]');
+          if (acc2){ acc2.setAttribute('open',''); acc2.scrollIntoView({behavior:'smooth', block:'start'}); }
+        }
+        e.preventDefault();
+        return;
+      }
+    });
+  }
+})();
+</script>
+
+
+<script>
+(function(){
+  var TITLES = {
+    1: "1) Purpose & Outcomes",
+    2: "2) Request Types & Classification",
+    3: "3) Two Typical Intake Scenarios",
+    4: "4) Common Documentation Types",
+    5: "5) Vetting & Procurement Process",
+    6: "6) Quality Gates & Common Pitfalls",
+    7: "7) Roles & RACI",
+    8: "8) Glossary",
+    9: "9) On Boarding Practice",
+    10: "10) Key Links"
+  };
+
+  function clamp(n){ n = Number(n); if(n<1) return 1; if(n>10) return 10; return n; }
+
+  var _origShow = window.showSection;
+  window.showSection = function(n){
+    n = String(n);
+    if (typeof _origShow === 'function') { _origShow(n); }
+    updatePager(Number(n));
+    try {
+      var params = new URLSearchParams(location.search);
+      params.set('s', String(n));
+      history.replaceState(null, "", location.pathname + "?" + params.toString());
+    } catch(e){}
+  };
+
+  function updatePager(n){
+    var prev = clamp(n-1);
+    var next = clamp(n+1);
+    var prevLbl = document.getElementById('pager-prev-label');
+    var nextLbl = document.getElementById('pager-next-label');
+    if(prevLbl) prevLbl.textContent = TITLES[prev] || "—";
+    if(nextLbl) nextLbl.textContent = TITLES[next] || "—";
+    var prevBtn = document.querySelector('.section-pager .prev');
+    var nextBtn = document.querySelector('.section-pager .next');
+    if(prevBtn){
+      prevBtn.disabled = (n<=1);
+      prevBtn.onclick = function(){ if(n>1) window.showSection(String(n-1)); };
+    }
+    if(nextBtn){
+      nextBtn.disabled = (n>=10);
+      nextBtn.onclick = function(){ if(n<10) window.showSection(String(n+1)); };
+    }
+  }
+
+  var params = new URLSearchParams(location.search);
+  var sec = Number(params.get('s') || document.querySelector('.navlink.active')?.getAttribute('data-section') || 1);
+  updatePager(sec);
+})();
+</script>
+
+</body></html>

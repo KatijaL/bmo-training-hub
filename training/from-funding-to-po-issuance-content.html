@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="../assets/css/styles.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&amp;family=Montserrat:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<title>
+   From Funding to PO Issuance (Pre‑PO) — Content
+  </title>
+<style>
+   .layout{display:grid;grid-template-columns:280px 1fr;gap:16px}
+@media (max-width:980px){ .layout{grid-template-columns:1fr} .sidenav{position:fixed;inset:0 0 auto 0;background:#fff;transform:translateY(-100%);transition:.2s;padding:10px;border-bottom:1px solid rgba(0,0,0,.07);z-index:60} .sidenav.open{transform:translateY(0)} .openbtn{display:inline-block} }
+.sidenav{border:1px solid rgba(0,0,0,.07);border-radius:12px;padding:10px;position:sticky;top:70px;height:calc(100vh - 90px);overflow:auto}
+.openbtn{display:none;margin-bottom:10px}
+.sidenav ul{list-style:none;padding:0;margin:0}
+.navlink{display:block;width:100%;text-align:left;padding:.55rem .6rem;border-radius:8px;border:1px solid transparent;background:transparent;cursor:pointer}
+.navlink.active, .navlink:hover{background:#f3f4f6;border-color:#e5e7eb}
+.sublist{display:none;margin:.25rem 0 .5rem 1rem;}
+.sublist .sublink{padding:.35rem .45rem;margin:.15rem 0;border-radius:6px;border:1px solid transparent;background:transparent;cursor:pointer}
+.sublist .sublink:hover{background:#f3f4f6}
+.panel{border:1px solid rgba(0,0,0,.07);border-radius:12px;padding:14px;background:#fff}
+.acc summary{cursor:pointer;font-weight:600}
+.acc[open] summary{background:#f9fafb;padding:.3rem .4rem;border-radius:8px}
+
+/* Readability callouts (neutral palette) */
+.callout{padding:.6rem .8rem;margin:.6rem 0;border-radius:8px;border:1px solid rgba(0,0,0,.07);background:#f9fafb}
+.callout.goal{background:#f5faf7}
+.callout.steps{background:#f7f9ff}
+.callout.quality{background:#fffaf2}
+.callout.tips{background:#f6fbff;font-style:italic}
+.cycle{border:1px dashed rgba(0,0,0,.15);border-radius:10px;padding:.6rem .8rem;margin:.5rem 0;background:#ffffff}
+
+
+.prevnext{display:flex;justify-content:space-between;align-items:flex-start;margin:18px 0}
+.prevnext a{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid rgba(0,0,0,.07);border-radius:10px;padding:.6rem .8rem;background:#fff}
+.prevnext small{color:#6b7280}
+
+
+.navlink .caret{display:inline-block;margin-right:.25rem;border:6px solid transparent;border-left-color:var(--brand-muted);transform:rotate(0deg);transition:transform .15s ease}
+.navlink.active .caret{transform:rotate(90deg)}
+
+
+.cycle-steps{display:flex;flex-wrap:wrap;gap:8px;margin:.6rem 0}
+.cycle-steps .node{background:#F0EBD8;border:1px solid #748CAB;border-radius:999px;padding:.35rem .6rem;position:relative}
+.cycle-steps .node::after{content:"→";margin-left:.5rem;margin-right:.1rem;color:#3E5C76}
+.cycle-steps .node:last-child::after{content:""}
+
+
+.cycle-loop{border:1px solid #748CAB;border-radius:12px;background:#fff;padding:10px;margin:.6rem 0}
+.cycle-svg{width:100%;height:120px;display:block}
+.cycle-nodes{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:-70px;padding:0 24px}
+.cycle-nodes span{background:#F0EBD8;border:1px solid #748CAB;border-radius:999px;padding:.25rem .6rem;white-space:nowrap;font-weight:600;color:#0D1321}
+@media (max-width: 640px){ .cycle-nodes{margin-top:-60px;gap:6px} .cycle-nodes span{font-size:.9rem} }
+
+
+.cycle-wrap{border:1px solid #748CAB;border-radius:14px;background:#fff;padding:10px;margin:.6rem 0}
+.cycle-row{display:flex;gap:10px;align-items:center;flex-wrap:nowrap}
+.cycle-row.row1{justify-content:flex-start}
+.cycle-row.row2{justify-content:flex-end;flex-direction:row-reverse}
+.cycle-row:before,.cycle-row:after{content:"";display:block;height:12px;border-top:2px solid #748CAB;border-bottom:2px solid transparent;border-radius:20px;width:12px}
+.cycle-row.row1:after{flex:1;border-top-color:#748CAB}
+.cycle-row.row2:before{flex:1;border-top-color:#748CAB}
+.chip{background:#F0EBD8;color:#0D1321;border:2px solid #748CAB;border-radius:999px;padding:.3rem .7rem;font-weight:700;white-space:nowrap;position:relative}
+.chip:after{content:"→";margin-left:.4rem;color:#3E5C76}
+.row2 .chip:after{content:"←";margin-left:.4rem}
+
+
+.topic-card{border:1px solid #748CAB;border-radius:12px;background:#fff;padding:.6rem .75rem;margin:.6rem 0}
+.topic-card ul{margin:.35rem 0 .1rem 1.1rem}
+
+
+.prevnext{display:flex;justify-content:space-between;align-items:flex-start;margin:18px 0}
+.pn{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid #748CAB;border-radius:10px;padding:.6rem .8rem;background:#fff;color:#0D1321}
+.pn small{color:#748CAB;font-size:.85em}
+
+
+  /* Fix arrows: ensure exactly one arrow per step, and none on the last chip */
+  #panel-1 .chip::after{ content: none !important; }  /* kill any global decorative arrows */
+  #panel-1 .cycle .chip:last-child::after{ content: none !important; }
+  #panel-1 .cycle{ text-align: left; } /* prevent text-justify look */
+
+  /* Cleaner distribution: equal-width pills in a 5-column grid on wide screens */
+  @media (min-width: 980px){
+    #panel-1 .cycle{
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px 16px;
+      align-items: center;
+    }
+    #panel-1 .cycle .chip{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+  }
+.sublist.smaller-font li button.sublink { font-size: 0.8em; line-height: 1.2em; }
+
+
+/* Added by spacing_fix: add gaps between content cards */
+.content .card { margin-bottom: 20px; }
+.content .card:last-child { margin-bottom: 0; }
+  
+/* Vertical swim-lane (single column) */
+.swimlane{position:relative;padding-left:28px;margin:10px 0 18px}
+.swimlane::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:2px;background:#d1d5db}
+.sw-step{position:relative;margin:10px 0;padding:10px 12px;border-radius:10px;background:#f9fafb;border:1px solid #e5e7eb;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.sw-step .dot{position:absolute;left:-18px;top:14px;width:10px;height:10px;background:#111827;border-radius:50%}
+.sw-step .sw-caption{display:block;font-weight:600}
+
+</style>
+<style>
+   /* Font alignment across pages */
+html, body { font-family: 'Montserrat', system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color:#0D1321; }
+h1, h2, h3, h4 { font-family: 'Abril Fatface', Georgia, serif; color:#0D1321; letter-spacing:.2px; }
+
+:root{
+  --ink:#0D1321;
+  --brand-dark:#1D2D44;
+  --brand-mid:#3E5C76;
+  --brand-muted:#748CAB;
+  --bg-soft:#F0EBD8;
+}
+/* buttons & links adopt palette */
+a.btn { background: var(--brand-mid); color:#F0EBD8; border:1px solid var(--brand-dark); }
+a.btn:hover{ background: var(--brand-dark); }
+/* course list & panels */
+.course-item, .panel{ border:1px solid var(--brand-muted); background:#fff; }
+.badge{ background: var(--brand-mid); color:#F0EBD8; }
+.sidenav{ border-color: var(--brand-muted); }
+.navlink.active, .navlink:hover{ background: var(--bg-soft); border-color: var(--brand-muted); }
+.sublist .sublink:hover{ background: var(--bg-soft); }
+/* callouts (use only palette) */
+.callout{ border:1px solid var(--brand-muted); background:#F0EBD8; }
+.callout.goal{ background:#F0EBD8; }
+.callout.steps{ background:#F0EBD8; }
+.callout.quality{ background:#F0EBD8; }
+.callout.tips{ background:#F0EBD8; font-style:italic; }
+/* cycle */
+.cycle{ border:2px dashed var(--brand-muted); background:#fff; color:var(--ink); }
+
+.navlink .caret{display:inline-block;margin-right:.25rem;border:6px solid transparent;border-left-color:var(--brand-muted);transform:rotate(0deg);transition:transform .15s ease}
+.navlink.active .caret{transform:rotate(90deg)}
+
+
+.cycle-steps{display:flex;flex-wrap:wrap;gap:8px;margin:.6rem 0}
+.cycle-steps .node{background:#F0EBD8;border:1px solid #748CAB;border-radius:999px;padding:.35rem .6rem;position:relative}
+.cycle-steps .node::after{content:"→";margin-left:.5rem;margin-right:.1rem;color:#3E5C76}
+.cycle-steps .node:last-child::after{content:""}
+
+
+.cycle-loop{border:1px solid #748CAB;border-radius:12px;background:#fff;padding:10px;margin:.6rem 0}
+.cycle-svg{width:100%;height:120px;display:block}
+.cycle-nodes{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:-70px;padding:0 24px}
+.cycle-nodes span{background:#F0EBD8;border:1px solid #748CAB;border-radius:999px;padding:.25rem .6rem;white-space:nowrap;font-weight:600;color:#0D1321}
+@media (max-width: 640px){ .cycle-nodes{margin-top:-60px;gap:6px} .cycle-nodes span{font-size:.9rem} }
+
+
+.cycle-wrap{border:1px solid #748CAB;border-radius:14px;background:#fff;padding:10px;margin:.6rem 0}
+.cycle-row{display:flex;gap:10px;align-items:center;flex-wrap:nowrap}
+.cycle-row.row1{justify-content:flex-start}
+.cycle-row.row2{justify-content:flex-end;flex-direction:row-reverse}
+.cycle-row:before,.cycle-row:after{content:"";display:block;height:12px;border-top:2px solid #748CAB;border-bottom:2px solid transparent;border-radius:20px;width:12px}
+.cycle-row.row1:after{flex:1;border-top-color:#748CAB}
+.cycle-row.row2:before{flex:1;border-top-color:#748CAB}
+.chip{background:#F0EBD8;color:#0D1321;border:2px solid #748CAB;border-radius:999px;padding:.3rem .7rem;font-weight:700;white-space:nowrap;position:relative}
+.chip:after{content:"→";margin-left:.4rem;color:#3E5C76}
+.row2 .chip:after{content:"←";margin-left:.4rem}
+
+
+.topic-card{border:1px solid #748CAB;border-radius:12px;background:#fff;padding:.6rem .75rem;margin:.6rem 0}
+.topic-card ul{margin:.35rem 0 .1rem 1.1rem}
+
+
+.prevnext{display:flex;justify-content:space-between;align-items:flex-start;margin:18px 0}
+.pn{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid #748CAB;border-radius:10px;padding:.6rem .8rem;background:#fff;color:#0D1321}
+.pn small{color:#748CAB;font-size:.85em}
+
+.sublist.smaller-font li button.sublink { font-size: 0.8em; line-height: 1.2em; }
+  </style>
+<style>
+   /* Fonts */
+html, body { font-family: 'Montserrat', system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color:#0D1321; }
+h1, h2, h3, h4 { font-family: 'Abril Fatface', Georgia, serif; color:#0D1321; letter-spacing:.2px; }
+:root{
+  --ink:#0D1321;
+  --brand-dark:#1D2D44;
+  --brand-mid:#3E5C76;
+  --brand-muted:#748CAB;
+  --bg-soft:#F0EBD8;
+}
+a.btn { background: var(--brand-mid); color:#F0EBD8; border:1px solid var(--brand-dark); }
+a.btn:hover{ background: var(--brand-dark); }
+.course-item, .panel{ border:1px solid var(--brand-muted); background:#fff; }
+.badge{ background: var(--brand-mid); color:#F0EBD8; }
+.sidenav{ border-color: var(--brand-muted); }
+.navlink.active, .navlink:hover{ background: var(--bg-soft); border-color: var(--brand-muted); }
+.sublist .sublink:hover{ background: var(--bg-soft); }
+.callout{ border:1px solid var(--brand-muted); background:#F0EBD8; }
+.cycle{ border:2px dashed var(--brand-muted); background:#fff; color:var(--ink); padding:.6rem .8rem; border-radius:10px; }
+.prevnext{display:flex;justify-content:space-between;align-items:flex-start;margin:18px 0}
+.prevnext a{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid var(--brand-muted);border-radius:10px;padding:.6rem .8rem;background:#fff}
+.prevnext small{color:#748CAB}
+/* RACI table styling to match screenshot */
+.raci-wrap{background:#F0EBD8;padding:10px;border-radius:14px;border:1px solid var(--brand-muted)}
+.raci-table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--brand-muted);border-radius:12px;overflow:hidden;background:#fff}
+.raci-table th{background:#fff; font-weight:700}
+.raci-table th, .raci-table td{padding:.65rem .75rem;border-bottom:1px solid #e6e1d4;border-right:1px solid #e6e1d4}
+.raci-table th:last-child, .raci-table td:last-child{border-right:0}
+.raci-table tr:nth-child(odd) td{background:#fbfaf6}
+.legend{margin:.4rem 0 .8rem 0}
+.legend strong{font-weight:700}
+/* Sidebar toggle caret appears only when section has children */
+.navlink[data-has-children="true"] .caret{display:inline-block;margin-right:.25rem;border:6px solid transparent;border-left-color:var(--brand-muted);transform:rotate(0deg);transition:transform .15s ease}
+.navlink[data-has-children="true"].expanded .caret{transform:rotate(90deg)}
+
+.cycle-steps{display:flex;flex-wrap:wrap;gap:8px;margin:.6rem 0}
+.cycle-steps .node{background:#F0EBD8;border:1px solid #748CAB;border-radius:999px;padding:.35rem .6rem;position:relative}
+.cycle-steps .node::after{content:"→";margin-left:.5rem;margin-right:.1rem;color:#3E5C76}
+.cycle-steps .node:last-child::after{content:""}
+
+
+.cycle-loop{border:1px solid #748CAB;border-radius:12px;background:#fff;padding:10px;margin:.6rem 0}
+.cycle-svg{width:100%;height:120px;display:block}
+.cycle-nodes{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:-70px;padding:0 24px}
+.cycle-nodes span{background:#F0EBD8;border:1px solid #748CAB;border-radius:999px;padding:.25rem .6rem;white-space:nowrap;font-weight:600;color:#0D1321}
+@media (max-width: 640px){ .cycle-nodes{margin-top:-60px;gap:6px} .cycle-nodes span{font-size:.9rem} }
+
+
+.cycle-wrap{border:1px solid #748CAB;border-radius:14px;background:#fff;padding:10px;margin:.6rem 0}
+.cycle-row{display:flex;gap:10px;align-items:center;flex-wrap:nowrap}
+.cycle-row.row1{justify-content:flex-start}
+.cycle-row.row2{justify-content:flex-end;flex-direction:row-reverse}
+.cycle-row:before,.cycle-row:after{content:"";display:block;height:12px;border-top:2px solid #748CAB;border-bottom:2px solid transparent;border-radius:20px;width:12px}
+.cycle-row.row1:after{flex:1;border-top-color:#748CAB}
+.cycle-row.row2:before{flex:1;border-top-color:#748CAB}
+.chip{background:#F0EBD8;color:#0D1321;border:2px solid #748CAB;border-radius:999px;padding:.3rem .7rem;font-weight:700;white-space:nowrap;position:relative}
+.chip:after{content:"→";margin-left:.4rem;color:#3E5C76}
+.row2 .chip:after{content:"←";margin-left:.4rem}
+
+
+.topic-card{border:1px solid #748CAB;border-radius:12px;background:#fff;padding:.6rem .75rem;margin:.6rem 0}
+.topic-card ul{margin:.35rem 0 .1rem 1.1rem}
+
+
+.prevnext{display:flex;justify-content:space-between;align-items:flex-start;margin:18px 0}
+.pn{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid #748CAB;border-radius:10px;padding:.6rem .8rem;background:#fff;color:#0D1321}
+.pn small{color:#748CAB;font-size:.85em}
+
+.sublist.smaller-font li button.sublink { font-size: 0.8em; line-height: 1.2em; }
+  </style>
+<style>
+   /* Unify 5) visuals: neutral panels (no yellow cards) */
+#panel-5 .callout, [id^="panel-5-"] .callout{ background:#fff; border:1px solid #748CAB; }
+
+.cycle-wrap{border:1px solid #748CAB;border-radius:14px;background:#fff;padding:10px;margin:.6rem 0}
+.cycle-row{display:flex;gap:10px;align-items:center;flex-wrap:nowrap}
+.cycle-row.row1{justify-content:flex-start}
+.cycle-row.row2{justify-content:flex-end;flex-direction:row-reverse}
+.cycle-row:before,.cycle-row:after{content:"";display:block;height:12px;border-top:2px solid #748CAB;border-bottom:2px solid transparent;border-radius:20px;width:12px}
+.cycle-row.row1:after{flex:1;border-top-color:#748CAB}
+.cycle-row.row2:before{flex:1;border-top-color:#748CAB}
+.chip{background:#F0EBD8;color:#0D1321;border:2px solid #748CAB;border-radius:999px;padding:.3rem .7rem;font-weight:700;white-space:nowrap;position:relative}
+.chip:after{content:"→";margin-left:.4rem;color:#3E5C76}
+.row2 .chip:after{content:"←";margin-left:.4rem}
+
+
+.topic-card{border:1px solid #748CAB;border-radius:12px;background:#fff;padding:.6rem .75rem;margin:.6rem 0}
+.topic-card ul{margin:.35rem 0 .1rem 1.1rem}
+
+
+.prevnext{display:flex;justify-content:space-between;align-items:flex-start;margin:18px 0}
+.pn{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid #748CAB;border-radius:10px;padding:.6rem .8rem;background:#fff;color:#0D1321}
+.pn small{color:#748CAB;font-size:.85em}
+
+.sublist.smaller-font li button.sublink { font-size: 0.8em; line-height: 1.2em; }
+  </style>
+<style>
+   .prevnext{display:flex;justify-content:space-between;align-items:flex-start;margin:18px 0}
+.prevnext .pn{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid #748CAB;border-radius:10px;padding:.6rem .8rem;background:#fff;color:#0D1321}
+.prevnext small{color:#748CAB;font-size:.85em}
+
+.cycle-wrap{border:1px solid #748CAB;border-radius:14px;background:#fff;padding:10px;margin:.6rem 0}
+.cycle-row{display:flex;gap:10px;align-items:center;flex-wrap:nowrap}
+.cycle-row.row1{justify-content:flex-start}
+.cycle-row.row2{justify-content:flex-end;flex-direction:row-reverse}
+.cycle-row:before,.cycle-row:after{content:"";display:block;height:12px;border-top:2px solid #748CAB;border-bottom:2px solid transparent;border-radius:20px;width:12px}
+.cycle-row.row1:after{flex:1;border-top-color:#748CAB}
+.cycle-row.row2:before{flex:1;border-top-color:#748CAB}
+.chip{background:#F0EBD8;color:#0D1321;border:2px solid #748CAB;border-radius:999px;padding:.3rem .7rem;font-weight:700;white-space:nowrap;position:relative}
+.chip:after{content:"→";margin-left:.4rem;color:#3E5C76}
+.row2 .chip:after{content:"←";margin-left:.4rem}
+
+
+.topic-card{border:1px solid #748CAB;border-radius:12px;background:#fff;padding:.6rem .75rem;margin:.6rem 0}
+.topic-card ul{margin:.35rem 0 .1rem 1.1rem}
+
+
+.prevnext{display:flex;justify-content:space-between;align-items:flex-start;margin:18px 0}
+.pn{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid #748CAB;border-radius:10px;padding:.6rem .8rem;background:#fff;color:#0D1321}
+.pn small{color:#748CAB;font-size:.85em}
+
+.sublist.smaller-font li button.sublink { font-size: 0.8em; line-height: 1.2em; }
+  </style>
+<style>
+   .nav a.navlink[aria-current="page"]{background:rgba(62,92,118,.17); color:var(--deep); font-weight:600}.sublist.smaller-font li button.sublink { font-size: 0.8em; line-height: 1.2em; }
+  </style>
+<style>
+   .sidenav .sublist.smaller-font .sublink{font-size:0.85rem !important; line-height:1.2 !important;}
+  </style>
+<style>
+   .navlink .caret{display:none !important;}
+  </style>
+<style>
+   html{scroll-behavior:smooth;}
+  </style>
+<style>
+   /* Scope only to this page using body[data-page='prepo-po-issuance'] */
+body[data-page='prepo-po-issuance'] .content .panel{display:none}
+body[data-page='prepo-po-issuance'] .content .panel.active{display:block}
+body[data-page='prepo-po-issuance'] nav.sidenav .navlink.active{background:#f1f5f9; box-shadow:inset 0 0 0 2px rgba(31,64,92,.25);}
+  </style>
+<style>/* glossary-like table style */
+
+/* Clean, rounded, spacious table similar to Glossary */
+table.glossary-like {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(14, 30, 37, 0.06);
+}
+table.glossary-like thead th {
+  font-weight: 700;
+}
+table.glossary-like th, table.glossary-like td {
+  padding: 16px 22px;
+  border-bottom: 1px solid #e6e8eb;
+  vertical-align: top;
+}
+table.glossary-like tr:last-child td {
+  border-bottom: 0;
+}
+table.glossary-like th:first-child, table.glossary-like td:first-child {
+  width: 32%;
+}
+</style></head>
+<body data-page="prepo-po-issuance">
+<header class="site">
+<div class="container nav">
+<div class="brand">
+<span class="kicker">
+      BMO
+     </span>
+<strong>
+      Training Hub
+     </strong>
+</div>
+<span class="spacer">
+</span>
+<nav style="flex-wrap:nowrap; white-space:nowrap; display:flex; gap:10px">
+<a class="navlink" href="../index.html">
+      Home
+     </a>
+<a aria-current="page" class="navlink active" href="../training.html">
+      Training
+     </a>
+<a class="navlink" href="../capital.html">
+      Capital Season
+     </a>
+<a class="navlink" href="../sop-tor.html">
+      SOP &amp; TOR
+     </a>
+<a class="navlink" href="../projects.html">
+      Projects
+     </a>
+<a class="navlink" href="../quiz.html">
+      Quiz
+     </a>
+<a class="navlink" href="../faq.html">
+      FAQ &amp; Contact
+     </a>
+</nav>
+</div>
+</header>
+<main>
+<div class="container">
+<a class="btn" href="from-funding-to-po-issuance.html">
+     ← Back to From Funding to PO Issuance (Pre‑PO)
+    </a>
+<h1 style="margin-top:12px">
+     From Funding to PO Issuance (Pre‑PO)
+    </h1>
+<button class="btn openbtn" onclick="document.querySelector('.sidenav').classList.toggle('open')">
+     Toggle contents
+    </button>
+<div class="layout">
+<nav aria-label="Course contents" class="sidenav">
+<ul>
+<li>
+<button class="navlink" data-target="panel-1" type="button">
+         1) Roles &amp; Responsibilities
+        </button>
+</li>
+<li>
+<button class="navlink" data-target="panel-2" type="button">
+         2) Pre‑PO Overview
+        </button>
+</li>
+<li>
+<button class="navlink" data-target="panel-3" type="button">
+         3) Step‑by‑Step Process
+        </button>
+</li>
+<li>
+<button class="navlink" data-target="panel-4" type="button">
+         4) Quality Checks &amp; Troubleshooting
+        </button>
+</li>
+<li>
+<button class="navlink" data-target="panel-5" type="button">
+         5) Procurement Methods — Thresholds &amp; Exceptions
+        </button>
+</li>
+<li>
+<button class="navlink" data-target="panel-6" type="button">
+         6) Email Templates &amp; Communication Standards
+        </button>
+</li>
+<li>
+<button class="navlink" data-target="panel-7" type="button">
+         7) ePro Quick Reference
+        </button>
+</li>
+<li>
+<button class="navlink" data-target="panel-8" type="button">
+         8) Practice Exercise
+        </button>
+</li>
+<li>
+<button class="navlink" data-target="panel-9" type="button">
+         9) Common Issues
+        </button>
+</li>
+</ul>
+</nav>
+<div class="content">
+<section class="panel" id="panel-1">
+<h2>
+        1) Roles &amp; Responsibilities
+       </h2>
+<div class="card">
+<ul>
+<li>
+          BMO Agent: drive confirmations, refresh quotes, compile Cap Req + docs, route for approvals, submit for coding, create ePro for non‑capital pieces, handoff to Post‑PO.
+         </li>
+<li>
+          Director/Approver (e.g., Reuben or delegate): sign Cap Req and escalate funding/opex questions.
+         </li>
+<li>
+          Capital Management (incl. Frances Chong): validate/certify coding and forward to Capital Purchasing Clerk.
+         </li>
+<li>
+          Capital Purchasing Clerk: issue PO(s) and copy parties.
+         </li>
+<li>
+          Requestor/Clinic: confirm specs/qty; provide changes if needed.
+         </li>
+<li>
+          Biomed Manager (e.g., Brandon Lam): advise on inspection/asset disposal when applicable.
+         </li>
+</ul>
+</div>
+</section>
+<section class="panel" id="panel-2">
+<h2>
+        2) Pre‑PO Overview
+       </h2>
+<div class="card">
+<ul>
+<p><strong>Overview:</strong></p>
+<div class="swimlane" role="list" aria-label="Pre‑PO workflow">
+  <div class="sw-step" role="listitem"><span class="dot"></span><span class="sw-caption">Prioritize tickets</span></div>
+  <div class="sw-step" role="listitem"><span class="dot"></span><span class="sw-caption">Confirm with requestor</span></div>
+  <div class="sw-step" role="listitem"><span class="dot"></span><span class="sw-caption">Refresh vendor quote(s)</span></div>
+  <div class="sw-step" role="listitem"><span class="dot"></span><span class="sw-caption">Build Cap Req</span></div>
+  <div class="sw-step" role="listitem"><span class="dot"></span><span class="sw-caption">Obtain signatures</span></div>
+  <div class="sw-step" role="listitem"><span class="dot"></span><span class="sw-caption">Submit for coding</span></div>
+  <div class="sw-step" role="listitem"><span class="dot"></span><span class="sw-caption">ePro for non‑capital items</span></div>
+  <div class="sw-step" role="listitem"><span class="dot"></span><span class="sw-caption">Receive PO(s)</span></div>
+  <div class="sw-step" role="listitem"><span class="dot"></span><span class="sw-caption">Initiate Post‑PO handoff</span></div>
+</div>
+<li>
+          Use the BMO Procurement Dashboard (Planning) to identify upcoming due items and start early.
+         </li>
+</ul>
+</div>
+</section>
+<section class="panel" id="panel-3">
+<h2>
+        3) Step‑by‑Step Process
+       </h2>
+<div class="card">
+<h3>
+         3.1 Plan &amp; Prioritize
+        </h3>
+<ul>
+<li>
+          Open Procurement Dashboard (Planning) and sort Targeting by date.
+         </li>
+<li>
+          Start on items due within the next month.
+         </li>
+</ul>
+</div>
+<div class="card">
+<h3>
+         3.2 Confirm with Requestor (Pre‑Procurement Confirmation)
+        </h3>
+<ul>
+<li>
+          Email requestors/participants listed on the ticket with the current quote attached to confirm item(s) and quantity match current needs.
+         </li>
+<li>
+          If changes are requested, adjust scope and continue to vendor quote refresh.
+         </li>
+</ul>
+</div>
+<div class="card">
+<h3>
+         3.3 Refresh Quotes with Vendor
+        </h3>
+<ul>
+<li>
+          Request a refreshed, valid quote (extend validity when possible). Typical validity is ~30 days.
+         </li>
+<li>
+          Ensure the quote matches the confirmed configuration.
+         </li>
+<li>
+          Gather missing supporting docs (brochure/specs, warranty/service).
+         </li>
+</ul>
+</div>
+<div class="card">
+<h3>
+         3.4 Build the Capital Requisition (Cap Req) Package
+        </h3>
+<ul>
+<li>
+          Collect: Valid quote; Funding confirmation (highlight specific line if multi‑item); Signing authority (FSR) for Dept/Project; BMO Checklist; Notice of Surplus/Capital Asset Disposal (replacement only); BP endorsement for opex (when required); applicable reviews (Privacy, Security Intake/STRA, I‑PASS; Desktop Software).
+         </li>
+<li>
+          Complete Cap Req fields: Requested By = Reuben Liu; Department = official ePro name of cost centre (use FSR DeptID); Telephone = your number; Delivery location = 100‑BIOMED (if inspection) or 100‑1L61 (BMO Storage) or direct to clinic (confirm room).
+         </li>
+<li>
+          Statement of Need: “Please issue PO to
+          <vendor>
+           , Quote &lt;#&gt;, Contract &lt;#&gt; (if any).”
+          </vendor>
+</li>
+<li>
+          Funding Source: select source and note account code (e.g., KDZ/COZ/MDZ/LDZ) in Project per letter.
+         </li>
+<li>
+          Equipment (coding block): GL Unit 00020; Fund 01; Account 0432050; Department = cost centre; Site 100.
+         </li>
+<li>
+          Description lines: Line 1 “Please refer to Quote &lt;#&gt;”; add item list/summary per quote, shipping (or note if included); “Biomed inspection is required” (or not).
+         </li>
+<li>
+          Costs: enter totals excluding tax; include shipping/installation if applicable per quote.
+         </li>
+<li>
+          Signing Officer: print name/date; Reviewer rules: if Reuben signs as officer, no separate review; otherwise add “Reviewed by: Reuben Liu”.
+         </li>
+<li>
+          Attachments order for approval email: Quote → Funding confirmation → Meeting minutes/BP approval (AG only) → BP endorsement (if applicable) → BMO Checklist → NoS (if applicable).
+         </li>
+</ul>
+</div>
+<div class="card">
+<h3>
+         3.5 Obtain Signatures
+        </h3>
+<ul>
+<li>
+          Send Cap Req + supporting docs for approval/review per FSR.
+         </li>
+<li>
+          If splitting a vendor quote into two Cap Reqs, send and process one at a time (do not submit second to Capital Management until first PO is dispatched).
+         </li>
+<li>
+          When sending corrections, re‑attach the full set so latest email has all documents.
+         </li>
+</ul>
+</div>
+<div class="card">
+<h3>
+         3.6 Submit to Capital Management for Coding
+        </h3>
+<ul>
+<li>
+          Email signed Cap Req + Quote + Funding + NoS (if needed) + BP endorsement (if required) to Capital Management (cc Director/Capital Team; cc Biomed if inspection required).
+         </li>
+<li>
+          After approval, Capital Management will provide the coding string; Capital Purchasing Clerk will issue PO(s) and copy recipients.
+         </li>
+</ul>
+</div>
+<div class="card">
+<h3>
+         3.7 Raise ePro Requisitions (non‑capital pieces)
+        </h3>
+<ul>
+<li>
+          Use ePro for service contracts, training, consumables, accessories, and minor items (&lt;$10k) not covered in the Cap Req.
+         </li>
+<li>
+          Create Requisition: Business Unit 00020; Requester 100‑72059900 – BMO NIRS Admin; Title includes CWBMO ###.
+         </li>
+<li>
+          Edit Defaults: Vendor (short name search), Due date (today), UOM (EA usually), Category (advanced lookup).
+         </li>
+<li>
+          Distributions: fill Project &amp; DeptID from cost centre string.
+         </li>
+<li>
+          Special Request: choose Good; enter Vendor Item ID/Description/Qty/Unit Price exactly as the quote.
+         </li>
+<li>
+          Delivery &amp; Comments: Delivery = 1L61 unless direct to Biomed/clinic; line comments to note Biomed inspection when applicable.
+         </li>
+<li>
+          First line comments sample: “Please refer to attached quote &lt;#&gt;. To be coded to
+          <project>
+           . Issue PO to
+           <vendor email="">
+            and cc katija.liu@cw.bc.ca and
+            <name>
+             . Site contact: Katija/Nelly. Per contract &lt;#&gt; (if applicable). Probes/accessories relate to CWBMO ### –
+             <name>
+              . Deliver to Biomed for inspection.”
+             </name>
+</name>
+</vendor>
+</project>
+</li>
+<li>
+          Attach quote to first line (speech bubble icon) and tick all boxes (incl. Send to vendor).
+         </li>
+<li>
+          Save for Later → Print Requisition PDF → Choose approver and Submit based on FSR (e.g., Level 5 = $100k, Level 6 = $500k; verify current names).
+         </li>
+<li>
+          Email approver with ePro summary seeking approval; attach quotes in same order.
+         </li>
+</ul>
+</div>
+<div class="card">
+<h3>
+         3.8 Receive PO(s) &amp; Initiate Post‑PO
+        </h3>
+<ul>
+<li>
+          Collect all POs tied to the ticket (Capital, Service, Consumables).
+         </li>
+<li>
+          Initiate handoff: email Requestors and Vendor, cc Post‑PO to coordinate ETA and delivery.
+         </li>
+</ul>
+</div>
+</section>
+<section class="panel" id="panel-4">
+<h2>
+        4) Quality Checks &amp; Troubleshooting
+       </h2>
+<div class="card">
+<ul>
+<li>
+          Quality gates: requestor confirmation; valid quote; complete and signed Cap Req; funding/approver verified; numbers consistent across subject/body/form; coding email received; for ePro—cost string complete, quote attached, correct delivery location, approver per FSR; attachments in correct order.
+         </li>
+<li>
+          Cap Req checklist: Department verification; requester; quote line matching; funding letter validity and match; BP approval for AG; approver check (verify via FSR); attachments present and ordered; matching numbers; quote validity; complete BMO checklist.
+         </li>
+<li>
+          Common ePro issues: DeptID error on save (fix cost string); vendor search (use short name); delivery location per item (truck icon → $ paper icon); ensure comments and Send‑to‑vendor tick; attach quote correctly.
+         </li>
+<li>
+          Multiple POs: track capital, service, consumables separately; don’t hand off until all are received.
+         </li>
+<li>
+          Biomed requires complete delivery; stage to 1L61 until all parts arrive, then deliver to Biomed.
+         </li>
+</ul>
+</div>
+</section>
+<section class="panel" id="panel-5">
+<h2>
+        5) Procurement Methods — Thresholds &amp; Exceptions
+       </h2>
+<div class="card">
+<p>
+<b>
+          Thresholds for open competition (NWPTA &amp; CFTA)
+         </b>
+</p>
+<table class="glossary-like">
+<thead>
+<tr>
+<th>
+            Agreement
+           </th>
+<th>
+            Category
+           </th>
+<th>
+            Threshold
+           </th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+            NWPTA (BC MASH)
+           </td>
+<td>
+            Goods
+           </td>
+<td>
+            $75,000+
+           </td>
+</tr>
+<tr>
+<td>
+            NWPTA (BC MASH)
+           </td>
+<td>
+            Services
+           </td>
+<td>
+            $75,000+
+           </td>
+</tr>
+<tr>
+<td>
+            NWPTA (BC MASH)
+           </td>
+<td>
+            Construction
+           </td>
+<td>
+            $200,000+
+           </td>
+</tr>
+<tr>
+<td>
+            CFTA (national)
+           </td>
+<td>
+            Goods/Services (non-construction)
+           </td>
+<td>
+            $133,800+
+           </td>
+</tr>
+<tr>
+<td>
+            CFTA (national)
+           </td>
+<td>
+            Construction
+           </td>
+<td>
+            $334,400+
+           </td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="card">
+<ul>
+<li>
+          Pick RFQ when specs are clear/standardized and award is price‑best among equivalents.
+         </li>
+<li>
+          Pick RFP when you need solutions/innovation with weighted criteria and potential negotiation.
+         </li>
+<li>
+          Check existing provincial/buying‑group contracts and call‑up rules before running a new competition.
+         </li>
+<li>
+          Exceptions (document and obtain approvals): only one supplier can meet need; urgent/unforeseeable; confidential/public‑interest; no bids in open competition; eligible purchases from philanthropic/public/non‑profits (narrow).
+         </li>
+<li>
+          Sole‑source memo should include rule reference, market scan, compatibility evidence (if applicable), price reasonableness, and approvals per PHSA Supply Chain/Legal.
+         </li>
+</ul>
+</div>
+</section>
+<section class="panel" id="panel-6">
+<h2>
+        6) Email Templates &amp; Communication Standards
+       </h2>
+<div class="card">
+<h3>
+         A) Cap Req → Director (Approval/Review)
+        </h3>
+        Subject: Cap Req ###### –
+        <item>
+         – CWBMO ###
+         <br/>
+         Hello
+         <name>
+          , Please review and sign the attached Cap Req ######. Included: Quote, Funding confirmation, (BP approval if AG), BMO Checklist, (NoS if replacement). Thank you.
+         </name>
+</item>
+</div>
+<div class="card">
+<h3>
+         B) To Capital Management (Coding)
+        </h3>
+        Subject: Cap Req ###### – Coding Request –
+        <item>
+         – CWBMO ###
+         <br/>
+         Hi Capital Management Team, Please code the attached Cap Req ###### with supporting docs (Quote, Funding, BP endorsement, NoS where applicable). cc: Director, Capital Team, (Biomed if inspection required).
+        </item>
+</div>
+<div class="card">
+<h3>
+         C) ePro approval summary (post‑submit)
+        </h3>
+        Subject: ePro Pur Reqs Charging
+        <coz#####>
+         – Seeking Approval
+         <br/>
+         Hi
+         <approver>
+          , The following ePro requisitions have been submitted against
+          <coz#####>
+           : •
+           <req#>
+            –
+            <item>
+             – $ – Quote &lt;#&gt; •
+             <req#>
+              –
+              <item>
+               – $ – Quote &lt;#&gt;. Quotes attached.
+              </item>
+</req#>
+</item>
+</req#>
+</coz#####>
+</approver>
+</coz#####>
+</div>
+<div class="card">
+<h3>
+         D) Post‑PO handoff (Requestors)
+        </h3>
+        Subject: PO ##### –
+        <item>
+         – CWBMO ###
+         <br/>
+         Hello
+         <name>
+          , PO(s) for this ticket have been initiated.
+          <post‑po contact="">
+           will coordinate delivery and ETA.
+          </post‑po>
+</name>
+</item>
+</div>
+<div class="card">
+<h3>
+         E) Post‑PO handoff (Vendor)
+        </h3>
+        Subject: PO ##### –
+        <item>
+         – CWBMO ###
+         <br/>
+         Hello
+         <vendor>
+          , We’re initiating Post‑PO for PO &lt;#####&gt;. Please provide ETA to
+          <post‑po contact="">
+           (cc), who will coordinate delivery.
+          </post‑po>
+</vendor>
+</item>
+</div>
+</section>
+<section class="panel" id="panel-7">
+<h2>
+        7) ePro Quick Reference
+       </h2>
+<div class="card">
+<ul>
+<li>
+          Open: Finance &amp; Supply Chain → eProcurement → Create/Manage Requisitions; clear Requester filter or use NIRS Admin; adjust start date; open by blue link.
+         </li>
+<li>
+          Create: Business Unit 00020; Requester 100‑72059900 – BMO NIRS Admin; Title with CWBMO ###; Special Request = Good; item details per quote.
+         </li>
+<li>
+          Vendor: search by short vendor name (first 3 letters of long name).
+         </li>
+<li>
+          Delivery: typically 1L61 (BMO Storage) or 100‑BIOMED; change per line via truck icon → $ paper icon.
+         </li>
+<li>
+          Comments: include coding, vendor cc emails, site contact, contract # (if any), and Biomed inspection notes; attach quote to first line and tick Send to vendor.
+         </li>
+<li>
+          Cost strings: ensure DeptID matches Project; fix and retry if errors occur.
+         </li>
+<li>
+          Approvals: choose approver per Financial Signing Registry (e.g., Level 2 $10k; Level 5 $100k; Level 6 $500k).
+         </li>
+<li>
+          After submit: email approver with summary and quotes in order.
+         </li>
+</ul>
+</div>
+</section>
+<section class="panel" id="panel-8">
+<h2>
+        8) Practice Exercise
+       </h2>
+<div class="card">
+<ul>
+<li>
+          Take a funded ticket; confirm with requestor and refresh quote.
+         </li>
+<li>
+          Prepare Cap Req package; route for signatures; submit for coding.
+         </li>
+<li>
+          Raise ePro for service/training/consumables not in Cap Req.
+         </li>
+<li>
+          Collect capital and non‑capital PO(s) and prepare Post‑PO handoff emails.
+         </li>
+<li>
+          For a separate scenario: estimate total contract value (incl. install/training/warranty) and decide RFQ vs RFP; draft a one‑page procurement plan; write a sole‑source memo for a proprietary accessory.
+         </li>
+</ul>
+</div>
+</section>
+<section class="panel" id="panel-9">
+<h2>
+        9) Common Issues
+       </h2>
+<div class="card">
+<ul>
+<li>
+          Approver Levels (verify via FSR): Level 2 $10k; Level 5 $100k; Level 6 $500k.
+         </li>
+<li>
+          Delivery codes: 1L61 (BMO Storage); 100‑BIOMED (Biomed).
+         </li>
+<li>
+          Finding POs/Reqs: Manage Requisitions; download via box icon; print requisition to review PDF.
+         </li>
+<li>
+          Common issues: DeptID mismatches; vendor name search; delivery location per line; attaching quotes and send‑to‑vendor tick boxes.
+         </li>
+</ul>
+</div>
+</section>
+<div aria-label="Section pager" class="section-pager" role="navigation">
+<button class="pager-btn prev" type="button">
+<span class="kicker">
+         Previous
+        </span>
+<span class="subtitle" id="pager-prev-label">
+         
+        </span>
+</button>
+<button class="pager-btn next" type="button">
+<span class="kicker">
+         Next
+        </span>
+<span class="subtitle" id="pager-next-label">
+         
+        </span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Section Pager -->
+</main>
+<script>
+</script>
+<script>
+</script>
+<script>
+</script>
+<script>
+   (function(){
+  var TITLES = {
+1: "1) Roles & Responsibilities",
+2: "2) Pre‑PO Overview",
+3: "3) Step‑by‑Step Process",
+4: "4) Quality Checks & Troubleshooting",
+5: "5) Procurement Methods — Thresholds & Exceptions",
+6: "6) Email Templates & Communication Standards",
+7: "7) ePro Quick Reference",
+8: "8) Practice Exercise",
+9: "9) Common Issues"
+};
+
+  function clamp(n){ n=Number(n); if(n<1)return 1; if(n>9) return 9; return n; }
+
+  var _origShow = window.showSection;
+  window.showSection = function(n){
+    n = String(n);
+    if (typeof _origShow === 'function') { _origShow(n); }
+    updatePager(Number(n));
+    try {
+      var params = new URLSearchParams(location.search);
+      params.set('s', String(n));
+      history.replaceState(null, "", location.pathname + "?" + params.toString());
+    } catch(e){}
+  };
+
+  function updatePager(n){
+    var prev = clamp(n-1);
+    var next = clamp(n+1);
+    var prevLbl = document.getElementById('pager-prev-label');
+    var nextLbl = document.getElementById('pager-next-label');
+    if(prevLbl) prevLbl.textContent = TITLES[prev] || "—";
+    if(nextLbl) nextLbl.textContent = TITLES[next] || "—";
+    var prevBtn = document.querySelector('.section-pager .prev');
+    var nextBtn = document.querySelector('.section-pager .next');
+    if(prevBtn){
+      prevBtn.disabled = (n<=1);
+      prevBtn.onclick = function(){ if(n>1) window.showSection(String(n-1)); };
+    }
+    if(nextBtn){
+      nextBtn.disabled = (n>=9);
+      nextBtn.onclick = function(){ if(n<10) window.showSection(String(n+1)); };
+    }
+  }
+
+  var params = new URLSearchParams(location.search);
+  var sec = Number(params.get('s') || document.querySelector('.navlink.active')?.getAttribute('data-section') || 1);
+  updatePager(sec);
+})();
+  </script>
+<footer class="site">
+<div class="container">
+<p>
+     © 2025 For Business Management Office Internal Use Only.
+    </p>
+</div>
+</footer>
+<script>
+   (function(){
+  const root = document.body.dataset.page === 'prepo-po-issuance';
+  if(!root) return;
+
+  const panels = Array.from(document.querySelectorAll('.content .panel'));
+  const navs = Array.from(document.querySelectorAll('nav.sidenav .navlink'));
+  const prevBtn = document.querySelector('.section-pager .prev');
+  const nextBtn = document.querySelector('.section-pager .next');
+  const prevLabel = document.getElementById('pager-prev-label');
+  const nextLabel = document.getElementById('pager-next-label');
+
+  function setActive(idx){
+    panels.forEach((p,i)=>p.classList.toggle('active', i===idx));
+    navs.forEach((n,i)=>n.classList.toggle('active', i===idx));
+    // labels
+    if(prevLabel) prevLabel.textContent = idx>0 ? navs[idx-1].textContent : '—';
+    if(nextLabel) nextLabel.textContent = idx<panels.length-1 ? navs[idx+1].textContent : '—';
+    // enable/disable
+    if(prevBtn) prevBtn.disabled = (idx===0);
+    if(nextBtn) nextBtn.disabled = (idx===panels.length-1);
+    // focus to top of content
+    window.scrollTo({top: 0, behavior: "smooth"});
+  }
+
+  // nav clicks
+  navs.forEach((btn,i)=>btn.addEventListener('click', ()=>setActive(i)));
+  if(prevBtn) prevBtn.addEventListener('click', ()=>{
+    const i = navs.findIndex(n=>n.classList.contains('active'));
+    if(i>0) setActive(i-1);
+  });
+  if(nextBtn) nextBtn.addEventListener('click', ()=>{
+    const i = navs.findIndex(n=>n.classList.contains('active'));
+    if(i<panels.length-1) setActive(i+1);
+  });
+
+  // initial
+  setActive(0);
+})();
+  </script>
+</body>
+</html>
